@@ -2,6 +2,13 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-04 (Claude close check, 12:39 PT, backup run)
+- Live prices (Alpaca IEX; SIP returns 403 for the connector): SPY 727.78, QQQ 654.14, IWM 276.10.
+  RSI(2): SPY 12.83, QQQ 22.51, IWM 51.75. SPY and QQQ below their 200-day average.
+- A Small / C Big (classic): no entries, nothing open. B Loose (loose): entry signals on SPY and QQQ, but the
+  trader already opened both spreads at 12:29-12:35, so nothing placed. No exits (rule position open, Dec 18 expiry).
+- Alpaca positions = exactly B's 4 legs. No orb- orders or positions. No ledger rows added.
+
 ## 2026-12-04 (first live script trades)
 - 12:29 PT manual start (scheduled 12:20 run didn't fire): B Loose opened SPY Dec 18 711/706 puts (0.90 credit,
   risk $410) and QQQ Dec 18 634/629 puts (1.01 credit, risk $399). Self-checks clean; ledger matches Alpaca.

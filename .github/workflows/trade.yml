@@ -1,7 +1,7 @@
 name: Trader (daily close check)
 # The RSI-2 paper strategies A, B and C, same rules as the Claude close check (lab/trader.py).
-# Mode comes from the repo variable TRADER_MODE: "live" places PAPER orders; anything else
-# (or not set) is a dry run that plans everything with live quotes and places nothing.
+# Mode: trader-mode.txt in the repo root ("live" places PAPER orders, "dry-run" places nothing);
+# a repo variable TRADER_MODE, if set, overrides the file.
 # GitHub cron is UTC and can start late, so it fires several times; the script checks the
 # Alpaca clock, acts only 10-40 minutes before the close, and only once a day.
 

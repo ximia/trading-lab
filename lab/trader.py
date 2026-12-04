@@ -10,10 +10,11 @@ Same rules as the Claude close-check task (see lab/config.py and README.md):
      Entries skip instead of a step that would break a risk limit or turn a credit into a debit.
   6. First-hour breakout (orb-) clean-up, ledger rows, self-checks, report, phone alert.
 
-Modes: dry-run (default) plans everything with live quotes and places nothing.
-       live places PAPER orders. Only used when the TRADER_MODE repo variable is "live".
+Modes: dry-run plans everything with live quotes and places nothing.
+       live places PAPER orders. Switch: trader-mode.txt in the repo root ("live" or "dry-run");
+       a repo variable TRADER_MODE, if set, overrides the file.
 
-    python -m lab.trader                    # mode from env TRADER_MODE (default dry-run)
+    python -m lab.trader                    # mode from trader-mode.txt (or env TRADER_MODE)
     python -m lab.trader --mode dry-run --force    # dry run now, ignoring the time window
 """
 import argparse
@@ -578,10 +579,26 @@ def phone_message(run, problems):
     return "\n".join(lines)
 
 
+MODE_FILE = "trader-mode.txt"
+
+
+def default_mode(repo="."):
+    """The repo variable TRADER_MODE wins if set; otherwise the first word of trader-mode.txt.
+    Anything other than "live" means dry run."""
+    word = os.environ.get("TRADER_MODE", "").strip().lower()
+    if not word:
+        try:
+            with open(os.path.join(repo, MODE_FILE)) as f:
+                lines = [l.split("#")[0].strip().lower() for l in f]
+            word = next((l for l in lines if l), "")
+        except OSError:
+            word = ""
+    return "live" if word == "live" else "dry-run"
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["live", "dry-run"],
-                    default="live" if os.environ.get("TRADER_MODE", "").strip().lower() == "live" else "dry-run")
+    ap.add_argument("--mode", choices=["live", "dry-run"], default=default_mode())
     ap.add_argument("--force", action="store_true", help="dry run now even outside the time window")
     a = ap.parse_args(argv)
     if a.force and a.mode == "live":

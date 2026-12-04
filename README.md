@@ -15,7 +15,7 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 | `lab/strategies.py` | Strategy library + the round-1 study (`python -m lab.strategies`) |
 | `lab/rsi2.py` | RSI(2) live signal state, forward-test path, option strike picker |
 | `lab/orb.py` | First-hour breakout live state for today |
-| `lab/trader.py` | GitHub Actions daily close check for A, B, C (dry run until `TRADER_MODE=live`) |
+| `lab/trader.py` | GitHub Actions daily close check for A, B, C (on/off switch: `trader-mode.txt`) |
 | `lab/checks.py` | Self-checks after every trader run; problems go to `notes/ALERTS.md` + phone |
 | `lab/morning.py` | Morning numbers pushed to the phone (levels, RSI-2 trigger prices, open spreads) |
 | `lab/refresh.py` | Nightly re-download of `data/` for research |
@@ -57,7 +57,7 @@ Keys live only in repo secrets: `ALPACA_API_KEY`, `ALPACA_SECRET_KEY` (paper), o
 
 | Workflow | When (Pacific) | Does |
 | --- | --- | --- |
-| Trader (daily close check) | ~12:20-12:40 PM trading days | Same rules as the Claude close check. Live prices and quotes from Alpaca at that moment. Dry run unless repo variable `TRADER_MODE` = `live` |
+| Trader (daily close check) | ~12:20-12:40 PM trading days | Same rules as the Claude close check. Live prices and quotes from Alpaca at that moment. LIVE paper trading since Dec 4; switch in `trader-mode.txt` (`live` / `dry-run`) |
 | Self-checks | after every trader run (also on demand) | Trades vs rules, positions vs orders, risk limits, leftover orders, ledger vs fills |
 | Morning numbers | ~5:20 AM trading days | Levels, VIX, RSI(2) trigger prices, open spreads and exit prices, last trader run |
 | Refresh research data | ~2:05 PM trading days | Re-downloads `data/` (research only) |

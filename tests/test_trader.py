@@ -299,3 +299,16 @@ def test_refresh_keeps_old_file_when_download_looks_wrong():
     rows, probs = refresh.refresh([("SPY", "1d", 3660, "data/spy_daily.csv")], fetch=lambda *a: full, now=NIGHT)
     assert rows[0][1] == "OK" and probs == []
     assert list(load_csv("data/spy_daily.csv").columns[:7]) == list(full.columns[:7])
+
+
+def test_mode_switch_file_and_variable(monkeypatch):
+    monkeypatch.delenv("TRADER_MODE", raising=False)
+    assert trader.default_mode() == "dry-run"                 # no file
+    open(trader.MODE_FILE, "w").write("# comment\nlive\n")
+    assert trader.default_mode() == "live"
+    open(trader.MODE_FILE, "w").write("dry-run\n")
+    assert trader.default_mode() == "dry-run"
+    open(trader.MODE_FILE, "w").write("LIVE  # on\n")
+    assert trader.default_mode() == "live"
+    monkeypatch.setenv("TRADER_MODE", "dry-run")               # repo variable wins
+    assert trader.default_mode() == "dry-run"

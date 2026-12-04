@@ -2,6 +2,10 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-04 (hybrid build chat, later)
+- C asked to start script paper trading now: trader-mode.txt = live (repo variables are blocked for this session).
+  First live run: today ~12:20 PM PT (live B Loose SPY signal at 11:32). Claude close check stays on today as backup.
+
 ## 2026-12-04 (hybrid build chat)
 - Built the "scripts + AI" hybrid from HANDOFF.md: GitHub Actions trader (same rules as the Claude close check,
   starts in DRY RUN), self-checks with notes/ALERTS.md and ntfy phone alerts, nightly data refresh, morning

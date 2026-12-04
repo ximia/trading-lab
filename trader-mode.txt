@@ -1,0 +1,5 @@
+live
+# The on/off switch for the GitHub Actions trader (lab/trader.py).
+#   live    = places PAPER orders on Alpaca near the close (turned on by C, Dec 4 2026)
+#   dry-run = plans the trades with live quotes and places nothing
+# To stop it from your phone: edit this file on GitHub, change the first line to dry-run, commit.

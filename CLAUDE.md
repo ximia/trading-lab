@@ -31,8 +31,8 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 | Evening research | 4:43 PM weekdays | Market recap + tests one backlog idea |
 | Weekly review | Saturday 10:13 AM | Scoreboard, robustness re-checks of new "passes", proposals to C |
 
-GitHub Actions scripts (no AI, see README "Automation"): trader ~12:20-12:40 PM (dry run until repo variable
-TRADER_MODE=live), self-checks after each trader run, morning numbers ~5:20 AM, data refresh ~2:05 PM.
+GitHub Actions scripts (no AI, see README "Automation"): trader ~12:20-12:40 PM (places the paper trades since
+Dec 4; on/off switch `trader-mode.txt`), self-checks after each trader run, morning numbers ~5:20 AM, data refresh ~2:05 PM.
 Strategy settings live in `lab/config.py`: changing them is a strategy rule change (C approves in chat).
 Bugs in the scripts: fix, run `python -m pytest -q`, log in AUDIT_LOG.
 

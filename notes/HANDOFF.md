@@ -18,18 +18,26 @@ Last updated: 2026-12-04 (hybrid build chat). Update this file whenever the plan
 | (old close check) | trig_01SBboVgvWvLdd5r9n4GYtjd | | paused, can delete |
 | (old weekly) | trig_01QDpie29YoTJbxpXumyFn9J | | paused, can delete |
 
-## Hybrid "scripts + AI": BUILT (Dec 4), starts in dry run
+## Hybrid "scripts + AI": BUILT and LIVE (paper) since Dec 4, 11:45 AM PT
+
+C asked to skip the multi-day dry-run comparison and start paper trading with the script right away.
+Switch: `trader-mode.txt` = `live` (GitHub blocks this session from setting repo variables, so the switch is a file;
+a repo variable TRADER_MODE, if C ever sets one, overrides it). To stop: edit the file to `dry-run`.
+Today (Dec 4) the Claude close check (12:38 PM) stays ON as a backup for the first live run: the trader runs
+first (~12:20 PM); both use the same client_order_id, so Alpaca rejects a duplicate, and the Claude task skips a
+ticker that already has the strategy's spread. Plan: once the first live run is confirmed OK, pause the Claude
+close check (trig_01XYFtkDDS6CXaSrC6rehJer).
 Principle (C confirmed): scripts do anything fast or mechanical (live prices, orders, rule checks);
 AI does anything that needs thinking (news, research, judgment, fixes, reviews).
 
 | Piece | Files | Status |
 | --- | --- | --- |
 | Connection check (paper only) | `lab/broker.py`, `check-connection.yml` | built; runs on push and on demand |
-| Trader (daily close check) | `lab/trader.py`, `lab/config.py`, `lab/positions.py`, `lab/ledger.py`, `trade.yml` | built, DRY RUN until `TRADER_MODE=live` |
+| Trader (daily close check) | `lab/trader.py`, `lab/config.py`, `lab/positions.py`, `lab/ledger.py`, `trade.yml` | LIVE paper since Dec 4 (`trader-mode.txt`) |
 | Self-checks + alerts | `lab/checks.py`, `lab/notify.py`, `notes/ALERTS.md`, `checks.yml` | built; run after every trader run |
 | Nightly data refresh | `lab/refresh.py`, `refresh-data.yml` | built (2:05 PM PT winter) |
 | Morning numbers | `lab/morning.py`, `morning.yml` | built (5:20 AM PT winter) |
-| Offline tests | `tests/`, `tests.yml` | 18 tests pass with a simulated Alpaca account |
+| Offline tests | `tests/`, `tests.yml` | 19 tests pass with a simulated Alpaca account |
 
 How the trader matches the Claude close check: same strategies, tags, limits, signals (`lab.rsi2`, --start 2026-12-04,
 live Alpaca price), contract choice (expiration closest to 14 days, 10-18; short put delta ~-0.30; call delta ~0.50),
@@ -58,11 +66,11 @@ Known edges (for the watchdog)
 ## Next steps
 1. Done: connection verified (see status below).
 2. Optional: ntfy app, private topic name, repo secret NTFY_TOPIC (check-connection sends a test alert).
-3. Dry-run comparison, 3-5 trading days: leave TRADER_MODE unset. Each day compare runs/<date>-trader.md
-   (signals, contracts, planned prices) with the Claude close-check result. A manual dry run any time:
-   Actions -> "Trader (daily close check)" -> Run workflow (box checked).
-4. Cutover (C decides in chat): set repo variable TRADER_MODE = live (Settings -> Secrets and variables ->
-   Actions -> Variables) and pause the Claude close check (trig_01XYFtkDDS6CXaSrC6rehJer) the same day.
+3. Skipped at C's request: the dry-run comparison. Cutover done Dec 4 (trader-mode.txt = live).
+4. Confirm the first live run (Dec 4 ~12:20 PM, runs/2026-12-04-trader.md), then pause the Claude close check.
+   A manual dry run any time: Actions -> "Trader (daily close check)" -> Run workflow (box checked).
+   When the market is closed: options on SPY/QQQ/IWM trade weekdays only (9:30-4:15 ET); Alpaca's 24/5 overnight
+   session is stocks only, and nothing trades on weekends. The RSI-2 rules decide near the close anyway.
 5. AI after cutover (to set up in chat):
    - Watchdog (replaces the auditor, ~1:47 PM): read notes/ALERTS.md and runs/last_checks.json; if today is clean,
      stop at once; else investigate, fix bugs (tests must pass), log in AUDIT_LOG, mark the alert section fixed,
@@ -82,4 +90,4 @@ Strategy rules (entries, exits, sizing, new strategies; `lab/config.py`) -> prop
   Loose SPY signal (RSI(2) 15.1) and planned Dec 18 716/711 puts, mid 1.05 credit, max risk $417. Checks clean.
 - Scheduled dry runs start today (12:20 / 12:38 PM PT) next to the Claude close check: day 1 of the comparison.
 - NTFY_TOPIC: not set yet (optional).
-- TRADER_MODE: not set (= dry run).
+- Dec 4 ~11:45 PT: C said start paper trading now -> trader-mode.txt = live.

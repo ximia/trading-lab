@@ -1,0 +1,43 @@
+name: D Wild (intraday breakout)
+# Strategy D's intraday part (lab/wild.py): every 15 minutes while the market is open it looks for a
+# fresh SPY first-hour breakout, manages the trade, and closes it ~20 minutes before the close.
+# Mode: trader-mode.txt (live / dry-run). D's dip part runs inside the daily trader.
+
+on:
+  schedule:
+    - cron: "*/15 13-20 * * 1-5"      # every 15 min, 13:00-20:45 UTC (covers winter and summer hours)
+    - cron: "50,55 19,20 * * 1-5"     # extra checks just before the close (summer 20:00, winter 21:00 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trader
+  cancel-in-progress: false
+
+jobs:
+  wild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Check for a breakout and manage the trade
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TRADER_MODE: ${{ vars.TRADER_MODE }}
+        run: python -m lab.wild
+      - name: Save the ledger and D's scoreboard
+        if: always()
+        run: |
+          .github/save-to-repo.sh "wild: $(date -u +%F' '%H:%M)" ledger runs

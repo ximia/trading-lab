@@ -7,7 +7,7 @@ Priority 1 is tested first.
 | --- | --- | --- | --- | --- | --- |
 | 1 | Re-test RSI-2 put spreads with real historical option prices (Alpaca option bars, Feb 2024+) | Validation | 1 | todo | |
 | 2 | RSI-2 put-spread exits: take profit at 50% of credit, stop at 2x credit | Options management | 1 | todo | |
-| 3 | Bear version for downtrends: RSI-2 > 90 below the 200-day avg -> bear call spread | Swing | 1 | todo | |
+| 3 | Bear version for downtrends: RSI-2 > 90 below the 200-day avg -> bear call spread | Swing | 1 | fail | results/2026-12-04-wild-d.md (0 of 12 versions profitable on 2024-2026, few trades) |
 | 4 | RSI-2 on sector ETFs (XLK, XLF, XLE, XLV, XLI) and mega caps | Swing | 2 | todo | |
 | 5 | IBS dip buy (close near the day's low) | Swing 1-3 days | 2 | todo | |
 | 6 | VIX spike buy (VIX far above its 10-day average) | Swing | 2 | todo | |
@@ -19,6 +19,7 @@ Priority 1 is tested first.
 | 12 | MES futures versions of the winners (for C's prop account) | Futures | 3 | todo | |
 | - | RSI-2 classic | Swing | - | live (A, C) | results/2026-12-04-round1.md |
 | - | RSI-2 loose | Swing | - | live (B) | results/2026-12-04-sizing.md |
+| - | D Wild: RSI-2 < 30 dip (4 tickers) + SPY first-hour breakout, self-benching | Combo | - | live (D, paper experiment from Dec 7) | results/2026-12-04-wild-d.md |
 | - | First-hour breakout | Day trade | - | weak | results/2026-12-04-round1.md |
 | - | Prior-day high/low retest (EllyDTrades video) | Day trade | - | fail | results/2026-12-04-round1.md |
 | - | Gap fade/follow, trend filter, first-hour follow, intraday momentum | Day trade | - | fail | results/2026-12-04-round1.md |

@@ -8,7 +8,7 @@ open legs; pairing its open and close orders gives its closed trades and P/L.
 import re
 from datetime import date
 
-from lab.config import LAB_TAGS, OTHER_TAGS, TAG_KIND
+from lab.config import LAB_TAGS, OTHER_TAGS, SPREAD_TAGS, TAG_KIND
 
 
 def parse_occ(sym):
@@ -23,7 +23,7 @@ def parse_occ(sym):
 
 def tag_of(client_order_id):
     t = (client_order_id or "").split("-")[0]
-    return t if t in LAB_TAGS | OTHER_TAGS else None
+    return t if t in SPREAD_TAGS | OTHER_TAGS else None
 
 
 def base_id(client_order_id):
@@ -37,7 +37,10 @@ def _f(x):
 
 def order_legs(o):
     """Filled legs of an order: [{symbol, side, intent, qty, price}] (works for single-leg too)."""
-    legs = o.get("legs") or [o]
+    if o.get("order_class") == "mleg":
+        legs = o.get("legs") or []
+    else:                                   # simple order, or bracket/oto/oco: the parent fill + its exit legs
+        legs = [o] + list(o.get("legs") or [])
     out = []
     for l in legs:
         q = _f(l.get("filled_qty"))
@@ -82,6 +85,8 @@ def _describe(legs, width_hint=None):
         return "put_credit", ks - kl, qty
     if pa[2] == "call" and kl < ks:
         return "call_debit", ks - kl, qty
+    if pa[2] == "put" and kl > ks:
+        return "put_debit", kl - ks, qty
     return "other", abs(ks - kl), qty
 
 
@@ -96,7 +101,7 @@ def spread_book(orders, today=None):
     filled = [o for o in orders if _f(o.get("filled_qty")) > 0]
     filled.sort(key=lambda o: o.get("filled_at") or o.get("submitted_at") or "")
     open_out, closed_out = [], []
-    for tag in sorted(LAB_TAGS):
+    for tag in sorted(SPREAD_TAGS):
         mine = [o for o in filled if tag_of(o.get("client_order_id")) == tag]
         # pair open and close orders on the same set of contracts
         stack = {}
@@ -131,7 +136,7 @@ def spread_book(orders, today=None):
             risk = None
             if entry is not None and kind == "put_credit":
                 risk = round((width + entry) * 100 * qty, 2)        # entry is negative (credit)
-            elif entry is not None and kind == "call_debit":
+            elif entry is not None and kind in ("call_debit", "put_debit"):
                 risk = round(entry * 100 * qty, 2)
             open_out.append({"tag": tag, "ticker": ticker, "expiration": exp, "kind": kind, "width": width,
                              "qty": qty, "legs": legs, "entry_net": entry, "open_order": opener,

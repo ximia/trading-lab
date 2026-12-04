@@ -34,6 +34,9 @@ VERSIONS = {
     "classic": dict(entry=10, trend=True, exit="sma5"),
     # loose: RSI(2) < 25, no trend filter, sell after 3 trading days (~25 signals a year per ticker)
     "loose": dict(entry=25, trend=False, exit="days3"),
+    # wild: strategy D's dip part. RSI(2) < 30, no trend filter, sell after 3 trading days.
+    # Dec 4 study (results/2026-12-04-wild-d.md): profitable on unseen 2024-2026 data on SPY, QQQ, IWM, DIA.
+    "wild": dict(entry=30, trend=False, exit="days3"),
 }
 
 

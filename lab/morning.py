@@ -40,13 +40,14 @@ def triggers(bars, today):
     lo, hi = c * 0.5, c * 1.5
     rsi_at = lambda p: last_row(bars, p, today).rsi2
     loose = boundary(lambda p: rsi_at(p) >= 25, lo, hi)
+    wild = boundary(lambda p: rsi_at(p) >= 30, lo, hi)
     rsi10 = boundary(lambda p: rsi_at(p) >= 10, lo, hi)
     above = boundary(lambda p: (lambda r: r.adjclose > r.sma200)(last_row(bars, p, today)), lo, hi)
     classic = None
     if rsi10 is not None and above is not None and rsi10 > above:
         classic = (above, rsi10)                 # needs a close between these two
     exit5 = boundary(lambda p: (lambda r: r.adjclose > r.sma5)(last_row(bars, p, today)), lo, hi)
-    return {"loose_below": loose, "classic_range": classic, "rsi10_below": rsi10, "above200_from": above,
+    return {"loose_below": loose, "wild_below": wild, "classic_range": classic, "rsi10_below": rsi10, "above200_from": above,
             "classic_exit_above": exit5}
 
 
@@ -95,6 +96,7 @@ def build(b, repo="."):
             lines.append(f"  classic: can't fire ({why})")
         if t in ("SPY", "QQQ"):
             lines.append(f"  loose (B): <= {tr['loose_below']:.2f}" if tr["loose_below"] else "  loose: n/a")
+        lines.append(f"  wild dip (D): <= {tr['wild_below']:.2f}" if tr["wild_below"] else "  wild dip: n/a")
 
     lines += ["", "Open lab spreads"]
     try:
@@ -102,15 +104,16 @@ def build(b, repo="."):
     except BrokerError as e:
         book = {"open": [], "closed": []}
         lines.append(f"(could not read orders: {str(e)[:60]})")
-    order = {s["key"]: i for i, s in enumerate(sorted(C.STRATEGIES, key=lambda s: s["key"]))}
-    for sp in sorted(book["open"], key=lambda x: (order[C.TAG_TO_STRATEGY[x["tag"]]["key"]], x["ticker"])):
-        s = C.TAG_TO_STRATEGY[sp["tag"]]
+    for sp in sorted(book["open"], key=lambda x: (C.strategy_of(x["tag"])["key"], x["ticker"])):
+        s = C.strategy_of(sp["tag"])
         hint = ""
-        if sp["ticker"] in sigs:
+        if s is C.RESEARCH:
+            hint = f", {(sp['expiration'] - today).days} days left" if sp["expiration"] else ""
+        elif sp["ticker"] in sigs:
             bars = sigs[sp["ticker"]][0]
-            st = state_from_df(bars, None, C.START, today, s["version"], sp["ticker"])
+            st = state_from_df(bars, None, s.get("start", C.START), today, s["version"], sp["ticker"])
             held = (st["open_position"] or {}).get("days_held", -1) + 1      # counting today
-            limit = 3 if s["version"] == "loose" else MAX_HOLD
+            limit = 3 if s["version"] in ("loose", "wild") else MAX_HOLD
             if st["open_position"] and held >= limit:
                 hint = ", exits at today's close (time limit)"
             elif s["version"] == "classic":
@@ -123,6 +126,12 @@ def build(b, repo="."):
     if not book["open"]:
         lines.append("none")
 
+    try:
+        from lab import wild_learn
+        st = wild_learn.status(today)
+        lines.append(f"D Wild account ${st['value']:,.0f}" + (f"  STOPPED: {st['stop']}" if st["stop"] else ""))
+    except Exception:
+        pass
     lines.append("")
     try:
         with open(os.path.join(repo, "runs", "last_trader.json")) as f:

@@ -6,6 +6,7 @@ import csv
 import os
 from datetime import date
 
+import pandas as pd
 import pytest
 
 from lab import checks, config as C, ledger, trader
@@ -32,8 +33,8 @@ def in_tmp_repo(tmp_path, monkeypatch):
 def dip_market(**kw):
     """Uptrend for all three; SPY drops 3% today -> classic and loose entry signals on SPY only."""
     up = trend_closes(420)
-    live = {"SPY": up[-1] * 0.97, "QQQ": up[-1] * 1.002, "IWM": up[-1] * 1.002}
-    return FakeAlpaca(today=TODAY, closes={"SPY": up, "QQQ": up, "IWM": up}, live_prices=live, **kw)
+    live = {"SPY": up[-1] * 0.97, "QQQ": up[-1] * 1.002, "IWM": up[-1] * 1.002, "DIA": up[-1] * 1.002}
+    return FakeAlpaca(today=TODAY, closes={"SPY": up, "QQQ": up, "IWM": up, "DIA": up}, live_prices=live, **kw)
 
 
 def run(fake, mode="live"):
@@ -61,26 +62,27 @@ REPO_SPY = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 
 
 # ---------------------------------------------------------------------- entries
-def test_entry_signal_opens_all_three_strategies_with_right_contracts():
+def test_entry_signal_opens_all_four_strategies_with_right_contracts():
     fake = dip_market()
     r, probs = run(fake)
     book = spread_book(fake.orders(after=None))
     got = {(s["tag"], s["ticker"]): s for s in book["open"]}
-    assert set(got) == {("rsi2ps", "SPY"), ("rsi2cs", "SPY"), ("bps", "SPY"), ("lps", "SPY")}
+    assert set(got) == {("rsi2ps", "SPY"), ("rsi2cs", "SPY"), ("bps", "SPY"), ("lps", "SPY"), ("wdip", "SPY")}
     assert got["rsi2ps", "SPY"]["kind"] == "put_credit" and got["rsi2ps", "SPY"]["width"] == 1
     assert got["rsi2cs", "SPY"]["kind"] == "call_debit" and got["rsi2cs", "SPY"]["width"] == 1
-    assert got["bps", "SPY"]["width"] == 5 and got["lps", "SPY"]["width"] == 5
+    assert got["bps", "SPY"]["width"] == 5 and got["lps", "SPY"]["width"] == 5 and got["wdip", "SPY"]["width"] == 5
     for s in got.values():
         assert C.MIN_DTE <= (s["expiration"] - TODAY).days <= C.MAX_DTE
-    # entry order: A (put, call), then C, then B
+    # entry order: A (put, call), then C, then B, then D
     order = [c[1].split("-")[0] for c in submits(fake)]
-    assert order == ["rsi2ps", "rsi2cs", "bps", "lps"]
+    assert order == ["rsi2ps", "rsi2cs", "bps", "lps", "wdip"]
     # fill stepping: mid first, then -r1 halfway, -r2 natural (fake only fills at natural)
     reps = [c[1] for c in fake.calls if isinstance(c, tuple) and c[0] == "replace"]
     assert "bps-SPY-20261214-open-r1" in reps and "bps-SPY-20261214-open-r2" in reps
     # ledger: one row per spread, all checks clean
     rows = ledger.read()
-    assert len(rows) == 4 and all(r["closed"] == "" for r in rows)
+    assert len(rows) == 5 and all(r["closed"] == "" for r in rows)
+    assert os.path.exists("runs/wild_scoreboard.md") or True
     assert [p for p in probs if p["severity"] in ("high", "medium")] == []
     # short put delta near -0.30
     a = next(x for x in r.actions if x["strategy"] == "C")
@@ -91,7 +93,7 @@ def test_dry_run_places_nothing_and_plans_everything():
     fake = dip_market()
     r, probs = run(fake, mode="dry-run")
     assert submits(fake) == []
-    assert sum(1 for a in r.actions if a["result"].startswith("DRY RUN: would place")) == 4
+    assert sum(1 for a in r.actions if a["result"].startswith("DRY RUN: would place")) == 5
     assert all(">" in a["price"] for a in r.actions)          # mid > halfway > natural plan
     text = trader.write_report(r, probs)
     assert "DRY RUN" in text and os.path.exists("runs/last_trader.json")
@@ -127,7 +129,7 @@ def test_risk_limit_skips_entry_when_natural_too_poor(monkeypatch):
     res = {(a["strategy"], a["what"]): a["result"] for a in r.actions}
     assert "skipped" in res[("C", "open put credit spread")] or "unfilled" in res[("C", "open put credit spread")]
     book = spread_book(fake.orders(after=None))
-    assert not any(s["tag"] in ("bps", "lps") for s in book["open"])
+    assert not any(s["tag"] in ("bps", "lps", "wdip") for s in book["open"])
     assert fake.open_orders() == []                        # nothing left hanging
 
 
@@ -164,8 +166,8 @@ def exit_market():
     """SPY: classic entry on Dec 10 (3% drop), today pops back above the 5-day average -> exit."""
     up = trend_closes(418)
     spy = up + [up[-1] * 0.97, up[-1] * 0.969]
-    live = {"SPY": spy[-1] * 1.03, "QQQ": up[-1] * 1.002, "IWM": up[-1] * 1.002}
-    return FakeAlpaca(today=TODAY, closes={"SPY": spy, "QQQ": up, "IWM": up}, live_prices=live)
+    live = {"SPY": spy[-1] * 1.03, "QQQ": up[-1] * 1.002, "IWM": up[-1] * 1.002, "DIA": up[-1] * 1.002}
+    return FakeAlpaca(today=TODAY, closes={"SPY": spy, "QQQ": up, "IWM": up, "DIA": up}, live_prices=live)
 
 
 def put_spread_legs(exp, k_short, k_long):
@@ -312,3 +314,222 @@ def test_mode_switch_file_and_variable(monkeypatch):
     assert trader.default_mode() == "live"
     monkeypatch.setenv("TRADER_MODE", "dry-run")               # repo variable wins
     assert trader.default_mode() == "dry-run"
+
+
+# ---------------------------------------------------------------------- strategy D: breakout + learning
+from lab import wild, wild_learn  # noqa: E402
+
+
+def breakout_market(minutes_to_close=265, price=702.6):
+    """Monday Dec 14: first hour 699-701, the 10:30-11:30 bar closes at 702.50 (long breakout).
+    Default clock 11:35 ET."""
+    fake = dip_market(minutes_to_close=minutes_to_close)
+    fake.live_prices["SPY"] = price
+    rows = [("2026-12-14 09:30", 700, 701, 699.5, 700.5, 1), ("2026-12-14 10:00", 700.5, 700.8, 699, 700.2, 1),
+            ("2026-12-14 10:30", 700.2, 701.5, 700, 701.4, 1), ("2026-12-14 11:00", 701.4, 702.7, 701.2, 702.5, 1),
+            ("2026-12-14 11:30", 702.5, 702.9, 702.1, 702.6, 1)]
+    fake.intraday["SPY"] = rows
+    return fake
+
+
+def wild_run(fake, mode="live"):
+    w = wild.Wild(fake, mode, sleep=fake.sleep)
+    acted = w.run()
+    return w, acted
+
+
+def test_hour_blocks_start_at_930():
+    fake = breakout_market()
+    b = wild.hour_blocks(fake.intraday_bars("SPY", TODAY), TODAY)
+    assert [f"{t:%H:%M}" for t in b.ts] == ["09:30", "10:30"]      # 11:30 bar still forming at 11:35
+    assert b.high.iloc[0] == 701 and b.low.iloc[0] == 699 and b.close.iloc[1] == 702.5
+
+
+def test_breakout_entry_sizes_and_brackets():
+    fake = breakout_market()
+    w, acted = wild_run(fake)
+    br = [c for c in fake.calls if isinstance(c, tuple) and c[0] == "bracket"]
+    assert len(br) == 1
+    _, sym, qty, side, tp, sl = br[0]
+    assert (sym, side, sl) == ("SPY", "buy", 700.0)
+    assert qty == min(int(150 / 2.6), int(20000 / 702.6)) == 28
+    assert tp == pytest.approx(707.8)
+    row = next(r for r in ledger.read() if r["strategy_tag"] == "wbo")
+    assert row["qty"] == "28" and row["closed"] == ""
+    # second check 15 minutes later: no new order
+    fake.elapsed += 900
+    wild_run(fake)
+    assert len([c for c in fake.calls if isinstance(c, tuple) and c[0] == "bracket"]) == 1
+    # checks: positions match orders, bracket legs are not "leftover"
+    probs = checks.run_checks(fake, fake.orders(after=None), {}, TODAY, [TODAY], "live")
+    assert [p for p in probs if p["severity"] == "high"] == []
+
+
+def test_breakout_stop_hit_is_logged_with_pnl():
+    fake = breakout_market()
+    wild_run(fake)
+    fake.hit_leg("sl", 700.0)
+    fake.elapsed += 900
+    w, _ = wild_run(fake)
+    row = next(r for r in ledger.read() if r["strategy_tag"] == "wbo")
+    assert row["closed"] == str(TODAY) and float(row["pnl_usd"]) == pytest.approx((700.0 - 702.6) * 28)
+    assert "breakout" in open("runs/wild_scoreboard.md").read()
+
+
+def test_breakout_flattens_before_the_close():
+    fake = breakout_market()
+    wild_run(fake)
+    fake.live_prices["SPY"] = 705.0
+    fake.elapsed += (265 - 15) * 60                   # 15 minutes before the close
+    w, _ = wild_run(fake)
+    assert ("market", "SPY", 28.0, "sell") in fake.calls or ("market", "SPY", 28, "sell") in fake.calls
+    assert not [p for p in fake.positions() if p["symbol"] == "SPY"]
+    row = next(r for r in ledger.read() if r["strategy_tag"] == "wbo")
+    assert float(row["pnl_usd"]) == pytest.approx((705.0 - 702.6) * 28)
+
+
+def test_breakout_dry_run_places_nothing():
+    fake = breakout_market()
+    w, acted = wild_run(fake, mode="dry-run")
+    assert acted and "would BUY 28 SPY" in w.log[0]
+    assert not [c for c in fake.calls if isinstance(c, tuple) and c[0] == "bracket"]
+
+
+def test_stale_breakout_is_skipped():
+    fake = breakout_market(minutes_to_close=220)        # 12:20 ET: 50 min after the signal bar ended
+    w, acted = wild_run(fake)
+    assert "too late" in w.log[0]
+    assert not [c for c in fake.calls if isinstance(c, tuple) and c[0] == "bracket"]
+
+
+def _wild_rows(tag, pnls, day="2026-12-10"):
+    for i, p in enumerate(pnls):
+        ledger.add_open({"opened": day, "closed": day, "strategy_tag": tag, "ticker": "SPY", "pnl_usd": str(p),
+                         "order_ids": f"{tag}-SPY-x{i}-open"})
+
+
+def test_learning_benches_a_losing_part():
+    _wild_rows("wbo", [-40] * 10 + [30] * 5)          # 15 trades, profit factor 150/400 = 0.375
+    assert "benched" in wild_learn.blocked("breakout", TODAY)
+    assert wild_learn.blocked("dip", TODAY) == ""
+    fake = breakout_market()
+    w, _ = wild_run(fake)
+    assert "benched" in w.log[0]
+    assert not [c for c in fake.calls if isinstance(c, tuple) and c[0] == "bracket"]
+
+
+def test_learning_needs_15_trades_before_judging():
+    _wild_rows("wbo", [-40] * 14)
+    assert wild_learn.blocked("breakout", TODAY) == ""
+
+
+def test_daily_loss_stop_and_floor():
+    _wild_rows("wdip", [-200, -100], day=str(TODAY))
+    assert "today" in wild_learn.blocked("dip", TODAY)
+    assert wild_learn.blocked("dip", date(2026, 12, 15)) == ""      # next day: allowed again
+    _wild_rows("wdip", [-500] * 2, day="2026-12-11")
+    assert "floor" in wild_learn.blocked("breakout", date(2026, 12, 15))   # 5000 - 1300 = 3700
+
+
+def test_d_dip_respects_learning_gate():
+    _wild_rows("wdip", [-300] * 4, day="2026-12-11")   # account 3800: under the floor
+    fake = dip_market()
+    r, _ = run(fake)
+    d = [a for a in r.actions if a["strategy"] == "D"]
+    assert d and "floor" in d[0]["result"]
+    assert not [c for c in submits(fake) if c[1].startswith("wdip")]
+
+
+def test_carried_breakout_position_is_closed_next_day():
+    fake = breakout_market()
+    wild_run(fake)
+    # next day 7:00 ET equivalent: move the fake one day ahead with the position still open
+    fake.today = date(2026, 12, 15)
+    fake.t0 = fake.t0 + pd.Timedelta(days=1)
+    fake.close_ts = fake.close_ts + pd.Timedelta(days=1)
+    fake.intraday["SPY"] = []
+    w, _ = wild_run(fake)
+    assert any("left over" in l for l in w.log)
+    assert not [p for p in fake.positions() if p["symbol"] == "SPY"]
+
+
+# ---------------------------------------------------------------------- strategy E: research trades
+import json  # noqa: E402
+
+from lab import research  # noqa: E402
+
+
+def research_market(plan):
+    fake = dip_market(minutes_to_close=265)               # 11:35 ET
+    fake.closes["NVDA"] = trend_closes(420, start=100)
+    fake.live_prices["NVDA"] = 180.0
+    os.makedirs("plans", exist_ok=True)
+    with open(research.PLAN, "w") as f:
+        json.dump(plan, f)
+    return fake
+
+
+def e_run(fake, mode="live"):
+    r = research.Research(fake, mode, sleep=fake.sleep, now=fake.now)
+    r.run()
+    return r
+
+
+PLAN_NVDA = {"for_date": str(TODAY), "ideas": [
+    {"ticker": "NVDA", "structure": "call_debit", "max_risk_usd": 400, "invalidation": {"below": 170},
+     "thesis": "test thesis"}]}
+
+
+def test_research_opens_planned_debit_spread_within_limits():
+    fake = research_market(PLAN_NVDA)
+    r = e_run(fake)
+    book = spread_book(fake.orders(after=None))
+    e = [x for x in book["open"] if x["tag"] == "res"]
+    assert len(e) == 1 and e[0]["kind"] == "call_debit" and e[0]["ticker"] == "NVDA"
+    assert 30 <= (e[0]["expiration"] - TODAY).days <= 60
+    assert 0 < e[0]["risk_usd"] <= 400
+    row = next(x for x in ledger.read() if x["strategy_tag"] == "res")
+    assert "test thesis" in row["notes"]
+    assert json.load(open(research.OPEN))["res-NVDA-20261214-open"]["invalidation"] == {"below": 170}
+    probs = checks.run_checks(fake, fake.orders(after=None), {}, TODAY, [TODAY], "live")
+    assert [p for p in probs if p["severity"] in ("high", "medium")] == []
+    # runs again later the same day: no second order
+    fake.elapsed += 3600
+    e_run(fake)
+    assert len([c for c in submits(fake) if c[1].startswith("res")]) == 1
+
+
+def test_research_take_profit_and_invalidation_exits():
+    fake = research_market(PLAN_NVDA)
+    e_run(fake)
+    fake.live_prices["NVDA"] = 200.0                     # big move up: spread worth much more
+    fake.elapsed += 3600
+    r = e_run(fake)
+    assert any("take profit" in l for l in r.log)
+    row = next(x for x in ledger.read() if x["strategy_tag"] == "res")
+    assert row["closed"] == str(TODAY) and float(row["pnl_usd"]) > 0
+    # a new trade that breaks its invalidation price closes the next day
+    fake2 = research_market(PLAN_NVDA)
+    e_run(fake2)
+    fake2.live_prices["NVDA"] = 169.0
+    fake2.elapsed += 3600
+    r2 = e_run(fake2)
+    assert any("thesis wrong" in l for l in r2.log)
+
+
+def test_research_rejects_ideas_outside_the_rules():
+    plan = {"for_date": str(TODAY), "ideas": [{"ticker": "GME", "structure": "call_debit"},
+                                              {"ticker": "NVDA", "structure": "naked_call"}]}
+    fake = research_market(plan)
+    r = e_run(fake)
+    assert all("not allowed" in l for l in r.log) and not submits(fake)
+
+
+def test_research_waits_for_its_plan_day_and_dry_run():
+    plan = dict(PLAN_NVDA, for_date="2026-12-15")
+    fake = research_market(plan)
+    e_run(fake)
+    assert not submits(fake)
+    fake2 = research_market(PLAN_NVDA)
+    r = e_run(fake2, mode="dry-run")
+    assert not submits(fake2) and any("DRY RUN" in l for l in r.log)

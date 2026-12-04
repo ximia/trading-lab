@@ -28,7 +28,13 @@ def state(csv, now=None):
     if now:
         now = pd.Timestamp(now).tz_localize("America/New_York") if pd.Timestamp(now).tzinfo is None else pd.Timestamp(now)
         bars = bars[bars.ts + pd.Timedelta(hours=1) <= now].reset_index(drop=True)
-    out = {"day": str(today), "completed_bars": len(bars)}
+    return state_from_bars(bars, str(today))
+
+
+def state_from_bars(bars, day):
+    """Same rules on today's COMPLETED hourly bars (ts in New York time, first bar 09:30)."""
+    bars = bars.sort_values("ts").reset_index(drop=True)
+    out = {"day": str(day), "completed_bars": len(bars)}
     if len(bars) == 0 or bars.ts.iloc[0].strftime("%H:%M") != "09:30":
         out["status"] = "first hour not complete yet"
         return out

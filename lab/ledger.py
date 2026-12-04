@@ -8,7 +8,7 @@ from lab.positions import base_id, parse_occ
 PATH = "ledger/trades.csv"
 COLUMNS = ["opened", "closed", "strategy_tag", "ticker", "structure", "legs", "qty", "entry_price",
            "exit_price", "max_risk_usd", "pnl_usd", "account", "order_ids", "notes"]
-STRUCTURE = {"put_credit": "put credit spread", "call_debit": "call debit spread"}
+STRUCTURE = {"put_credit": "put credit spread", "call_debit": "call debit spread", "put_debit": "put debit spread"}
 
 
 def read(path=PATH):

@@ -39,12 +39,17 @@ buy W dollars lower, 10-18 days to expiration, 1 contract).
 | A | Small | classic | SPY, QQQ | $2,000 | $1 (+ $1 call debit spread) | `rsi2ps`, `rsi2cs` | $100 per spread, $300 open |
 | B | Loose | loose | SPY, QQQ | $5,000 | $5 | `lps` | $450 per spread, 3 open |
 | C | Big | classic | SPY, QQQ, IWM | $5,000 | $5 | `bps` | $450 per spread, 3 open |
+| E | Research (from Dec 7) | Claude's evening research (news, trend, levels, candles) | SPY, QQQ, IWM, AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA | $5,000 | call/put debit spreads 30-60 days out | `res` | $500 per trade, 3 open, $1,500 open risk; exits +50% / -50% / 10 days left / invalidation |
+| D | Wild (experiment, from Dec 7) | wild dip + intraday breakout | SPY, QQQ, IWM, DIA (+ SPY shares) | $5,000 | $5 | `wdip`, `wbo` | $450 per spread, 4 open, $2,000 open risk; breakout ~$150 risk |
 
 Signals (`python -m lab.rsi2 state --version classic|loose`):
 - classic: enter near the close when RSI(2) < 10 and the close is above its 200-day average; exit at the close
   on the first day the close is above its 5-day average, or after 10 trading days. About 8-12 signals a year per ticker.
 - loose: enter near the close when RSI(2) < 25 (no trend filter); exit at the close 3 trading days later.
   About 25 signals a year per ticker.
+- wild (D's dip part): like loose but RSI(2) < 30, on SPY, QQQ, IWM, DIA. D also trades the SPY first-hour
+  breakout in shares every day it fires (lab/wild.py, checked every 15 minutes), learns from its own results
+  (lab/wild_learn.py: benches a losing part, daily loss stop, account floor). See results/2026-12-04-wild-d.md.
 
 Why $5 spreads for B and C: trading costs are charged per contract, so on $1 spreads they eat most of the edge
 (see results/2026-12-04-sizing.md). A stays at $1 as the small, low-risk baseline.
@@ -59,6 +64,8 @@ Keys live only in repo secrets: `ALPACA_API_KEY`, `ALPACA_SECRET_KEY` (paper), o
 | --- | --- | --- |
 | Trader (daily close check) | ~12:20-12:40 PM trading days | Same rules as the Claude close check. Live prices and quotes from Alpaca at that moment. LIVE paper trading since Dec 4; switch in `trader-mode.txt` (`live` / `dry-run`) |
 | Self-checks | after every trader run (also on demand) | Trades vs rules, positions vs orders, risk limits, leftover orders, ledger vs fills |
+| D Wild (intraday breakout) | every 15 min while open | SPY first-hour breakout for strategy D: enter, manage, close before the bell |
+| E Research (place and manage) | ~7:10 AM and ~12:10 PM trading days | Places the trades Claude planned in `plans/E.json`; checks E's exits |
 | Morning numbers | ~5:20 AM trading days | Levels, VIX, RSI(2) trigger prices, open spreads and exit prices, last trader run |
 | Refresh research data | ~2:05 PM trading days | Re-downloads `data/` (research only) |
 | Check connection | on demand | Confirms the keys reach a PAPER account; tests data and phone alerts |

@@ -28,11 +28,13 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 | Morning brief | 5:47 AM weekdays | Levels, news, events, lab status, lesson |
 | Close check | 12:38 PM weekdays | RSI-2 signals; opens/closes paper spreads for A, B, C |
 | Auditor | 1:47 PM weekdays | Checks today's trades, ledger and positions against the rules; logs problems |
-| Evening research | 4:43 PM weekdays | Market recap + tests one backlog idea |
+| Evening research + E plans | 4:43 PM weekdays | Shared market research; writes E's trade plan (plans/E.json); D/E reviews; tests one backlog idea |
 | Weekly review | Saturday 10:13 AM | Scoreboard, robustness re-checks of new "passes", proposals to C |
 
 GitHub Actions scripts (no AI, see README "Automation"): trader ~12:20-12:40 PM (places the paper trades since
-Dec 4; on/off switch `trader-mode.txt`), self-checks after each trader run, morning numbers ~5:20 AM, data refresh ~2:05 PM.
+Dec 4; on/off switch `trader-mode.txt`), D Wild breakout every 15 min (lab/wild.py), self-checks after each trader run,
+E executor (lab/research.py) ~7:10 AM and ~12:10 PM, morning numbers ~5:20 AM, data refresh ~2:05 PM.
+D's own scoreboard: runs/wild_scoreboard.md. E's lessons: notes/E_LESSONS.md.
 Strategy settings live in `lab/config.py`: changing them is a strategy rule change (C approves in chat).
 Bugs in the scripts: fix, run `python -m pytest -q`, log in AUDIT_LOG.
 

@@ -160,7 +160,27 @@ class Alpaca:
             "symbol": symbol, "qty": str(qty), "side": side, "type": "market", "time_in_force": "day",
             "client_order_id": client_order_id})
 
+    def submit_bracket(self, symbol, qty, side, take_profit, stop_loss, client_order_id):
+        """Market entry with a take-profit limit and a stop-loss attached (shares, day order)."""
+        self._require_paper()
+        return self._trade("POST", "/v2/orders", body={
+            "symbol": symbol, "qty": str(qty), "side": side, "type": "market", "time_in_force": "day",
+            "order_class": "bracket", "client_order_id": client_order_id,
+            "take_profit": {"limit_price": f"{take_profit:.2f}"}, "stop_loss": {"stop_price": f"{stop_loss:.2f}"}})
+
     # ------------------------------------------------------------------ market data
+    def intraday_bars(self, symbol, day, timeframe="30Min", feed="iex"):
+        """Today's bars (real-time IEX feed on the free plan) as a DataFrame: ts (New York), OHLCV."""
+        start = pd.Timestamp(f"{day} 04:00", tz=NY).tz_convert("UTC")
+        r = self._data("/v2/stocks/bars", params={"symbols": symbol, "timeframe": timeframe, "start": _iso(start),
+                                                    "feed": feed, "limit": 10000})
+        rows = (r.get("bars") or {}).get(symbol, [])
+        if not rows:
+            return pd.DataFrame(columns=["ts", "open", "high", "low", "close", "volume"])
+        df = pd.DataFrame(rows).rename(columns={"o": "open", "h": "high", "l": "low", "c": "close", "v": "volume"})
+        df["ts"] = pd.to_datetime(df["t"], utc=True).dt.tz_convert(NY)
+        return df[["ts", "open", "high", "low", "close", "volume"]].sort_values("ts").reset_index(drop=True)
+
     def latest_price(self, symbol):
         r = self._data(f"/v2/stocks/{symbol}/trades/latest", params={"feed": "iex"})
         return float(r["trade"]["p"])

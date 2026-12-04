@@ -29,7 +29,7 @@ from math import exp, log, sqrt
 
 import pandas as pd
 
-from lab import checks, config as C, ledger, notify
+from lab import checks, config as C, ledger, notify, wild_learn
 from lab.broker import Alpaca, BrokerError, NotPaperError
 from lab.positions import base_id, leg_nets, legs_text, parse_occ, spread_book, tag_of
 from lab.rsi2 import _ncdf, bs_call, bs_put, state_from_df
@@ -157,8 +157,9 @@ class Run:
 
     # ------------------------------------------------------------------ signals
     def compute_signals(self):
-        versions = {}
+        versions, start = {}, {}
         for s in C.STRATEGIES:
+            start[s["version"]] = s.get("start", C.START)
             for t in s["tickers"]:
                 versions.setdefault(t, set()).add(s["version"])
         for t in C.TICKER_ORDER:
@@ -171,7 +172,7 @@ class Run:
                 self.problem("high", f"{t}: no price data, {t} skipped today", str(e))
                 continue
             for v in sorted(versions[t]):
-                self.signals[(t, v)] = state_from_df(bars, price, C.START, self.today, v, label=t)
+                self.signals[(t, v)] = state_from_df(bars, price, start[v], self.today, v, label=t)
 
     def trading_days_until(self, d):
         return sum(1 for x in self.trading_days if self.today < x <= d)
@@ -243,6 +244,11 @@ class Run:
                 if any(x["ticker"] == t for x in mine):
                     self.act(s["key"], t, "entry signal", "", result="skipped: already has a spread on " + t)
                     continue
+                if s["key"] == C.WILD["key"]:            # D learns from its own results (lab/wild_learn.py)
+                    why = wild_learn.blocked("dip", self.today, ledger.read(os.path.join(self.repo, ledger.PATH)))
+                    if why:
+                        self.act(s["key"], t, "entry signal", f"RSI(2) {sig['rsi2']}", result="skipped: " + why)
+                        continue
                 for spdef in s["spreads"]:
                     mine, open_risk = self.strategy_open(book, s)
                     added = self.open_spread(s, spdef, t, sig, len(mine), open_risk)
@@ -303,8 +309,7 @@ class Run:
         return {"tag": tag, "ticker": ticker, "risk_usd": risk}
 
     def pick_contracts(self, kind, ticker, W):
-        price = self.signals[(ticker, "classic")]["price_used"] if (ticker, "classic") in self.signals \
-            else self.signals[(ticker, "loose")]["price_used"]
+        price = next(v for k, v in self.signals.items() if k[0] == ticker)["price_used"]
         typ = "put" if kind == "put_credit" else "call"
         lo, hi = (price * 0.85, price * 1.01) if typ == "put" else (price * 0.97, price * 1.08)
         snaps = self.b.option_snapshots(ticker, typ, expiration_gte=self.today + timedelta(days=C.MIN_DTE),
@@ -506,6 +511,13 @@ def virtual_accounts(book):
         rows.append({"strategy": f"{s['key']} {s['name']}", "bankroll": s["bankroll"], "closed_trades": len(closed),
                      "closed_pnl": round(pnl, 2), "value": round(s["bankroll"] + pnl, 2),
                      "open_spreads": len(opn), "open_risk": round(sum(x["risk_usd"] or 0 for x in opn), 2)})
+    R = C.RESEARCH
+    closed = [x for x in book["closed"] if x["tag"] == R["tag"]]
+    opn = [x for x in book["open"] if x["tag"] == R["tag"]]
+    pnl = sum(x["pnl_usd"] for x in closed)
+    rows.append({"strategy": f"{R['key']} {R['name']}", "bankroll": R["bankroll"], "closed_trades": len(closed),
+                 "closed_pnl": round(pnl, 2), "value": round(R["bankroll"] + pnl, 2), "open_spreads": len(opn),
+                 "open_risk": round(sum(x["risk_usd"] or 0 for x in opn), 2)})
     return rows
 
 
@@ -515,13 +527,14 @@ def write_report(run, problems, repo="."):
     md = [f"# Trader run {run.today} {now_pt:%H:%M} PT ({mode})", ""]
     md += [f"Paper account confirmed. Minutes to the close at start: {run.start_minutes:.0f}."] + \
           [f"- {n}" for n in run.notes] + [""]
-    md += ["## Signals (live price)", "", "| Ticker | Price | RSI(2) | 5-day avg | 200-day avg | Classic | Loose |",
-           "| --- | --- | --- | --- | --- | --- | --- |"]
+    md += ["## Signals (live price)", "",
+           "| Ticker | Price | RSI(2) | 5-day avg | 200-day avg | Classic (A, C) | Loose (B) | Wild (D) |",
+           "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for t in C.TICKER_ORDER:
-        c, l = run.signals.get((t, "classic")), run.signals.get((t, "loose"))
-        base = c or l
+        c, l, w = (run.signals.get((t, v)) for v in ("classic", "loose", "wild"))
+        base = c or l or w
         if not base:
-            md.append(f"| {t} | n/a | | | | | |")
+            md.append(f"| {t} | n/a | | | | | | |")
             continue
 
         def word(sg):
@@ -530,7 +543,7 @@ def write_report(run, problems, repo="."):
             return "ENTRY" if sg["entry_signal_today"] else "EXIT" if sg["exit_signal_today"] else \
                 "in trade" if sg["rule_position_open"] else "no"
         md.append(f"| {t} | {base['price_used']:.2f} | {base['rsi2']} | {base['sma5']} | {base['sma200']} | "
-                  f"{word(c)} | {word(l)} |")
+                  f"{word(c)} | {word(l)} | {word(w)} |")
     md += ["", "## Actions", ""]
     if run.actions:
         md += ["| Strat | Ticker | What | Detail | Price | Max risk | Result |", "| --- | --- | --- | --- | --- | --- | --- |"]
@@ -572,7 +585,8 @@ def phone_message(run, problems):
     for p in problems:
         if p["severity"] in ("high", "medium"):
             lines.append(f"[{p['severity']}] {p['what']}")
-    rsi = [f"{t} {run.signals[(t, 'classic')]['rsi2']:.0f}" for t in C.TICKER_ORDER if (t, "classic") in run.signals]
+    rsi = [f"{t} {next(v for k, v in run.signals.items() if k[0] == t)['rsi2']:.0f}" for t in C.TICKER_ORDER
+           if any(k[0] == t for k in run.signals)]
     if rsi:
         lines.append("RSI(2): " + ", ".join(rsi))
     lines.append("Paper trades only." if run.live else "Dry run: nothing was placed.")
@@ -625,6 +639,7 @@ def main(argv=None):
     problems = run.problems + checks.run_checks(b, run.orders, run.signals, run.today, run.trading_days,
                                                 run.mode, actions=run.actions)
     write_report(run, problems)
+    wild_learn.write_scoreboard(run.today)
     checks.write_alerts(problems, source=f"trader {run.mode}")
     if run.actions or any(p["severity"] in ("high", "medium") for p in problems):
         n = len(run.actions)

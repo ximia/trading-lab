@@ -43,6 +43,7 @@ class FakeAlpaca:
         self.live_prices = live_prices or {}
         self.orders_ = []
         self.extra_positions = {}
+        self.intraday = {}
         self.calls = []
         self.paper_checked = False
 
@@ -106,7 +107,7 @@ class FakeAlpaca:
                          strike_gte=None, strike_lte=None):
         out = {}
         d = self.today
-        while d <= self.today + timedelta(days=40):
+        while d <= self.today + timedelta(days=70):
             if d.weekday() in (2, 4):                         # Wednesdays and Fridays
                 ok = (expiration_gte is None or d >= expiration_gte) and \
                      (expiration_lte is None or d <= expiration_lte) and (expiration is None or d == expiration)
@@ -161,10 +162,16 @@ class FakeAlpaca:
             o["status"] = "canceled"
 
     def _get(self, order_id):
-        return next(o for o in self.orders_ if o["id"] == order_id)
+        for o in self.orders_:
+            if o["id"] == order_id:
+                return o
+            for l in o.get("legs") or []:
+                if l.get("id") == order_id:
+                    return l
+        raise BrokerError("HTTP 404 order not found")
 
     def _try_fill(self, o):
-        if o["status"] != "new":
+        if o["status"] != "new" or o.get("order_class") != "mleg":
             return
         legs = o["legs"]
         nat = self._natural(legs)
@@ -199,7 +206,8 @@ class FakeAlpaca:
         return [dict(o) for o in self.orders_]
 
     def open_orders(self):
-        return [dict(o) for o in self.orders_ if o["status"] == "new"]
+        return [dict(o) for o in self.orders_ if o["status"] == "new"
+                or any(l["status"] == "new" for l in o.get("legs") or [] if o.get("order_class") != "mleg")]
 
     def positions(self):
         nets = leg_nets(self.orders_)
@@ -208,8 +216,55 @@ class FakeAlpaca:
         return [{"symbol": s, "qty": str(abs(q)), "side": "long" if q > 0 else "short"}
                 for s, q in nets.items() if q]
 
+    # ---- shares (strategy D breakout)
+    def _stock_order(self, cid, symbol, qty, side, typ, price=None, cls="simple", legs=None, status="new"):
+        if any(o["client_order_id"] == cid for o in self.orders_):
+            raise BrokerError("HTTP 422 client_order_id must be unique")
+        o = {"id": str(uuid.uuid4()), "client_order_id": cid, "symbol": symbol, "qty": str(qty), "side": side,
+             "type": typ, "order_class": cls, "status": status, "filled_qty": "0", "filled_avg_price": None,
+             "limit_price": f"{price:.2f}" if typ == "limit" and price else None,
+             "stop_price": f"{price:.2f}" if typ == "stop" and price else None,
+             "submitted_at": self.now().isoformat(), "filled_at": None, "legs": legs}
+        return o
+
+    def _fill_stock(self, o, price):
+        o.update(status="filled", filled_qty=o["qty"], filled_avg_price=f"{price:.2f}", filled_at=self.now().isoformat())
+
+    def submit_bracket(self, symbol, qty, side, take_profit, stop_loss, client_order_id):
+        assert self.paper_checked
+        self.calls.append(("bracket", symbol, qty, side, take_profit, stop_loss))
+        exit_side = "sell" if side == "buy" else "buy"
+        tp = self._stock_order(client_order_id + "-tp", symbol, qty, exit_side, "limit", take_profit)
+        sl = self._stock_order(client_order_id + "-sl", symbol, qty, exit_side, "stop", stop_loss)
+        o = self._stock_order(client_order_id, symbol, qty, side, "market", cls="bracket", legs=[tp, sl])
+        self._fill_stock(o, self.latest_price(symbol))
+        self.orders_.append(o)
+        return dict(o)
+
+    def hit_leg(self, kind, price):
+        """Test helper: the bracket's stop ('sl') or target ('tp') fills; the other is canceled."""
+        for o in self.orders_:
+            for l in o.get("legs") or []:
+                if l["client_order_id"].endswith("-" + kind) and l["status"] == "new":
+                    self._fill_stock(l, price)
+                    for other in o["legs"]:
+                        if other is not l:
+                            other["status"] = "canceled"
+
     def submit_market(self, symbol, qty, side, client_order_id):
         self.calls.append(("market", symbol, qty, side))
+        o = self._stock_order(client_order_id, symbol, qty, side, "market")
+        self._fill_stock(o, self.latest_price(symbol))
+        self.orders_.append(o)
+        return dict(o)
+
+    def intraday_bars(self, symbol, day, timeframe="30Min", feed="iex"):
+        rows = self.intraday.get(symbol, [])
+        df = pd.DataFrame(rows, columns=["ts", "open", "high", "low", "close", "volume"])
+        if len(df):
+            df["ts"] = pd.to_datetime(df.ts).dt.tz_localize(NY)
+            df = df[df.ts + pd.Timedelta(minutes=30) <= self.now().tz_convert(NY)]
+        return df.reset_index(drop=True)
 
     # helper for tests: a filled order from an earlier day
     def add_filled(self, cid, legs, net, day, leg_prices):

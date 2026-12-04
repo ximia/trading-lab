@@ -2,6 +2,14 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-04 (strategies D and E)
+- C asked for D "Wild" (trades most days, combines setups, learns from itself) and E "Research" (Claude's
+  research picks 30-60 day option trades). Built both; they start Mon Dec 7.
+- D study (results/2026-12-04-wild-d.md, 24 versions): loose dip RSI<30 profitable on unseen 2024-2026 on all 4 tickers
+  (PF 1.17-1.62); overbought fade lost on all 12 versions and was dropped; breakout reused from round 1 (PF 1.13).
+- Evening research task now also writes E's plan and reviews D/E (one shared research session, C's idea).
+- 34 offline tests pass.
+
 ## 2026-12-04 (hybrid build chat, later)
 - C asked to start script paper trading now: trader-mode.txt = live (repo variables are blocked for this session).
   First live run: today ~12:20 PM PT (live B Loose SPY signal at 11:32). Claude close check stays on today as backup.

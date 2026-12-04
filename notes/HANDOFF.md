@@ -13,7 +13,7 @@ Last updated: 2026-12-04 (hybrid build chat). Update this file whenever the plan
 | Morning market brief | trig_01KEEHN4n1bnjjgtkRfTyggD | 5:47 AM weekdays | on |
 | Close check (3 strategies) | trig_01XYFtkDDS6CXaSrC6rehJer | 12:38 PM weekdays | on (pause at cutover) |
 | Auditor | trig_01Ec7Ev4rU9Y5v7QGBixj3wS | 1:47 PM weekdays | on (becomes the watchdog at cutover) |
-| Evening research | trig_01GVkASJZd4TG2yXYCwLLgnn | 4:43 PM weekdays | on |
+| Evening research + E plans | trig_01GVkASJZd4TG2yXYCwLLgnn | 4:43 PM weekdays | on (prompt now includes E plans, D/E reviews) |
 | Weekly review | trig_01WfFGzwa4K9s4SHjSGWFP1S | Sat 10:13 AM | on |
 | (old close check) | trig_01SBboVgvWvLdd5r9n4GYtjd | | paused, can delete |
 | (old weekly) | trig_01QDpie29YoTJbxpXumyFn9J | | paused, can delete |
@@ -37,7 +37,9 @@ AI does anything that needs thinking (news, research, judgment, fixes, reviews).
 | Self-checks + alerts | `lab/checks.py`, `lab/notify.py`, `notes/ALERTS.md`, `checks.yml` | built; run after every trader run |
 | Nightly data refresh | `lab/refresh.py`, `refresh-data.yml` | built (2:05 PM PT winter) |
 | Morning numbers | `lab/morning.py`, `morning.yml` | built (5:20 AM PT winter) |
-| Offline tests | `tests/`, `tests.yml` | 19 tests pass with a simulated Alpaca account |
+| D Wild breakout | `lab/wild.py`, `lab/wild_learn.py`, `wild.yml` | built, starts Mon Dec 7 |
+| E Research executor | `lab/research.py`, `research-e.yml`, `plans/` | built, starts Mon Dec 7 |
+| Offline tests | `tests/`, `tests.yml` | 34 tests pass with a simulated Alpaca account |
 
 How the trader matches the Claude close check: same strategies, tags, limits, signals (`lab.rsi2`, --start 2026-12-04,
 live Alpaca price), contract choice (expiration closest to 14 days, 10-18; short put delta ~-0.30; call delta ~0.50),
@@ -62,6 +64,18 @@ Known edges (for the watchdog)
 - An option that expires or gets assigned shows up as a position mismatch until handled (checks: "Alpaca position
   ... orders add up to ...").
 - Repo is public: ledger, run reports and alerts are visible. Keys are only in secrets.
+
+## Strategies D and E (added Dec 4 at C's request, both start Mon Dec 7)
+| | D Wild | E Research |
+| --- | --- | --- |
+| Idea | trade most days: loose dip + SPY intraday breakout | Claude's research picks 30-60 day option trades |
+| Code | lab/trader.py (dip, tag wdip), lab/wild.py (breakout, tag wbo, every 15 min), lab/wild_learn.py | lab/research.py (tag res), plans/E.json written by the evening research session |
+| Evidence | dip RSI<30: 12/12 versions profitable 2024-2026; breakout: weak pass PF 1.13; fade part failed and was dropped (results/2026-12-04-wild-d.md) | none possible ahead of time (AI judgment can't be backtested on old news): judged live on paper |
+| Limits | $450/spread, 4 open, $2,000 open risk; breakout ~$150 risk, max $20,000 SPY | $500/trade, 3 open, $1,500 open risk |
+| Learning | bench a part after 15+ trades with PF < 0.9; stop for the day after -$250; stop under $4,000 | notes/E_LESSONS.md after every closed trade; the research session reads it first |
+C's settings choices: D and E bankroll $5,000 each (default, C can change); E research every trading evening;
+E universe = SPY, QQQ, IWM + AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA. One shared evening research session feeds
+all strategies (C's idea): no separate research job per strategy.
 
 ## Next steps
 1. Done: connection verified (see status below).

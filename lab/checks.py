@@ -54,7 +54,7 @@ def run_checks(broker, orders, signals, today, trading_days, mode, actions=(), l
     # 1. leftover orders
     for o in open_orders:
         t = tag_of(o.get("client_order_id"))
-        if t in C.LAB_TAGS or t == "orb":
+        if t in C.LAB_TAGS or t == "orb":       # (D breakout and E orders are managed by their own scripts)
             out.append(_p("high", f"Order still open after the run: {o.get('client_order_id')}",
                           f"status {o.get('status')}, limit {o.get('limit_price')}"))
 
@@ -74,7 +74,24 @@ def run_checks(broker, orders, signals, today, trading_days, mode, actions=(), l
     def trading_days_until(d):
         return sum(1 for x in trading_days if today < x <= d)
 
+    R = C.RESEARCH
+    mine_e = [x for x in book["open"] if x["tag"] == R["tag"]]
+    for sp in mine_e:
+        name = f"E {sp['ticker']}"
+        if sp["kind"] not in R["structures"]:
+            out.append(_p("high", f"{name}: structure {sp['kind']} not allowed for E", str(sp["legs"])))
+        if sp["risk_usd"] is not None and sp["risk_usd"] > R["max_risk_per_trade"] + 0.5:
+            out.append(_p("high", f"{name}: risk ${sp['risk_usd']:.0f} over E's ${R['max_risk_per_trade']} limit"))
+        if sp["expiration"] and (sp["expiration"] - today).days < R["exit_dte"] - 2:
+            out.append(_p(late, f"{name}: {(sp['expiration'] - today).days} days left, should have closed at "
+                                f"{R['exit_dte']}"))
+    if len(mine_e) > R["max_open"]:
+        out.append(_p("high", f"E: {len(mine_e)} open trades (max {R['max_open']})"))
+    if sum(x["risk_usd"] or 0 for x in mine_e) > R["max_open_risk"] + 0.5:
+        out.append(_p("high", f"E: open risk over ${R['max_open_risk']}"))
     for sp in book["open"]:
+        if sp["tag"] not in C.TAG_TO_STRATEGY:
+            continue
         s = C.TAG_TO_STRATEGY[sp["tag"]]
         name = f"{s['key']} {sp['tag']} {sp['ticker']}"
         if sp["ticker"] not in s["tickers"]:
@@ -136,7 +153,7 @@ def run_checks(broker, orders, signals, today, trading_days, mode, actions=(), l
                     out.append(_p("medium", f"{s['key']} {t}: entry signal but no trade and no reason logged"))
 
     # 6. ledger vs Alpaca fills
-    rows = [r for r in ledger.read(ledger_path) if r.get("strategy_tag") in C.LAB_TAGS]
+    rows = [r for r in ledger.read(ledger_path) if r.get("strategy_tag") in C.SPREAD_TAGS]
     start = pd.Timestamp(C.START).date()
     tracked = [(sp["open_order"], None) for sp in book["open"] if sp["open_order"]] + \
               [(c["open_order"], c) for c in book["closed"]]
@@ -209,10 +226,11 @@ def main():
             if (t, s["version"]) in signals:
                 continue
             bars = b.daily_bars(t)
+            st = s.get("start", C.START)
             if clock["is_open"]:
-                signals[(t, s["version"])] = state_from_df(bars, b.latest_price(t), C.START, today, s["version"], t)
+                signals[(t, s["version"])] = state_from_df(bars, b.latest_price(t), st, today, s["version"], t)
             else:       # after the close: use today's finished bar
-                signals[(t, s["version"])] = state_from_df(bars, None, C.START, today + timedelta(days=1),
+                signals[(t, s["version"])] = state_from_df(bars, None, st, today + timedelta(days=1),
                                                            s["version"], t)
     orders = b.orders(after=C.ORDERS_SINCE)
     problems = run_checks(b, orders, signals, today, trading_days, "live")

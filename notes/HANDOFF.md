@@ -42,6 +42,16 @@ AI after cutover:
 - Weekly review: also reviews the scripts' code and results; proposes improvements.
 - Morning brief: keep the AI news part, or drop it once the scripted numbers work (C to decide).
 
+Design principle C confirmed (Dec 4): scripts do anything fast or mechanical (live prices, orders, rule checks);
+AI does anything that needs thinking (news, research, judgment, fixes, reviews).
+- The trading script must pull LIVE prices and option quotes from Alpaca at the moment it trades. The nightly
+  refresh is only for the research history files in data/.
+- RSI-2 strategies decide once a day near the close, so one run a day is enough for them.
+- Future day-trade strategies (e.g. first-hour breakout) need minute-level watching: GitHub Actions can run about
+  every 5 minutes; second-by-second needs a small always-on server (~$5/month). Add that only once a day-trade
+  strategy passes testing.
+- C mostly uses his phone and works 1:30 PM swing shift: everything must run unattended; alerts go to his phone.
+
 Rule for AI changes: bugs, broken data and failing code -> fix automatically, test, log in AUDIT_LOG.
 Strategy rules (entries, exits, sizing, new strategies) -> propose with evidence; C approves in chat.
 

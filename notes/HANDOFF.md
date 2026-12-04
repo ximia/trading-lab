@@ -45,6 +45,11 @@ AI after cutover:
 Rule for AI changes: bugs, broken data and failing code -> fix automatically, test, log in AUDIT_LOG.
 Strategy rules (entries, exits, sizing, new strategies) -> propose with evidence; C approves in chat.
 
+## Status of C's setup steps
+- 2026-12-04 11:07 PT: C says the Alpaca paper API keys are added as repo secrets. Not yet verified (this session's
+  GitHub access can't read Actions settings). First build step: a small workflow that connects with the keys and
+  confirms the account is a paper account, then reports success or the exact error.
+
 ## What C needs to do (from his phone)
 1. Alpaca paper dashboard -> create API keys (paper).
 2. GitHub -> ximia/trading-lab -> Settings -> Secrets and variables -> Actions -> add ALPACA_API_KEY and ALPACA_SECRET_KEY.

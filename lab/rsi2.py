@@ -1,5 +1,7 @@
 """RSI(2) dip-buy strategy: live signal state, forward-test trades, and option strike picking.
 
+Two versions (--version classic | loose).
+LOOSE: ENTRY near the close when RSI(2) < 25 (no trend filter); EXIT at the close 3 trading days later.
 Classic rules (the version that passed testing on SPY, QQQ, IWM and DIA):
   ENTRY  near the close when RSI(2) < 10 AND the close is above its 200-day average
   EXIT   at the close on the first day the close is above its 5-day average,
@@ -27,6 +29,13 @@ from lab.data import load_csv
 
 ENTRY_RSI, MAX_HOLD = 10, 10
 
+VERSIONS = {
+    # classic: passed every test on SPY, QQQ, IWM, DIA (~8-12 signals a year per ticker)
+    "classic": dict(entry=10, trend=True, exit="sma5"),
+    # loose: RSI(2) < 25, no trend filter, sell after 3 trading days (~25 signals a year per ticker)
+    "loose": dict(entry=25, trend=False, exit="days3"),
+}
+
 
 def indicators(d):
     d = d.copy()
@@ -49,23 +58,32 @@ def with_live_price(d, price, today):
     return pd.concat([d, pd.DataFrame([row])], ignore_index=True)
 
 
-def rule_path(d, start):
+def _exit_now(r, held, v):
+    if v["exit"] == "days3":
+        return held >= 3, "held 3 days"
+    if r.adjclose > r.sma5:
+        return True, "close above 5-day avg"
+    return held >= MAX_HOLD, "10-day limit"
+
+
+def rule_path(d, start, version="classic"):
     """Walk the rules from `start` and return the trades and any open position."""
+    v = VERSIONS[version]
     trades, pos = [], None
     for i in range(len(d)):
         r = d.iloc[i]
-        if r.day < start or np.isnan(r.sma200):
+        if r.day < start or (v["trend"] and np.isnan(r.sma200)):
             continue
         if pos is None:
-            if r.rsi2 < ENTRY_RSI and r.adjclose > r.sma200:
+            if r.rsi2 < v["entry"] and (not v["trend"] or r.adjclose > r.sma200):
                 pos = {"entry_day": str(r.day), "entry": round(float(r.adjclose), 2), "i": i}
         else:
             held = i - pos["i"]
-            if r.adjclose > r.sma5 or held >= MAX_HOLD:
-                trades.append({**{k: v for k, v in pos.items() if k != "i"}, "exit_day": str(r.day),
+            done, why = _exit_now(r, held, v)
+            if done:
+                trades.append({**{k: v2 for k, v2 in pos.items() if k != "i"}, "exit_day": str(r.day),
                                "exit": round(float(r.adjclose), 2),
-                               "return_pct": round((r.adjclose / pos["entry"] - 1) * 100, 2),
-                               "reason": "close above 5-day avg" if r.adjclose > r.sma5 else "10-day limit"})
+                               "return_pct": round((r.adjclose / pos["entry"] - 1) * 100, 2), "reason": why})
                 pos = None
     open_pos = None
     if pos is not None:
@@ -74,23 +92,28 @@ def rule_path(d, start):
     return trades, open_pos
 
 
-def state(csv, price=None, start=None, today=None):
+def state(csv, price=None, start=None, today=None, version="classic"):
     d = load_csv(csv)
     today = today or pd.Timestamp.now(tz="America/New_York").date()
     d = with_live_price(d, price, today) if price else d[d.day < today].reset_index(drop=True)
     d = indicators(d)
     last = d.iloc[-1]
     start = pd.Timestamp(start).date() if start else d.day.iloc[-60]
-    trades, open_pos = rule_path(d, start)
-    entry_signal = bool(last.rsi2 < ENTRY_RSI and last.adjclose > last.sma200)
-    exit_signal = bool(open_pos is not None and (last.adjclose > last.sma5 or open_pos["days_held"] >= MAX_HOLD))
+    v = VERSIONS[version]
+    trades, open_pos = rule_path(d, start, version)
+    today_s = str(last.day)
+    # rule_path already acts on today's (provisional) bar: an entry today shows up as an open
+    # position dated today, an exit today as a closed trade dated today.
+    entry_signal = bool(open_pos is not None and open_pos["entry_day"] == today_s)
+    exit_signal = any(t["exit_day"] == today_s for t in trades)
     return {
+        "version": version,
         "symbol": str(d["symbol"].dropna().iloc[0]) if "symbol" in d else csv,
         "as_of": str(last.day), "price_used": round(float(last.close), 2),
         "provisional_live_price": bool(price),
         "rsi2": round(float(last.rsi2), 2), "sma5": round(float(last.sma5), 2), "sma200": round(float(last.sma200), 2),
         "above_200day": bool(last.adjclose > last.sma200),
-        "entry_signal_today": entry_signal and open_pos is None,
+        "entry_signal_today": entry_signal,
         "rule_position_open": open_pos is not None, "open_position": open_pos,
         "exit_signal_today": exit_signal,
         "forward_test_start": str(start), "closed_trades": trades,
@@ -133,6 +156,7 @@ if __name__ == "__main__":
     s1.add_argument("--csv", required=True)
     s1.add_argument("--price", type=float)
     s1.add_argument("--start")
+    s1.add_argument("--version", choices=list(VERSIONS), default="classic")
     s2 = sub.add_parser("strike")
     for a in ["price", "vix", "delta"]:
         s2.add_argument(f"--{a}", type=float, required=True)
@@ -140,6 +164,6 @@ if __name__ == "__main__":
     s2.add_argument("--kind", choices=["call", "put"], required=True)
     a = ap.parse_args()
     if a.cmd == "state":
-        print(json.dumps(state(a.csv, a.price, a.start), indent=2))
+        print(json.dumps(state(a.csv, a.price, a.start, version=a.version), indent=2))
     else:
         print(pick_strike(a.price, a.vix, a.dte, a.delta, a.kind))

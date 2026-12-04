@@ -19,20 +19,27 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 | `results/` | Study outputs and write-ups, one file per research round |
 | `ledger/trades.csv` | Every paper trade: Alpaca paper fills, Webull paper trades, rule-only forward test |
 
-## Paper sizing: a virtual $2,000 account
-Alpaca's paper account holds $100,000 and can't be changed, so the lab sizes and scores everything as if the
-account were $2,000: every spread is $1 wide (1 contract), max risk $100 per spread, at most $300 of open
-risk at once. Results are reported in dollars and as % of $2,000.
+## Paper strategies (from Dec 4, 2026)
+Alpaca's paper account holds $100,000 and can't be changed, so each strategy is sized and scored against its
+own virtual bankroll. All three trade RSI(2) dip signals with bull put credit spreads (sell ~0.30-delta put,
+buy W dollars lower, 10-18 days to expiration, 1 contract).
 
-## Strategies in paper trading (from Dec 7, 2026)
-| Tag | Strategy | How it trades |
-| --- | --- | --- |
-| `rsi2ps` | RSI(2) dip buy | Bull put credit spread on SPY/QQQ: sell ~0.30-delta put, buy $1 lower, 10-18 days out |
-| `rsi2cs` | RSI(2) dip buy | Bull call debit spread on SPY/QQQ: buy ~0.50-delta call, sell $1 higher, 10-18 days out |
-| `orb` | First-hour breakout | SPY shares, bracket order: stop at range middle, target 2x risk, flat by the close (not automated yet) |
+| | Strategy | Signals | Tickers | Bankroll | Spread width | Tags | Limits |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A | Small | classic | SPY, QQQ | $2,000 | $1 (+ $1 call debit spread) | `rsi2ps`, `rsi2cs` | $100 per spread, $300 open |
+| B | Loose | loose | SPY, QQQ | $5,000 | $5 | `lps` | $450 per spread, 3 open |
+| C | Big | classic | SPY, QQQ, IWM | $5,000 | $5 | `bps` | $450 per spread, 3 open |
 
-RSI(2) rules: enter near the close when RSI(2) < 10 and the close is above its 200-day average; exit at the
-close on the first day the close is above its 5-day average, or after 10 trading days.
+Signals (`python -m lab.rsi2 state --version classic|loose`):
+- classic: enter near the close when RSI(2) < 10 and the close is above its 200-day average; exit at the close
+  on the first day the close is above its 5-day average, or after 10 trading days. About 8-12 signals a year per ticker.
+- loose: enter near the close when RSI(2) < 25 (no trend filter); exit at the close 3 trading days later.
+  About 25 signals a year per ticker.
+
+Why $5 spreads for B and C: trading costs are charged per contract, so on $1 spreads they eat most of the edge
+(see results/2026-12-04-sizing.md). A stays at $1 as the small, low-risk baseline.
+
+Not automated yet: `orb` first-hour breakout (SPY shares, bracket order).
 
 ## Quick commands
 ```

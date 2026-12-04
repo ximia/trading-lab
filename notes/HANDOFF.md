@@ -25,6 +25,8 @@ and QQQ Dec 18 634/629 puts at 1.01 credit (risk $399, filled at halfway). Alpac
 - Pausing the Claude close check (trig_01XYFtkDDS6CXaSrC6rehJer) was blocked by a permission check in this session:
   it still runs at 12:38 PM as a backup and skips tickers that already have the strategy's spread. C decides:
   pause it in the Claude app (scheduled tasks) or tell Claude in chat to pause it.
+- Auditor Dec 4: NO scheduled (cron) run has fired yet on any workflow (trader, D, E all missed today's slots;
+  only manual and push runs). Keep the Claude close check ON until a scheduled trader run is seen.
 - Watch: did the :20/:38 scheduled trader runs fire on Monday? If GitHub keeps skipping them, the morning numbers
   flag "MISSED" and the backup close check covers it.
 

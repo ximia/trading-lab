@@ -2,6 +2,17 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-04 (auditor, 1:47 PT)
+- Closes (Yahoo): SPY 728.08, QQQ 654.41, IWM 275.80. RSI(2) at the close: SPY 13.13, QQQ 22.76, IWM 43.60;
+  all three below their 200-day average. Signals match the trader: B Loose entries SPY + QQQ; A and C none.
+- Alpaca matches the rules and the ledger: B's SPY Dec 18 711/706 (0.90 credit, risk $410) and QQQ 634/629
+  (1.01, risk $399); short put delta at the close -0.28 / -0.30; no open orders; positions = B's 4 legs. No ledger change.
+- Medium: no scheduled GitHub Actions run has fired yet (trader, D, E all missed today's slots). Keep the Claude
+  close check on as a backup until one is seen. Low: ledger is before ~$0.20 of Alpaca fees.
+- D study re-check on unused 2007-2016: RSI<30 dip still profitable (SPY PF 1.24, IWM 1.18) but SPY 2010-2016 flat
+  (PF 0.99). Costs for D's put spreads still untested (BACKLOG #1). 34 tests pass.
+- Next run: confirm Monday's scheduled runs appear (morning numbers 5:20 AM, trader 12:20/12:38, D, E).
+
 ## 2026-12-04 (Claude close check, 12:39 PT, backup run)
 - Live prices (Alpaca IEX; SIP returns 403 for the connector): SPY 727.78, QQQ 654.14, IWM 276.10.
   RSI(2): SPY 12.83, QQQ 22.51, IWM 51.75. SPY and QQQ below their 200-day average.

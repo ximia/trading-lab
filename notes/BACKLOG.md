@@ -5,7 +5,7 @@ Priority 1 is tested first.
 
 | # | Idea | Type | Priority | Status | Result |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Re-test RSI-2 put spreads with real historical option prices (Alpaca option bars, Feb 2024+) | Validation | 1 | todo | |
+| 1 | Re-test RSI-2 put spreads with real historical option prices (Alpaca option bars, Feb 2024+): A, B, C and D's dip (incl. DIA, less liquid options) | Validation | 1 | todo | D study priced costs on shares only (AUDIT_LOG Dec 4) |
 | 2 | RSI-2 put-spread exits: take profit at 50% of credit, stop at 2x credit | Options management | 1 | todo | |
 | 3 | Bear version for downtrends: RSI-2 > 90 below the 200-day avg -> bear call spread | Swing | 1 | fail | results/2026-12-04-wild-d.md (0 of 12 versions profitable on 2024-2026, few trades) |
 | 4 | RSI-2 on sector ETFs (XLK, XLF, XLE, XLV, XLI) and mega caps | Swing | 2 | todo | |

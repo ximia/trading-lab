@@ -2,6 +2,12 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-04 (first live script trades)
+- 12:29 PT manual start (scheduled 12:20 run didn't fire): B Loose opened SPY Dec 18 711/706 puts (0.90 credit,
+  risk $410) and QQQ Dec 18 634/629 puts (1.01 credit, risk $399). Self-checks clean; ledger matches Alpaca.
+- Fixed a small report bug (max risk shown at the limit price, not the fill). Claude close check not paused (blocked
+  in this session; C to decide).
+
 ## 2026-12-04 (strategies D and E)
 - C asked for D "Wild" (trades most days, combines setups, learns from itself) and E "Research" (Claude's
   research picks 30-60 day option trades). Built both; they start Mon Dec 7.

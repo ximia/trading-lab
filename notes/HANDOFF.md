@@ -18,6 +18,16 @@ Last updated: 2026-12-04 (hybrid build chat). Update this file whenever the plan
 | (old close check) | trig_01SBboVgvWvLdd5r9n4GYtjd | | paused, can delete |
 | (old weekly) | trig_01QDpie29YoTJbxpXumyFn9J | | paused, can delete |
 
+## First live script trades: Dec 4, 12:29-12:35 PM PT (all checks passed)
+GitHub's scheduler did not start the 12:20 run (new workflows often start late), so the trader was started by hand
+at 12:29 PT inside the window. B Loose opened SPY Dec 18 711/706 puts at 0.90 credit (risk $410, filled at natural)
+and QQQ Dec 18 634/629 puts at 1.01 credit (risk $399, filled at halfway). Alpaca orders match the ledger.
+- Pausing the Claude close check (trig_01XYFtkDDS6CXaSrC6rehJer) was blocked by a permission check in this session:
+  it still runs at 12:38 PM as a backup and skips tickers that already have the strategy's spread. C decides:
+  pause it in the Claude app (scheduled tasks) or tell Claude in chat to pause it.
+- Watch: did the :20/:38 scheduled trader runs fire on Monday? If GitHub keeps skipping them, the morning numbers
+  flag "MISSED" and the backup close check covers it.
+
 ## Hybrid "scripts + AI": BUILT and LIVE (paper) since Dec 4, 11:45 AM PT
 
 C asked to skip the multi-day dry-run comparison and start paper trading with the script right away.

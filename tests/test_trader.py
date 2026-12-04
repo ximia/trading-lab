@@ -84,6 +84,10 @@ def test_entry_signal_opens_all_four_strategies_with_right_contracts():
     assert len(rows) == 5 and all(r["closed"] == "" for r in rows)
     assert os.path.exists("runs/wild_scoreboard.md") or True
     assert [p for p in probs if p["severity"] in ("high", "medium")] == []
+    # max risk in the report = actual fill (C: width 5 - credit)
+    c_act = next(x for x in r.actions if x["strategy"] == "C")
+    c_spread = got["bps", "SPY"]
+    assert c_act["risk"] == f"${(5 + c_spread['entry_net']) * 100:.0f}"
     # short put delta near -0.30
     a = next(x for x in r.actions if x["strategy"] == "C")
     assert "short put delta -0.3" in a["detail"] or "short put delta -0.2" in a["detail"]

@@ -302,6 +302,7 @@ class Run:
             return None
         net = float(o.get("filled_avg_price") or 0)
         risk = (W + net) * 100 * C.QTY if kind == "put_credit" else net * 100 * C.QTY
+        self.actions[-1]["risk"] = f"${risk:.0f}"          # actual fill, not the limit price
         if self.live:
             ledger.add_open(self.ledger_row(s, tag, ticker, kind, o, str(self.today), round(risk, 2),
                                             f"signal RSI(2) {sig['rsi2']}; {res['result']}; GitHub Actions trader"),

@@ -18,6 +18,8 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 | `data/` | Price snapshots (daily 10y: SPY, QQQ, IWM, DIA, VIX; SPY hourly 2y; SPY 15-min 60d) |
 | `results/` | Study outputs and write-ups, one file per research round |
 | `ledger/trades.csv` | Every paper trade: Alpaca paper fills, Webull paper trades, rule-only forward test |
+| `notes/` | JOURNAL (what each run found), BACKLOG (ideas + status), AUDIT_LOG (problems found) |
+| `CLAUDE.md` | Rules and reading order for any Claude session in this repo |
 
 ## Paper strategies (from Dec 4, 2026)
 Alpaca's paper account holds $100,000 and can't be changed, so each strategy is sized and scored against its

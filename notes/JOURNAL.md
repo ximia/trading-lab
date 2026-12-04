@@ -2,6 +2,13 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-04 (later, setup chat)
+- Built three paper strategies (A Small, B Loose, C Big); added the loose RSI-2 version to lab/rsi2.py.
+- Sizing study (results/2026-12-04-sizing.md): costs are per contract, so $1 spreads lose most of the edge.
+- Added the research team: auditor (daily), evening research (daily), weekly review, morning brief with lab status.
+- Decided: move non-AI work to GitHub Actions scripts with AI watchdog/review on top. Spec: notes/HANDOFF.md.
+- Next: build the hybrid (needs C's Alpaca paper API keys as repo secrets).
+
 ## 2026-12-04 (setup, in chat with C)
 - Round 1: 222 versions of 9 strategy types on SPY/QQQ. Only RSI-2 dip buying held up on unseen data
   (all versions profitable on SPY, QQQ, IWM, DIA, 2024-2026). First-hour breakout: weak pass. Video retest setup: failed.

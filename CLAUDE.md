@@ -14,6 +14,7 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 - Judge strategies by profit factor, average trade after costs and worst drawdown, not win rate.
 
 ## Read first, every session
+0. `notes/HANDOFF.md`: where things stand and the agreed next step.
 1. `README.md`: the live paper strategies (A Small, B Loose, C Big), bankrolls, tags, commands.
 2. `notes/JOURNAL.md`: dated log of what every run found (newest at top). Add your entry when you finish.
 3. `notes/BACKLOG.md`: strategy ideas and their status. Pick from here; add new ideas here.

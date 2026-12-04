@@ -11,7 +11,9 @@ Each run adds a dated entry: what it did, what it found, what it changed, what t
   exact-leg closes with shared strikes, fill steps, risk-limit skips, paper refusal, once-a-day guard, checks,
   ledger, morning trigger prices (verified against lab.rsi2), refresh safety.
 - No strategy rules changed. Claude close check still places the paper trades.
-- Next: C runs "Check connection"; 3-5 days of dry-run vs Claude close-check comparison; then cutover (HANDOFF).
+- Pushed. On GitHub: Check connection OK (paper account, data, option chain), Tests OK, and a manual dry run on
+  real data planned B Loose SPY Dec 18 716/711 puts (RSI(2) 15.1, max risk $417). Checks clean.
+- Next: 3-5 days of dry-run vs Claude close-check comparison (starts today 12:20 PM PT); then cutover (HANDOFF).
 
 ## 2026-12-04 (later, setup chat)
 - Built three paper strategies (A Small, B Loose, C Big); added the loose RSI-2 version to lab/rsi2.py.

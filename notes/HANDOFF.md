@@ -56,8 +56,7 @@ Known edges (for the watchdog)
 - Repo is public: ledger, run reports and alerts are visible. Keys are only in secrets.
 
 ## Next steps
-1. C (phone): GitHub -> ximia/trading-lab -> Actions -> "Check connection" -> Run workflow. All rows should say OK.
-   (It also runs by itself when this code is pushed.) If "Paper account" fails, the error text says why.
+1. Done: connection verified (see status below).
 2. Optional: ntfy app, private topic name, repo secret NTFY_TOPIC (check-connection sends a test alert).
 3. Dry-run comparison, 3-5 trading days: leave TRADER_MODE unset. Each day compare runs/<date>-trader.md
    (signals, contracts, planned prices) with the Claude close-check result. A manual dry run any time:
@@ -75,7 +74,12 @@ Rule for AI changes: bugs, broken data and failing code -> fix automatically, te
 Strategy rules (entries, exits, sizing, new strategies; `lab/config.py`) -> propose with evidence; C approves in chat.
 
 ## Status of C's setup steps
-- 2026-12-04 11:07 PT: C says the Alpaca paper API keys are added as repo secrets (ALPACA_API_KEY, ALPACA_SECRET_KEY).
-  Not verified yet: the "Check connection" workflow is the verification.
+- 2026-12-04 11:07 PT: C added the Alpaca paper API keys as repo secrets (ALPACA_API_KEY, ALPACA_SECRET_KEY).
+- 2026-12-04 11:30 PT: VERIFIED on GitHub. "Check connection" run 47408997736: paper account (PA...), ACTIVE,
+  options level 3, stock data, option chain (906 SPY puts 10-18 days out, 828 with delta), order history all OK.
+  Tests workflow passed.
+- 2026-12-04 11:32 PT: first manual dry run on real data (runs/2026-12-04-trader-manual.md): found the live B
+  Loose SPY signal (RSI(2) 15.1) and planned Dec 18 716/711 puts, mid 1.05 credit, max risk $417. Checks clean.
+- Scheduled dry runs start today (12:20 / 12:38 PM PT) next to the Claude close check: day 1 of the comparison.
 - NTFY_TOPIC: not set yet (optional).
 - TRADER_MODE: not set (= dry run).

@@ -19,7 +19,8 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 2. `notes/JOURNAL.md`: dated log of what every run found (newest at top). Add your entry when you finish.
 3. `notes/BACKLOG.md`: strategy ideas and their status. Pick from here; add new ideas here.
 4. `notes/AUDIT_LOG.md`: problems the auditor found, and whether they are fixed.
-5. `ledger/trades.csv`: every paper trade.
+5. `notes/ALERTS.md` and `runs/`: problems and daily reports from the GitHub Actions scripts.
+6. `ledger/trades.csv`: every paper trade.
 
 ## Scheduled jobs (Pacific time)
 | Job | When | Does |
@@ -29,6 +30,11 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 | Auditor | 1:47 PM weekdays | Checks today's trades, ledger and positions against the rules; logs problems |
 | Evening research | 4:43 PM weekdays | Market recap + tests one backlog idea |
 | Weekly review | Saturday 10:13 AM | Scoreboard, robustness re-checks of new "passes", proposals to C |
+
+GitHub Actions scripts (no AI, see README "Automation"): trader ~12:20-12:40 PM (dry run until repo variable
+TRADER_MODE=live), self-checks after each trader run, morning numbers ~5:20 AM, data refresh ~2:05 PM.
+Strategy settings live in `lab/config.py`: changing them is a strategy rule change (C approves in chat).
+Bugs in the scripts: fix, run `python -m pytest -q`, log in AUDIT_LOG.
 
 ## Data
 Shell has no internet in cloud sessions. Daily/hourly bars: Yahoo chart JSON via the Apify `apify--web-fetch` tool,

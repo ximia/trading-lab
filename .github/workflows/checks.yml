@@ -1,0 +1,38 @@
+name: Self-checks
+# Runs the same checks the trader runs after every trade (read-only): positions vs orders,
+# rules, risk limits, leftover orders, ledger vs fills. Problems go to notes/ALERTS.md.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trader
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run the checks
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python -m lab.checks
+      - name: Save alerts
+        if: always()
+        run: |
+          .github/save-to-repo.sh "checks: $(date -u +%F)" runs notes/ALERTS.md

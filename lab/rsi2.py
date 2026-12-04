@@ -93,7 +93,12 @@ def rule_path(d, start, version="classic"):
 
 
 def state(csv, price=None, start=None, today=None, version="classic"):
-    d = load_csv(csv)
+    return state_from_df(load_csv(csv), price, start, today, version, label=csv)
+
+
+def state_from_df(d, price=None, start=None, today=None, version="classic", label="?"):
+    """Same as state(), from a DataFrame with ts/day/open/high/low/close/adjclose columns.
+    Used by the GitHub Actions scripts, which load bars straight from Alpaca."""
     today = today or pd.Timestamp.now(tz="America/New_York").date()
     d = with_live_price(d, price, today) if price else d[d.day < today].reset_index(drop=True)
     d = indicators(d)
@@ -108,7 +113,7 @@ def state(csv, price=None, start=None, today=None, version="classic"):
     exit_signal = any(t["exit_day"] == today_s for t in trades)
     return {
         "version": version,
-        "symbol": str(d["symbol"].dropna().iloc[0]) if "symbol" in d else csv,
+        "symbol": str(d["symbol"].dropna().iloc[0]) if "symbol" in d else label,
         "as_of": str(last.day), "price_used": round(float(last.close), 2),
         "provisional_live_price": bool(price),
         "rsi2": round(float(last.rsi2), 2), "sma5": round(float(last.sma5), 2), "sma200": round(float(last.sma200), 2),

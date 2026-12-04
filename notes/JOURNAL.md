@@ -2,6 +2,17 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-04 (hybrid build chat)
+- Built the "scripts + AI" hybrid from HANDOFF.md: GitHub Actions trader (same rules as the Claude close check,
+  starts in DRY RUN), self-checks with notes/ALERTS.md and ntfy phone alerts, nightly data refresh, morning
+  numbers with RSI-2 trigger prices, and a connection check that confirms a PAPER account.
+- Checked the Alpaca API against the Dec 4 test orders (mleg credit = negative limit) and a live SPY option chain.
+- 18 offline tests with a simulated Alpaca account: entries for A/B/C, exits (signal, no rule position, expiry),
+  exact-leg closes with shared strikes, fill steps, risk-limit skips, paper refusal, once-a-day guard, checks,
+  ledger, morning trigger prices (verified against lab.rsi2), refresh safety.
+- No strategy rules changed. Claude close check still places the paper trades.
+- Next: C runs "Check connection"; 3-5 days of dry-run vs Claude close-check comparison; then cutover (HANDOFF).
+
 ## 2026-12-04 (later, setup chat)
 - Built three paper strategies (A Small, B Loose, C Big); added the loose RSI-2 version to lab/rsi2.py.
 - Sizing study (results/2026-12-04-sizing.md): costs are per contract, so $1 spreads lose most of the edge.

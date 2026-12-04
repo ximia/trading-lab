@@ -15,10 +15,18 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 | `lab/strategies.py` | Strategy library + the round-1 study (`python -m lab.strategies`) |
 | `lab/rsi2.py` | RSI(2) live signal state, forward-test path, option strike picker |
 | `lab/orb.py` | First-hour breakout live state for today |
+| `lab/trader.py` | GitHub Actions daily close check for A, B, C (dry run until `TRADER_MODE=live`) |
+| `lab/checks.py` | Self-checks after every trader run; problems go to `notes/ALERTS.md` + phone |
+| `lab/morning.py` | Morning numbers pushed to the phone (levels, RSI-2 trigger prices, open spreads) |
+| `lab/refresh.py` | Nightly re-download of `data/` for research |
+| `lab/broker.py`, `lab/positions.py`, `lab/ledger.py`, `lab/config.py`, `lab/notify.py` | Alpaca paper client, per-strategy spread book, ledger rows, strategy settings, phone alerts |
+| `.github/workflows/` | The scheduled scripts (see "Automation" below) and the offline tests |
+| `tests/` | Offline tests with a simulated Alpaca account (`python -m pytest -q`) |
+| `runs/` | One report per trader run (`YYYY-MM-DD-trader.md`) |
 | `data/` | Price snapshots (daily 10y: SPY, QQQ, IWM, DIA, VIX; SPY hourly 2y; SPY 15-min 60d) |
 | `results/` | Study outputs and write-ups, one file per research round |
 | `ledger/trades.csv` | Every paper trade: Alpaca paper fills, Webull paper trades, rule-only forward test |
-| `notes/` | JOURNAL (what each run found), BACKLOG (ideas + status), AUDIT_LOG (problems found) |
+| `notes/` | HANDOFF (status + next step), JOURNAL, BACKLOG, AUDIT_LOG, ALERTS (script self-check problems) |
 | `CLAUDE.md` | Rules and reading order for any Claude session in this repo |
 
 ## Paper strategies (from Dec 4, 2026)
@@ -43,6 +51,22 @@ Why $5 spreads for B and C: trading costs are charged per contract, so on $1 spr
 
 Not automated yet: `orb` first-hour breakout (SPY shares, bracket order).
 
+## Automation (GitHub Actions, no AI)
+Scripts do the fast, mechanical work; Claude does the thinking (research, review, fixes).
+Keys live only in repo secrets: `ALPACA_API_KEY`, `ALPACA_SECRET_KEY` (paper), optional `NTFY_TOPIC` (phone alerts).
+
+| Workflow | When (Pacific) | Does |
+| --- | --- | --- |
+| Trader (daily close check) | ~12:20-12:40 PM trading days | Same rules as the Claude close check. Live prices and quotes from Alpaca at that moment. Dry run unless repo variable `TRADER_MODE` = `live` |
+| Self-checks | after every trader run (also on demand) | Trades vs rules, positions vs orders, risk limits, leftover orders, ledger vs fills |
+| Morning numbers | ~5:20 AM trading days | Levels, VIX, RSI(2) trigger prices, open spreads and exit prices, last trader run |
+| Refresh research data | ~2:05 PM trading days | Re-downloads `data/` (research only) |
+| Check connection | on demand | Confirms the keys reach a PAPER account; tests data and phone alerts |
+| Tests | every push | Offline tests with a simulated Alpaca account |
+
+Safety: the trading URL is hard-coded to Alpaca paper, every run confirms a paper account ("PA..." account
+number) before anything else, and the trader never uses close_position (it closes each strategy's exact legs).
+
 ## Quick commands
 ```
 python -m lab.rsi2 state --csv data/spy_daily.csv --price 735.20 --start 2026-12-07
@@ -50,6 +74,8 @@ python -m lab.rsi2 strike --price 735.2 --vix 18.5 --dte 14 --delta 0.30 --kind 
 python -m lab.orb state --csv today_spy_1h.csv --now "2026-12-07 10:31"
 python -m lab.data saved_fetch_output.txt data/new.csv
 python -m lab.strategies          # re-run the round-1 study
+python -m pytest -q               # offline tests (simulated Alpaca)
+python -m lab.trader --mode dry-run --force   # needs ALPACA_* env vars: plan today's trades, place nothing
 ```
 Cloud sessions have no internet in the shell: fetch Yahoo chart URLs with the Apify `apify--web-fetch` tool
 (see `lab/data.py`), then convert the saved output with `python -m lab.data`.

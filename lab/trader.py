@@ -1,0 +1,623 @@
+"""Daily close check for the RSI-2 paper strategies A, B and C (runs on GitHub Actions, no AI).
+
+Same rules as the Claude close-check task (see lab/config.py and README.md):
+  1. Paper account check (refuses to run on anything else), market clock, time window.
+  2. Signals for SPY/QQQ/IWM from Alpaca daily bars + the LIVE price right now (lab.rsi2).
+  3. Exits first: close a strategy's spread if its exit signal fired, the rules show no position,
+     or the options expire within 2 trading days. Exact legs and quantity that strategy opened.
+  4. Entries (A, then C, then B; SPY, QQQ, IWM): open spreads within each strategy's limits.
+  5. Fills: limit at mid -> halfway to natural -> natural -> cancel. Quotes re-checked each step.
+     Entries skip instead of a step that would break a risk limit or turn a credit into a debit.
+  6. First-hour breakout (orb-) clean-up, ledger rows, self-checks, report, phone alert.
+
+Modes: dry-run (default) plans everything with live quotes and places nothing.
+       live places PAPER orders. Only used when the TRADER_MODE repo variable is "live".
+
+    python -m lab.trader                    # mode from env TRADER_MODE (default dry-run)
+    python -m lab.trader --mode dry-run --force    # dry run now, ignoring the time window
+"""
+import argparse
+import json
+import math
+import os
+import sys
+import time
+import traceback
+from datetime import timedelta
+from math import exp, log, sqrt
+
+import pandas as pd
+
+from lab import checks, config as C, ledger, notify
+from lab.broker import Alpaca, BrokerError, NotPaperError
+from lab.positions import base_id, leg_nets, legs_text, parse_occ, spread_book, tag_of
+from lab.rsi2 import _ncdf, bs_call, bs_put, state_from_df
+
+NY, PT = "America/New_York", "America/Los_Angeles"
+
+
+class Skip(Exception):
+    pass
+
+
+def round2(x):
+    return math.floor(x * 100 + 0.5) / 100
+
+
+# ---------------------------------------------------------------------- prices and greeks
+def bid_ask(q):
+    bid, ask = float(q.get("bp") or 0), float(q.get("ap") or 0)
+    if ask <= 0 or bid < 0 or ask < bid:
+        raise Skip(f"bad quote (bid {bid}, ask {ask})")
+    return bid, ask
+
+
+def spread_prices(legs, quotes):
+    """Net per spread (+ debit, - credit): (mid, natural). Natural = pay the ask, sell at the bid."""
+    mid = nat = 0.0
+    for l in legs:
+        if l["symbol"] not in quotes:
+            raise Skip(f"no quote for {l['symbol']}")
+        bid, ask = bid_ask(quotes[l["symbol"]])
+        sign = 1 if l["side"] == "buy" else -1
+        mid += sign * (bid + ask) / 2
+        nat += ask if l["side"] == "buy" else -bid
+    return mid, nat
+
+
+def step_price(step, mid, nat):
+    return round2({"mid": mid, "halfway": (mid + nat) / 2, "natural": nat}[step])
+
+
+def implied_delta(kind, S, K, T, price, r=0.04, q=0.013):
+    """Delta from an option's own price (used only when Alpaca sends no greeks)."""
+    f = bs_put if kind == "put" else bs_call
+    lo, hi = 0.01, 3.0
+    if not (f(S, K, T, lo) <= price <= f(S, K, T, hi)):
+        return None
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if f(S, K, T, mid) < price else (lo, mid)
+    vol = (lo + hi) / 2
+    d1 = (log(S / K) + (r - q + vol * vol / 2) * T) / (vol * sqrt(T))
+    cd = exp(-q * T) * _ncdf(d1)
+    return cd if kind == "call" else cd - exp(-q * T)
+
+
+# ---------------------------------------------------------------------- run context
+class Run:
+    def __init__(self, broker, mode, force=False, repo=".", sleep=time.sleep, now=None):
+        assert mode in ("live", "dry-run")
+        self.b, self.mode, self.force, self.repo = broker, mode, force, repo
+        self.sleep = sleep
+        self._now = now or (lambda: pd.Timestamp.now(tz="UTC"))
+        self.signals, self.actions, self.problems, self.notes = {}, [], [], []
+        self.status = "ok"
+
+    @property
+    def live(self):
+        return self.mode == "live"
+
+    def now(self):
+        return self._now()
+
+    def minutes_left(self):
+        return (self.next_close - self.now()).total_seconds() / 60
+
+    def problem(self, severity, what, evidence=""):
+        self.problems.append({"severity": severity, "what": what, "evidence": evidence})
+
+    def act(self, strategy, ticker, what, detail="", price="", risk="", result=""):
+        self.actions.append(dict(strategy=strategy, ticker=ticker, what=what, detail=detail, price=price,
+                                 risk=risk, result=result))
+
+    # ------------------------------------------------------------------ main
+    def run(self):
+        self.account = self.b.assert_paper()                   # raises NotPaperError -> nothing placed
+        clock = self.b.clock()
+        ts = pd.Timestamp(clock["timestamp"]).tz_convert("UTC")
+        self.next_close = pd.Timestamp(clock["next_close"]).tz_convert("UTC")
+        self.today = ts.tz_convert(NY).date()
+        mins = (self.next_close - ts).total_seconds() / 60
+        self.start_minutes = mins
+        in_window = clock["is_open"] and C.WINDOW_MIN <= mins <= C.WINDOW_MAX
+        if not in_window and not (self.force and not self.live):
+            print(f"Outside the trading window (market {'open' if clock['is_open'] else 'closed'}, "
+                  f"{mins:.0f} min to next close). Nothing to do.")
+            return False
+        if not self.force and os.path.exists(os.path.join(self.repo, "runs", f"{self.today}-trader.md")):
+            print(f"Already ran today (runs/{self.today}-trader.md exists). Nothing to do.")
+            return False
+        if self.force and not in_window:
+            self.notes.append(f"Forced dry run outside the window ({mins:.0f} min to next close): "
+                              "quotes may be stale.")
+            if not clock["is_open"]:
+                self.next_close = self.now() + pd.Timedelta(minutes=60)   # let the plan run
+        cal = self.b.calendar(self.today, self.today + timedelta(days=40))
+        self.trading_days = [pd.Timestamp(c["date"]).date() for c in cal]
+        self.orders = self.b.orders(after=C.ORDERS_SINCE)
+        self.attempted = {base_id(o.get("client_order_id")) for o in self.orders
+                          if (o.get("submitted_at") or "")[:10] >= str(self.today - timedelta(days=1))}
+        self.compute_signals()
+        book = spread_book(self.orders)
+        self.closed_today = set()
+        self.do_exits(book)
+        if self.live:
+            self.orders = self.b.orders(after=C.ORDERS_SINCE)
+        book = spread_book(self.orders)
+        if not self.live:          # dry run: pretend the planned exits happened
+            book["open"] = [s for s in book["open"] if (s["tag"], s["ticker"]) not in self.closed_today]
+        self.do_entries(book)
+        self.orb_cleanup()
+        if self.live:
+            self.orders = self.b.orders(after=C.ORDERS_SINCE)
+        self.book = spread_book(self.orders)
+        return True
+
+    # ------------------------------------------------------------------ signals
+    def compute_signals(self):
+        versions = {}
+        for s in C.STRATEGIES:
+            for t in s["tickers"]:
+                versions.setdefault(t, set()).add(s["version"])
+        for t in C.TICKER_ORDER:
+            if t not in versions:
+                continue
+            try:
+                bars = self.b.daily_bars(t)
+                price = self.b.latest_price(t)
+            except BrokerError as e:
+                self.problem("high", f"{t}: no price data, {t} skipped today", str(e))
+                continue
+            for v in sorted(versions[t]):
+                self.signals[(t, v)] = state_from_df(bars, price, C.START, self.today, v, label=t)
+
+    def trading_days_until(self, d):
+        return sum(1 for x in self.trading_days if self.today < x <= d)
+
+    # ------------------------------------------------------------------ exits
+    def do_exits(self, book):
+        for s in C.STRATEGIES:
+            tags = [sp["tag"] for sp in s["spreads"]]
+            for sp in [x for x in book["open"] if x["tag"] in tags]:
+                sig = self.signals.get((sp["ticker"], s["version"]))
+                reasons = []
+                if sig is None:
+                    self.problem("high", f"{s['key']} {sp['tag']} {sp['ticker']}: open spread but no signal data",
+                                 "exit rules could not be checked")
+                else:
+                    if sig["exit_signal_today"]:
+                        reasons.append("exit signal")
+                    if not sig["rule_position_open"]:
+                        reasons.append("rules show no position")
+                if sp["expiration"] is not None:
+                    n = self.trading_days_until(sp["expiration"])
+                    if n <= C.CLOSE_IF_EXPIRES_WITHIN:
+                        reasons.append(f"expires in {n} trading day{'s' if n != 1 else ''}")
+                if sp["kind"] == "other":
+                    self.problem("high", f"{sp['tag']} {sp['ticker']}: legs don't form a normal spread",
+                                 json.dumps(sp["legs"]))
+                    continue
+                if reasons:
+                    self.close_spread(s, sp, ", ".join(reasons))
+
+    def close_spread(self, s, sp, why):
+        legs = [{"symbol": l["symbol"], "side": "buy" if l["net"] < 0 else "sell",
+                 "position_intent": "buy_to_close" if l["net"] < 0 else "sell_to_close"} for l in sp["legs"]]
+        cid = f"{sp['tag']}-{sp['ticker']}-{self.today:%Y%m%d}-close"
+        label = f"close {legs_text(sp)}"
+        if cid in self.attempted:
+            self.act(s["key"], sp["ticker"], label, why, result="skipped: already tried today")
+            self.problem("medium", f"{cid} was already tried today; not retried", "check the run log")
+            return
+        self.closed_today.add((sp["tag"], sp["ticker"]))
+        res = self.execute(cid, legs, int(sp["qty"]), risk_fn=None)
+        self.act(s["key"], sp["ticker"], label, why, res.get("price", ""), "", res["result"])
+        if res.get("order") and self.live:
+            o = res["order"]
+            ex = float(o.get("filled_avg_price") or 0)
+            pnl = round(-(sp["entry_net"] + ex) * 100 * sp["qty"], 2) if sp["entry_net"] is not None else None
+            open_o = sp.get("open_order") or {}
+            fallback = self.ledger_row(s, sp["tag"], sp["ticker"], sp["kind"], open_o,
+                                       (open_o.get("filled_at") or "")[:10], sp.get("risk_usd"), "")
+            ledger.record_close(sp["tag"], sp["ticker"], open_o.get("client_order_id", ""), str(self.today),
+                                ledger.price_text(ex), pnl, o.get("client_order_id", cid),
+                                ledger.fill_text(o, closing=True), f"closed: {why}", fallback,
+                                path=os.path.join(self.repo, ledger.PATH))
+            self.actions[-1]["result"] += f"; P/L ${pnl:,.0f}" if pnl is not None else ""
+
+    # ------------------------------------------------------------------ entries
+    def strategy_open(self, book, s):
+        tags = {sp["tag"] for sp in s["spreads"]}
+        mine = [x for x in book["open"] if x["tag"] in tags]
+        return mine, sum(x["risk_usd"] or 0 for x in mine)
+
+    def do_entries(self, book):
+        for s in C.STRATEGIES:
+            for t in [x for x in C.TICKER_ORDER if x in s["tickers"]]:
+                sig = self.signals.get((t, s["version"]))
+                if not sig or not sig["entry_signal_today"]:
+                    continue
+                mine, _ = self.strategy_open(book, s)
+                if any(x["ticker"] == t for x in mine):
+                    self.act(s["key"], t, "entry signal", "", result="skipped: already has a spread on " + t)
+                    continue
+                for spdef in s["spreads"]:
+                    mine, open_risk = self.strategy_open(book, s)
+                    added = self.open_spread(s, spdef, t, sig, len(mine), open_risk)
+                    if added:
+                        book["open"].append(added)
+
+    def open_spread(self, s, spdef, ticker, sig, n_open, open_risk):
+        tag, kind, W = spdef["tag"], spdef["kind"], s["width"]
+        cid = f"{tag}-{ticker}-{self.today:%Y%m%d}-open"
+        what = "open " + ledger.STRUCTURE[kind]
+        if cid in self.attempted:
+            self.act(s["key"], ticker, what, result="skipped: already tried today")
+            return None
+        if s["max_open_spreads"] and n_open + 1 > s["max_open_spreads"]:
+            self.act(s["key"], ticker, what, result=f"skipped: {n_open} open spreads (max {s['max_open_spreads']})")
+            return None
+        if self.minutes_left() < C.LAST_ORDER_MIN:
+            self.act(s["key"], ticker, what, result="skipped: too close to the close")
+            return None
+        try:
+            spec = self.pick_contracts(kind, ticker, W)
+        except (Skip, BrokerError) as e:
+            self.act(s["key"], ticker, what, result=f"skipped: {e}")
+            self.problem("medium", f"{s['key']} {ticker}: entry signal but no contracts picked", str(e))
+            return None
+
+        def risk_fn(limit):
+            if kind == "put_credit":
+                credit = -limit
+                if credit <= 0:
+                    return None, "would be a debit, not a credit"
+                risk = round((W - credit) * 100 * C.QTY, 2)
+            else:
+                if limit <= 0:
+                    return None, "debit spread priced at zero or a credit"
+                risk = round(limit * 100 * C.QTY, 2)
+            if risk > s["max_risk_per_spread"]:
+                return None, f"risk ${risk:.0f} over the ${s['max_risk_per_spread']} limit"
+            if s["max_open_risk"] and open_risk + risk > s["max_open_risk"]:
+                return None, f"open risk would be ${open_risk + risk:.0f} (max ${s['max_open_risk']})"
+            return risk, ""
+
+        res = self.execute(cid, spec["legs"], C.QTY, risk_fn)
+        which = "short put" if kind == "put_credit" else "long call"
+        detail = f"{spec['label']}, {spec['dte']}d, {which} delta {spec['delta']:+.2f}, RSI(2) {sig['rsi2']}"
+        self.act(s["key"], ticker, what, detail, res.get("price", ""), res.get("risk", ""), res["result"])
+        o = res.get("order")
+        if not o:
+            if res.get("planned"):      # dry run: count it as open for later limit checks
+                return {"tag": tag, "ticker": ticker, "risk_usd": res.get("risk_num") or 0}
+            return None
+        net = float(o.get("filled_avg_price") or 0)
+        risk = (W + net) * 100 * C.QTY if kind == "put_credit" else net * 100 * C.QTY
+        if self.live:
+            ledger.add_open(self.ledger_row(s, tag, ticker, kind, o, str(self.today), round(risk, 2),
+                                            f"signal RSI(2) {sig['rsi2']}; {res['result']}; GitHub Actions trader"),
+                            path=os.path.join(self.repo, ledger.PATH))
+        return {"tag": tag, "ticker": ticker, "risk_usd": risk}
+
+    def pick_contracts(self, kind, ticker, W):
+        price = self.signals[(ticker, "classic")]["price_used"] if (ticker, "classic") in self.signals \
+            else self.signals[(ticker, "loose")]["price_used"]
+        typ = "put" if kind == "put_credit" else "call"
+        lo, hi = (price * 0.85, price * 1.01) if typ == "put" else (price * 0.97, price * 1.08)
+        snaps = self.b.option_snapshots(ticker, typ, expiration_gte=self.today + timedelta(days=C.MIN_DTE),
+                                        expiration_lte=self.today + timedelta(days=C.MAX_DTE),
+                                        strike_gte=math.floor(lo), strike_lte=math.ceil(hi))
+        exps = sorted({parse_occ(sym)[1] for sym in snaps if parse_occ(sym)})
+        exps = [e for e in exps if C.MIN_DTE <= (e - self.today).days <= C.MAX_DTE]
+        if not exps:
+            raise Skip(f"no {typ} expirations {C.MIN_DTE}-{C.MAX_DTE} days out")
+        exp_ = min(exps, key=lambda e: (abs((e - self.today).days - C.TARGET_DTE), e))
+        dte = (exp_ - self.today).days
+        chain = {}
+        for sym, snap in snaps.items():
+            p = parse_occ(sym)
+            if p and p[1] == exp_ and p[2] == typ:
+                d = (snap.get("greeks") or {}).get("delta")
+                if d is None:
+                    try:
+                        b_, a_ = bid_ask(snap.get("latestQuote") or {})
+                        d = implied_delta(typ, price, p[3], max(dte, 1) / 365, (b_ + a_) / 2)
+                    except Skip:
+                        d = None
+                chain[p[3]] = (sym, snap, d)
+        target = C.SHORT_PUT_DELTA if typ == "put" else C.LONG_CALL_DELTA
+        cands = [(k, v) for k, v in chain.items() if v[2] is not None]
+        if not cands:
+            raise Skip(f"no deltas for {exp_}")
+        k1, (sym1, _, d1) = min(cands, key=lambda kv: (abs(kv[1][2] - target), kv[0]))
+        k2 = k1 - W if typ == "put" else k1 + W
+        if k2 not in chain:
+            raise Skip(f"no {k2:g} strike for {exp_}")
+        sym2 = chain[k2][0]
+        if typ == "put":          # sell the ~0.30 delta put, buy W lower
+            legs = [{"symbol": sym1, "side": "sell", "position_intent": "sell_to_open"},
+                    {"symbol": sym2, "side": "buy", "position_intent": "buy_to_open"}]
+        else:                      # buy the ~0.50 delta call, sell W higher
+            legs = [{"symbol": sym1, "side": "buy", "position_intent": "buy_to_open"},
+                    {"symbol": sym2, "side": "sell", "position_intent": "sell_to_open"}]
+        label = f"{exp_:%b %d} {max(k1, k2):g}/{min(k1, k2):g} {typ}s"
+        return {"legs": legs, "expiration": exp_, "dte": dte, "delta": d1, "label": label}
+
+    # ------------------------------------------------------------------ fills
+    def execute(self, cid, legs, qty, risk_fn):
+        """Work one multi-leg order through the fill steps. Returns a result dict."""
+        syms = [l["symbol"] for l in legs]
+        if not self.live:
+            try:
+                mid, nat = spread_prices(legs, self.b.option_quotes(syms))
+            except (Skip, BrokerError) as e:
+                return {"result": f"dry run: no usable quotes ({e})"}
+            plan, risk_num, stop = [], None, ""
+            for step, _ in C.FILL_STEPS:
+                lim = step_price(step, mid, nat)
+                if risk_fn:
+                    r, why = risk_fn(lim)
+                    if r is None:
+                        stop = f"{step} {lim:+.2f}: {why}"
+                        break
+                    risk_num = r
+                plan.append(f"{step} {lim:+.2f}")
+            if not plan:
+                return {"result": f"DRY RUN: would skip ({stop})"}
+            return {"result": "DRY RUN: would place" + (f"; would stop before {stop}" if stop else ""),
+                    "price": " > ".join(plan), "planned": True,
+                    "risk": f"${risk_num:.0f}" if risk_num is not None else "", "risk_num": risk_num}
+
+        order, last_lim, risk_num = None, None, None
+        for i, (step, wait) in enumerate(C.FILL_STEPS):
+            if self.minutes_left() < (C.LAST_ORDER_MIN if order is None else 1):
+                break
+            try:
+                mid, nat = spread_prices(legs, self.b.option_quotes(syms))
+            except (Skip, BrokerError) as e:
+                if order is None:
+                    return {"result": f"skipped: no usable quotes ({e})"}
+                break
+            lim = step_price(step, mid, nat)
+            if risk_fn is None and abs(lim) < 0.01:
+                lim = 0.01                                  # closing a near-worthless spread
+            if risk_fn:
+                r, why = risk_fn(lim)
+                if r is None:
+                    if order is not None:
+                        done = self.cancel_and_check(order)
+                        if done:
+                            return self.filled(done, step, risk_num)
+                    return {"result": f"skipped at {step}: {why}", "price": f"{lim:+.2f}"}
+                risk_num = r
+            try:
+                if order is None:
+                    order = self.b.submit_mleg(cid, legs, lim, qty)
+                else:
+                    order = self.b.replace(order["id"], lim, f"{cid}-r{i}")
+            except BrokerError as e:
+                found = self.b.order_by_client_id(cid if order is None else f"{cid}-r{i}")
+                if found:
+                    order = found
+                elif order is None:
+                    self.problem("high", f"{cid}: order rejected", str(e))
+                    return {"result": f"ERROR: order rejected ({str(e)[:120]})"}
+                else:
+                    cur = self.b.get_order(order["id"])
+                    if cur.get("status") == "filled":
+                        return self.filled(cur, step, risk_num)
+                    self.problem("high", f"{cid}: re-price failed", str(e))
+                    break
+            last_lim = lim
+            done = self.wait_fill(order, wait)
+            if done is not None:
+                if done.get("status") == "filled":
+                    return self.filled(done, step, risk_num)
+                self.problem("high", f"{cid}: order ended as {done.get('status')}", "")
+                return {"result": f"ERROR: order {done.get('status')}", "price": f"{lim:+.2f}"}
+        if order is None:
+            return {"result": "skipped: too close to the close"}
+        done = self.cancel_and_check(order)
+        if done:
+            return self.filled(done, "natural", risk_num)
+        self.problem("medium", f"{cid}: no fill after all price steps; canceled",
+                     f"last limit {last_lim:+.2f}" if last_lim is not None else "")
+        return {"result": "unfilled: canceled", "price": f"{last_lim:+.2f}" if last_lim is not None else ""}
+
+    def filled(self, o, step, risk_num):
+        p = float(o.get("filled_avg_price") or 0)
+        return {"order": o, "result": f"filled at {step}", "price": ledger.price_text(p),
+                "risk": f"${risk_num:.0f}" if risk_num is not None else ""}
+
+    def wait_fill(self, order, seconds):
+        """Poll until filled or finished; None if still working after `seconds`."""
+        waited = 0
+        while True:
+            o = self.b.get_order(order["id"])
+            st = o.get("status")
+            if st == "filled" or st in ("canceled", "expired", "rejected", "done_for_day"):
+                return o
+            if waited >= seconds:
+                return None
+            self.sleep(C.POLL_SECONDS)
+            waited += C.POLL_SECONDS
+
+    def cancel_and_check(self, order):
+        """Cancel; return the order if it filled in the meantime, else None."""
+        try:
+            self.b.cancel(order["id"])
+        except BrokerError:
+            pass
+        for _ in range(6):
+            o = self.b.get_order(order["id"])
+            if o.get("status") == "filled":
+                return o
+            if o.get("status") in ("canceled", "expired", "rejected"):
+                return None
+            self.sleep(2)
+        self.problem("high", f"{order.get('client_order_id')}: cancel not confirmed", o.get("status", "?"))
+        return None
+
+    # ------------------------------------------------------------------ orb clean-up
+    def orb_cleanup(self):
+        for o in self.orders:
+            if tag_of(o.get("client_order_id")) == "orb" and o.get("status") in (
+                    "new", "accepted", "partially_filled", "held", "pending_new"):
+                if self.live:
+                    try:
+                        self.b.cancel(o["id"])
+                    except BrokerError as e:
+                        self.problem("high", f"could not cancel {o['client_order_id']}", str(e))
+                self.act("orb", o.get("symbol", ""), "cancel open orb order", result="done" if self.live else "DRY RUN")
+        for sym, q in leg_nets(self.orders, tags={"orb"}).items():
+            if parse_occ(sym):
+                continue
+            side = "sell" if q > 0 else "buy"
+            if self.live:
+                try:
+                    self.b.submit_market(sym, abs(q), side, f"orb-{sym}-{self.today:%Y%m%d}-eod")
+                except BrokerError as e:
+                    self.problem("high", f"could not close orb position {sym}", str(e))
+            self.act("orb", sym, f"{side} {abs(q):g} shares (orb clean-up)", result="sent" if self.live else "DRY RUN")
+
+    # ------------------------------------------------------------------ ledger row
+    def ledger_row(self, s, tag, ticker, kind, o, opened, risk, notes):
+        net = float(o.get("filled_avg_price") or 0) if o else 0
+        sp_label = legs_text({"legs": [{"symbol": l["symbol"], "net": 1} for l in (o.get("legs") or [])]}) \
+            if o and o.get("legs") else ""
+        return {"opened": opened, "closed": "", "strategy_tag": tag, "ticker": ticker,
+                "structure": ledger.STRUCTURE.get(kind, kind), "legs": f"{sp_label}: {ledger.fill_text(o)}" if o else "",
+                "qty": str(C.QTY), "entry_price": ledger.price_text(net) if o else "", "exit_price": "",
+                "max_risk_usd": f"{risk:.0f}" if risk is not None else "", "pnl_usd": "",
+                "account": C.account_label(s), "order_ids": (o or {}).get("client_order_id", ""), "notes": notes}
+
+
+# ---------------------------------------------------------------------- report
+def virtual_accounts(book):
+    rows = []
+    for s in C.STRATEGIES:
+        tags = {sp["tag"] for sp in s["spreads"]}
+        closed = [x for x in book["closed"] if x["tag"] in tags]
+        opn = [x for x in book["open"] if x["tag"] in tags]
+        pnl = sum(x["pnl_usd"] for x in closed)
+        rows.append({"strategy": f"{s['key']} {s['name']}", "bankroll": s["bankroll"], "closed_trades": len(closed),
+                     "closed_pnl": round(pnl, 2), "value": round(s["bankroll"] + pnl, 2),
+                     "open_spreads": len(opn), "open_risk": round(sum(x["risk_usd"] or 0 for x in opn), 2)})
+    return rows
+
+
+def write_report(run, problems, repo="."):
+    now_pt = run.now().tz_convert(PT)
+    mode = "LIVE (paper)" if run.live else "DRY RUN"
+    md = [f"# Trader run {run.today} {now_pt:%H:%M} PT ({mode})", ""]
+    md += [f"Paper account confirmed. Minutes to the close at start: {run.start_minutes:.0f}."] + \
+          [f"- {n}" for n in run.notes] + [""]
+    md += ["## Signals (live price)", "", "| Ticker | Price | RSI(2) | 5-day avg | 200-day avg | Classic | Loose |",
+           "| --- | --- | --- | --- | --- | --- | --- |"]
+    for t in C.TICKER_ORDER:
+        c, l = run.signals.get((t, "classic")), run.signals.get((t, "loose"))
+        base = c or l
+        if not base:
+            md.append(f"| {t} | n/a | | | | | |")
+            continue
+
+        def word(sg):
+            if not sg:
+                return "-"
+            return "ENTRY" if sg["entry_signal_today"] else "EXIT" if sg["exit_signal_today"] else \
+                "in trade" if sg["rule_position_open"] else "no"
+        md.append(f"| {t} | {base['price_used']:.2f} | {base['rsi2']} | {base['sma5']} | {base['sma200']} | "
+                  f"{word(c)} | {word(l)} |")
+    md += ["", "## Actions", ""]
+    if run.actions:
+        md += ["| Strat | Ticker | What | Detail | Price | Max risk | Result |", "| --- | --- | --- | --- | --- | --- | --- |"]
+        md += [f"| {a['strategy']} | {a['ticker']} | {a['what']} | {a['detail']} | {a['price']} | {a['risk']} | "
+               f"{a['result']} |" for a in run.actions]
+    else:
+        md.append("No signals, nothing to do.")
+    md += ["", "## Virtual accounts", "", "| Strategy | Bankroll | Closed trades | Closed P/L | Value | Open | Open risk |",
+           "| --- | --- | --- | --- | --- | --- | --- |"]
+    for r in virtual_accounts(run.book):
+        md.append(f"| {r['strategy']} | ${r['bankroll']:,} | {r['closed_trades']} | ${r['closed_pnl']:,.2f} | "
+                  f"${r['value']:,.2f} | {r['open_spreads']} | ${r['open_risk']:,.0f} |")
+    md += ["", "## Self-checks", ""]
+    md += [f"- **{p['severity']}**: {p['what']}" + (f" ({p['evidence']})" if p["evidence"] else "")
+           for p in problems] or ["All checks passed."]
+    text = "\n".join(md) + "\n"
+    os.makedirs(os.path.join(repo, "runs"), exist_ok=True)
+    # a forced (manual) dry run gets its own file so it never blocks the day's scheduled run
+    name = f"{run.today}-trader{'-manual' if run.force else ''}.md"
+    with open(os.path.join(repo, "runs", name), "w") as f:
+        f.write(text)
+    if run.force:
+        notify.summary(text)
+        return text
+    with open(os.path.join(repo, "runs", "last_trader.json"), "w") as f:
+        json.dump({"date": str(run.today), "time_pt": f"{now_pt:%H:%M}", "mode": run.mode,
+                   "actions": len(run.actions), "problems": len(problems),
+                   "worst": max((p["severity"] for p in problems), key=checks.SEV_RANK.get, default="none")},
+                  f, indent=1)
+    notify.summary(text)
+    return text
+
+
+def phone_message(run, problems):
+    lines = []
+    for a in run.actions:
+        lines.append(f"{a['strategy']} {a['ticker']}: {a['what']} {a['detail']}".strip())
+        lines.append(f"  {a['price']} {('risk ' + a['risk']) if a['risk'] else ''} -> {a['result']}".rstrip())
+    for p in problems:
+        if p["severity"] in ("high", "medium"):
+            lines.append(f"[{p['severity']}] {p['what']}")
+    rsi = [f"{t} {run.signals[(t, 'classic')]['rsi2']:.0f}" for t in C.TICKER_ORDER if (t, "classic") in run.signals]
+    if rsi:
+        lines.append("RSI(2): " + ", ".join(rsi))
+    lines.append("Paper trades only." if run.live else "Dry run: nothing was placed.")
+    return "\n".join(lines)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", choices=["live", "dry-run"],
+                    default="live" if os.environ.get("TRADER_MODE", "").strip().lower() == "live" else "dry-run")
+    ap.add_argument("--force", action="store_true", help="dry run now even outside the time window")
+    a = ap.parse_args(argv)
+    if a.force and a.mode == "live":
+        print("--force only works with --mode dry-run.")
+        return 2
+    try:
+        b = Alpaca()
+        run = Run(b, a.mode, force=a.force)
+        if not run.run():
+            return 0
+    except NotPaperError as e:
+        notify.push("Lab trader STOPPED: not a paper account", str(e), priority="urgent", tags=["rotating_light"])
+        checks.write_alerts([{"severity": "high", "what": "Trader refused to run: not a paper account",
+                              "evidence": str(e)}], source="trader")
+        print(e)
+        return 1
+    except Exception as e:                                       # crash: alert, place nothing more
+        tb = traceback.format_exc()
+        print(tb)
+        notify.push("Lab trader CRASHED", f"{type(e).__name__}: {str(e)[:300]}", priority="high", tags=["warning"])
+        checks.write_alerts([{"severity": "high", "what": f"Trader crashed: {type(e).__name__}",
+                              "evidence": str(e)[:300]}], source="trader")
+        return 1
+    problems = run.problems + checks.run_checks(b, run.orders, run.signals, run.today, run.trading_days,
+                                                run.mode, actions=run.actions)
+    write_report(run, problems)
+    checks.write_alerts(problems, source=f"trader {run.mode}")
+    if run.actions or any(p["severity"] in ("high", "medium") for p in problems):
+        n = len(run.actions)
+        title = f"Lab trader{' (DRY RUN)' if not run.live else ''}: {n} action{'s' if n != 1 else ''}"
+        if any(p["severity"] == "high" for p in problems):
+            title += ", PROBLEM"
+        notify.push(title, phone_message(run, problems),
+                    priority="high" if any(p["severity"] == "high" for p in problems) else "default")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,67 +1,81 @@
 # Handoff: where the lab stands and what's next
 
-Last updated: 2026-12-04 (end of the setup chat). Update this file whenever the plan changes.
+Last updated: 2026-12-04 (hybrid build chat). Update this file whenever the plan changes.
 
 ## Where things stand
 - Paper trading is live (Alpaca paper account, options level 3) with three strategies, each on its own virtual bankroll:
   A Small (classic RSI-2, SPY/QQQ, $1 spreads, $2,000), B Loose (loose RSI-2, SPY/QQQ, $5 put spreads, $5,000),
   C Big (classic RSI-2, SPY/QQQ/IWM, $5 put spreads, $5,000). Details: README.md.
-- Today SPY is below its 200-day average, so A and C wait; B can trade.
-- Claude scheduled tasks (Pacific time) currently do all the work:
+- Claude scheduled tasks (Pacific time) still place the paper trades today:
 
 | Task | ID | When | Status |
 | --- | --- | --- | --- |
 | Morning market brief | trig_01KEEHN4n1bnjjgtkRfTyggD | 5:47 AM weekdays | on |
-| Close check (3 strategies) | trig_01XYFtkDDS6CXaSrC6rehJer | 12:38 PM weekdays | on |
-| Auditor | trig_01Ec7Ev4rU9Y5v7QGBixj3wS | 1:47 PM weekdays | on |
+| Close check (3 strategies) | trig_01XYFtkDDS6CXaSrC6rehJer | 12:38 PM weekdays | on (pause at cutover) |
+| Auditor | trig_01Ec7Ev4rU9Y5v7QGBixj3wS | 1:47 PM weekdays | on (becomes the watchdog at cutover) |
 | Evening research | trig_01GVkASJZd4TG2yXYCwLLgnn | 4:43 PM weekdays | on |
 | Weekly review | trig_01WfFGzwa4K9s4SHjSGWFP1S | Sat 10:13 AM | on |
 | (old close check) | trig_01SBboVgvWvLdd5r9n4GYtjd | | paused, can delete |
 | (old weekly) | trig_01QDpie29YoTJbxpXumyFn9J | | paused, can delete |
 
-## Decided next step (C agreed on Dec 4): hybrid "scripts + AI"
-Move everything that doesn't need AI onto free GitHub Actions scripts in this repo; keep Claude for judgment.
-
-Scripts (no AI, GitHub Actions, paper keys in repo secrets):
-1. `lab/trader.py` + `.github/workflows/trade.yml`: the daily close check, same rules as the Claude close-check
-   task prompt (strategies A/B/C, tags, risk limits, fill stepping mid -> halfway -> natural, exact-quantity
-   multi-leg closes, never close_position, ledger rows via csv module). Use `alpaca-py` with secrets
-   ALPACA_API_KEY / ALPACA_SECRET_KEY (paper endpoint only; refuse to run if the account isn't paper).
-   GitHub cron is UTC only: market close is 21:00 UTC in winter and 20:00 UTC in summer, so schedule both
-   and let the script check the Alpaca clock (run when about 20-25 minutes before the close).
-2. Self-checks after every run (`lab/checks.py`): each trade vs the rules, ledger vs Alpaca fills, risk limits,
-   leftover orders. Problems go to `notes/ALERTS.md` and a push to C's phone via ntfy (secret NTFY_TOPIC).
-3. Nightly data refresh workflow (daily + hourly bars into data/).
-4. Morning numbers (levels, open positions, RSI-2 trigger prices) pushed via ntfy.
-5. Run the script in dry-run mode alongside the Claude close check for 3-5 trading days; compare; then
-   pause the Claude close check.
-
-AI after cutover:
-- Daily watchdog (replaces the auditor): reads notes/ALERTS.md; if clean, stops right away; if not, investigates and fixes.
-- Research 3 evenings a week (Mon/Wed/Fri).
-- Weekly review: also reviews the scripts' code and results; proposes improvements.
-- Morning brief: keep the AI news part, or drop it once the scripted numbers work (C to decide).
-
-Design principle C confirmed (Dec 4): scripts do anything fast or mechanical (live prices, orders, rule checks);
+## Hybrid "scripts + AI": BUILT (Dec 4), starts in dry run
+Principle (C confirmed): scripts do anything fast or mechanical (live prices, orders, rule checks);
 AI does anything that needs thinking (news, research, judgment, fixes, reviews).
-- The trading script must pull LIVE prices and option quotes from Alpaca at the moment it trades. The nightly
-  refresh is only for the research history files in data/.
-- RSI-2 strategies decide once a day near the close, so one run a day is enough for them.
-- Future day-trade strategies (e.g. first-hour breakout) need minute-level watching: GitHub Actions can run about
-  every 5 minutes; second-by-second needs a small always-on server (~$5/month). Add that only once a day-trade
-  strategy passes testing.
-- C mostly uses his phone and works 1:30 PM swing shift: everything must run unattended; alerts go to his phone.
+
+| Piece | Files | Status |
+| --- | --- | --- |
+| Connection check (paper only) | `lab/broker.py`, `check-connection.yml` | built; runs on push and on demand |
+| Trader (daily close check) | `lab/trader.py`, `lab/config.py`, `lab/positions.py`, `lab/ledger.py`, `trade.yml` | built, DRY RUN until `TRADER_MODE=live` |
+| Self-checks + alerts | `lab/checks.py`, `lab/notify.py`, `notes/ALERTS.md`, `checks.yml` | built; run after every trader run |
+| Nightly data refresh | `lab/refresh.py`, `refresh-data.yml` | built (2:05 PM PT winter) |
+| Morning numbers | `lab/morning.py`, `morning.yml` | built (5:20 AM PT winter) |
+| Offline tests | `tests/`, `tests.yml` | 18 tests pass with a simulated Alpaca account |
+
+How the trader matches the Claude close check: same strategies, tags, limits, signals (`lab.rsi2`, --start 2026-12-04,
+live Alpaca price), contract choice (expiration closest to 14 days, 10-18; short put delta ~-0.30; call delta ~0.50),
+fill steps (mid 2 min -> halfway 1 min -> natural 1 min -> cancel; quotes re-checked each step; entries skip a step
+that breaks a limit or turns a credit into a debit), client_order_id `<tag>-<TICKER>-<YYYYMMDD>-open|close` with
+`-r1`/`-r2` on re-prices, exact-leg closes (never close_position), ledger via the csv module.
+Small differences: one ledger row per trade (the close fills in the same row); orders tried once per day.
+
+Design notes
+- Plain Alpaca REST with `requests` instead of alpaca-py (fewer moving parts; endpoints checked against Alpaca docs
+  and the Dec 4 test orders: mleg limit price is negative for a credit, positive for a debit).
+- Paper guard: trading URL hard-coded to paper-api.alpaca.markets AND the account number must start with "PA",
+  checked before anything else, every run.
+- GitHub cron is UTC and can start late: the trader fires at :20 and :38 in four UTC hours (winter, summer,
+  early-close days), acts only 10-40 min before the Alpaca close, and only once a day (runs/<date>-trader.md).
+  Manual dry runs write runs/<date>-trader-manual.md and never block the scheduled run.
+- Morning numbers flag "MISSED" if the trader didn't run on the last trading day.
+
+Known edges (for the watchdog)
+- Signals use the live price ~20-40 min before the close. If the official close flips the signal, the next day's
+  run sees "rules show no position" and closes that spread (same behavior as the Claude task).
+- An option that expires or gets assigned shows up as a position mismatch until handled (checks: "Alpaca position
+  ... orders add up to ...").
+- Repo is public: ledger, run reports and alerts are visible. Keys are only in secrets.
+
+## Next steps
+1. C (phone): GitHub -> ximia/trading-lab -> Actions -> "Check connection" -> Run workflow. All rows should say OK.
+   (It also runs by itself when this code is pushed.) If "Paper account" fails, the error text says why.
+2. Optional: ntfy app, private topic name, repo secret NTFY_TOPIC (check-connection sends a test alert).
+3. Dry-run comparison, 3-5 trading days: leave TRADER_MODE unset. Each day compare runs/<date>-trader.md
+   (signals, contracts, planned prices) with the Claude close-check result. A manual dry run any time:
+   Actions -> "Trader (daily close check)" -> Run workflow (box checked).
+4. Cutover (C decides in chat): set repo variable TRADER_MODE = live (Settings -> Secrets and variables ->
+   Actions -> Variables) and pause the Claude close check (trig_01XYFtkDDS6CXaSrC6rehJer) the same day.
+5. AI after cutover (to set up in chat):
+   - Watchdog (replaces the auditor, ~1:47 PM): read notes/ALERTS.md and runs/last_checks.json; if today is clean,
+     stop at once; else investigate, fix bugs (tests must pass), log in AUDIT_LOG, mark the alert section fixed,
+     and message C only for things he must decide.
+   - Research Mon/Wed/Fri; weekly review also reviews the scripts' code and run reports.
+   - Morning brief: keep the AI news part or drop it now that morning numbers exist (C to decide).
 
 Rule for AI changes: bugs, broken data and failing code -> fix automatically, test, log in AUDIT_LOG.
-Strategy rules (entries, exits, sizing, new strategies) -> propose with evidence; C approves in chat.
+Strategy rules (entries, exits, sizing, new strategies; `lab/config.py`) -> propose with evidence; C approves in chat.
 
 ## Status of C's setup steps
-- 2026-12-04 11:07 PT: C says the Alpaca paper API keys are added as repo secrets. Not yet verified (this session's
-  GitHub access can't read Actions settings). First build step: a small workflow that connects with the keys and
-  confirms the account is a paper account, then reports success or the exact error.
-
-## What C needs to do (from his phone)
-1. Alpaca paper dashboard -> create API keys (paper).
-2. GitHub -> ximia/trading-lab -> Settings -> Secrets and variables -> Actions -> add ALPACA_API_KEY and ALPACA_SECRET_KEY.
-   Claude never sees or handles the keys.
-3. Optional: install the ntfy app, pick a private topic name, add it as secret NTFY_TOPIC.
+- 2026-12-04 11:07 PT: C says the Alpaca paper API keys are added as repo secrets (ALPACA_API_KEY, ALPACA_SECRET_KEY).
+  Not verified yet: the "Check connection" workflow is the verification.
+- NTFY_TOPIC: not set yet (optional).
+- TRADER_MODE: not set (= dry run).

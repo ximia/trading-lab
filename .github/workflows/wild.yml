@@ -5,8 +5,8 @@ name: D Wild (intraday breakout)
 
 on:
   schedule:
-    - cron: "*/15 13-20 * * 1-5"      # every 15 min, 13:00-20:45 UTC (covers winter and summer hours)
-    - cron: "50,55 19,20 * * 1-5"     # extra checks just before the close (summer 20:00, winter 21:00 UTC)
+    - cron: "*/15 13-20 * * 1,2,3,4,5"      # every 15 min, 13:00-20:45 UTC (covers winter and summer hours)
+    - cron: "50,55 19,20 * * 1,2,3,4,5"     # extra checks just before the close (summer 20:00, winter 21:00 UTC)
   workflow_dispatch:
 
 permissions:

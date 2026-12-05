@@ -4,7 +4,7 @@ name: Morning numbers
 
 on:
   schedule:
-    - cron: "20 13 * * 1-5"
+    - cron: "20 13 * * 1,2,3,4,5"
   workflow_dispatch:
 
 permissions:

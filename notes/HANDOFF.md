@@ -33,6 +33,9 @@ and QQQ Dec 18 634/629 puts at 1.01 credit (risk $399, filled at halfway). Alpac
   the cron line. Fix options for C (C's choice): (a) edit the cron line in the 5 scheduled workflows himself on
   GitHub (morning, refresh-data, research-e, trade, wild), or (b) an outside timer (e.g. cron-job.org) that starts
   the workflows with a token from C's account (also avoids GitHub's late starts).
+- Retry 4:35 PM PT Dec 4 (C asked): re-saved all 9 cron lines (weekdays written as 1,2,3,4,5, same times) so GitHub
+  registers them again, and added `.github/workflows/timer-test.yml` (every 5 min, only prints the time).
+  If the test fires, the timers work: delete timer-test.yml. If it never fires, go to fix option (a) or (b).
 - Watch: did the :20/:38 scheduled trader runs fire on Monday? If GitHub keeps skipping them, the morning numbers
   flag "MISSED" and the backup close check covers it.
 

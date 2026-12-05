@@ -4,7 +4,7 @@ name: Refresh research data
 
 on:
   schedule:
-    - cron: "5 22 * * 1-5"
+    - cron: "5 22 * * 1,2,3,4,5"
   workflow_dispatch:
 
 permissions:

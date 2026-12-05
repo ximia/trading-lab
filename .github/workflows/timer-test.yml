@@ -1,0 +1,18 @@
+name: Timer test (temporary)
+# Temporary, Dec 4 2026: checks whether GitHub's timer starts workflows in this repo at all.
+# Does nothing but print the time. Delete once a scheduled run shows up.
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "Timer test ran at $(date -u) (event ${{ github.event_name }})"

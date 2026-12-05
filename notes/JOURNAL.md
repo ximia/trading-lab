@@ -2,6 +2,24 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-05 (weekly review, Sat 10:13 PT)
+- Scoreboard since Dec 4 (results/2026-12-05-weekly-review.md): 0 closed trades in any strategy (need 30 to judge).
+  B holds 2 spreads (SPY 711/706, QQQ 634/629, risk $809), -$11.73 at the closing mid incl. $0.23 fees; A, C flat.
+  Lab value $11,988.27 of $12,000. Ledger = Alpaca; fees reconciled ($0.45 total).
+- Fill cost: B's entries filled $27 and $28 below the trader's first-try mid (~$0.14/leg one way; B's round-trip
+  break-even is ~$0.07/leg). Real trades nearby suggest ~$10/$3, so the trader's mid may run high. Tracking weekly.
+- Robustness (lab/weekly_robust.py, results/2026-12-05-robustness.csv, 86 cells reported): C confirmed (doubled costs
+  PF 1.93; classic signal on never-used 2007-2016 PF 1.58-1.72 on SPY, QQQ, IWM). B rejected (doubled costs 1.09;
+  same rules on IWM 0.97, DIA 0.73). A rejected (doubled costs 0.84). First-hour breakout rejected (QQQ unseen 1.06;
+  SPY unseen at doubled cost 1.06). D dip SPY+QQQ only (#13): 1.07 at doubled costs, not enough.
+- Data: refreshed daily/hourly files (Dec 4 bars had been saved mid-day, now final: SPY 728.08), spy_15m = last 60 days.
+  New: data/old/{spy,qqq,iwm}_daily_2006_2016.csv and data/qqq_1h.csv (for robustness checks). 35 tests pass.
+- Timers: the 5-minute test fired on schedule twice today (2 of ~210 slots). Schedules can run, but rarely; Monday
+  shows whether trader, D, E and morning numbers fire. Keep the Claude close check on.
+- Proposals to C (nothing changed): retire A; put B on probation (retire if its first 10 closed trades cost more than
+  ~$14/spread vs mid or PF < 1); pause D or run it knowing both parts failed the checks. Backlog re-ordered (#14 first).
+- Next week: fill cost on every new trade; B's exit Wed Dec 9 (Fed day); did Monday's scheduled runs fire.
+
 ## 2026-12-04 (evening research, 4:43 PT)
 - Market: SPY 728.08 (-1.50%), QQQ 654.41 (-2.64%), IWM 275.80 (-0.33%), VIX 21.67 (+17%). Chips fell on a WSJ
   report that OpenAI revenue runs ~20% under plan and on Nvidia missing its 10-Q deadline (NVDA -7.81% to 138.81);

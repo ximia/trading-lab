@@ -1,0 +1,87 @@
+check,idea,setting,n,win_pct,avg,total,pf,worst_dd,signals,avg_pct,total_pct,worst_dd_pct
+cost per leg round trip,A,$0.03,41,61,4.0,165.0,1.43,-248.0,,,,
+cost per leg round trip,A,$0.06,41,49,-2.0,-81.0,0.84,-260.0,,,,
+cost per leg round trip,A,$0.09,41,34,-8.0,-327.0,0.48,-384.0,,,,
+cost per leg round trip,A,$0.12,41,27,-14.0,-573.0,0.27,-600.0,,,,
+doubled cost by period,A,older Feb24-Dec25,31,48,-6.3,-194.0,0.54,-260.0,,,,
+doubled cost by period,A,newer 2026,10,50,11.3,113.0,2.61,-30.0,,,,
+cost per leg round trip,B,$0.03,125,60,8.5,1058.0,1.35,-844.0,,,,
+cost per leg round trip,B,$0.06,125,58,2.5,308.0,1.09,-898.0,,,,
+cost per leg round trip,B,$0.09,125,55,-3.5,-442.0,0.88,-1111.0,,,,
+cost per leg round trip,B,$0.12,125,54,-9.5,-1192.0,0.7,-1479.0,,,,
+doubled cost by period,B,older Feb24-Dec25,79,59,3.0,236.0,1.11,-898.0,,,,
+doubled cost by period,B,newer 2026,46,57,1.6,72.0,1.06,-306.0,,,,
+cost per leg round trip,C,$0.03,81,84,20.9,1695.0,2.39,-762.0,,,,
+cost per leg round trip,C,$0.06,81,81,14.9,1209.0,1.93,-810.0,,,,
+cost per leg round trip,C,$0.09,81,78,8.9,723.0,1.52,-858.0,,,,
+cost per leg round trip,C,$0.12,81,74,2.9,237.0,1.16,-906.0,,,,
+doubled cost by period,C,older Feb24-Dec25,52,81,10.6,551.0,1.52,-810.0,,,,
+doubled cost by period,C,newer 2026,29,83,22.7,658.0,3.84,-118.0,,,,
+cost per leg round trip,D,$0.03,292,58,2.4,693.0,1.09,-2057.0,,,,
+cost per leg round trip,D,$0.06,292,56,-3.6,-1059.0,0.88,-2741.0,,,,
+cost per leg round trip,D,$0.09,292,52,-9.6,-2811.0,0.7,-3425.0,,,,
+cost per leg round trip,D,$0.12,292,49,-15.6,-4563.0,0.55,-4886.0,,,,
+doubled cost by period,D,older Feb24-Dec25,191,51,-7.9,-1502.0,0.75,-2741.0,,,,
+doubled cost by period,D,newer 2026,101,65,4.4,443.0,1.19,-810.0,,,,
+cost per leg round trip,D SPY+QQQ,$0.03,144,61,7.9,1134.0,1.32,-910.0,,,,
+cost per leg round trip,D SPY+QQQ,$0.06,144,59,1.9,270.0,1.07,-958.0,,,,
+cost per leg round trip,D SPY+QQQ,$0.09,144,56,-4.1,-594.0,0.86,-1175.0,,,,
+cost per leg round trip,D SPY+QQQ,$0.12,144,53,-10.1,-1458.0,0.68,-1778.0,,,,
+doubled cost by period,D SPY+QQQ,older Feb24-Dec25,93,56,0.2,18.0,1.01,-958.0,,,,
+doubled cost by period,D SPY+QQQ,newer 2026,51,65,4.9,252.0,1.2,-481.0,,,,
+B rules on another ticker,B,IWM $0.03/leg,68,54,-0.6,-43.0,0.97,-752.0,83.0,,,
+B rules on another ticker,B,IWM $0.06/leg,68,51,-6.6,-451.0,0.75,-900.0,83.0,,,
+B rules on another ticker,B,DIA $0.03/leg,42,52,-10.5,-442.0,0.73,-709.0,76.0,,,
+B rules on another ticker,B,DIA $0.06/leg,42,50,-16.5,-694.0,0.61,-829.0,76.0,,,
+B rules on another ticker,B,IWM+DIA $0.03/leg,110,54,-4.4,-485.0,0.85,-1429.0,,,,
+B rules on another ticker,B,IWM+DIA $0.06/leg,110,51,-10.4,-1145.0,0.68,-1729.0,,,,
+B rules on another ticker,B,IWM+DIA older Feb24-Dec25 $0.03/leg,76,47,-12.3,-935.0,0.63,-1429.0,,,,
+B rules on another ticker,B,IWM+DIA newer 2026 $0.03/leg,34,68,13.2,450.0,1.61,-544.0,,,,
+"older period, share moves",A/C signal,SPY 2007-2016 cost 0.01%,72,72,,,1.74,,,0.355,26.7,-16.1
+"older period, share moves",A/C signal,SPY 2007-2009 cost 0.01%,15,87,,,2.6,,,0.676,10.4,-3.9
+"older period, share moves",A/C signal,SPY 2010-2016 cost 0.01%,57,68,,,1.55,,,0.27,14.8,-16.1
+"older period, share moves",A/C signal,SPY 2007-2016 cost 0.02%,72,72,,,1.72,,,0.345,25.8,-16.2
+"older period, share moves",A/C signal,SPY 2007-2009 cost 0.02%,15,87,,,2.57,,,0.666,10.2,-3.9
+"older period, share moves",A/C signal,SPY 2010-2016 cost 0.02%,57,68,,,1.52,,,0.26,14.1,-16.2
+"older period, share moves",B signal,SPY 2007-2016 cost 0.01%,280,57,,,1.35,,,0.235,79.5,-20.8
+"older period, share moves",B signal,SPY 2007-2009 cost 0.01%,94,61,,,1.67,,,0.532,58.2,-13.1
+"older period, share moves",B signal,SPY 2010-2016 cost 0.01%,186,55,,,1.14,,,0.085,13.5,-20.8
+"older period, share moves",B signal,SPY 2007-2016 cost 0.02%,280,57,,,1.33,,,0.225,74.6,-21.5
+"older period, share moves",B signal,SPY 2007-2009 cost 0.02%,94,61,,,1.65,,,0.522,56.7,-13.2
+"older period, share moves",B signal,SPY 2010-2016 cost 0.02%,186,55,,,1.12,,,0.075,11.4,-21.5
+"older period, share moves",A/C signal,QQQ 2007-2016 cost 0.01%,83,70,,,1.6,,,0.349,31.3,-9.9
+"older period, share moves",A/C signal,QQQ 2007-2009 cost 0.01%,19,74,,,1.75,,,0.484,9.2,-6.0
+"older period, share moves",A/C signal,QQQ 2010-2016 cost 0.01%,64,69,,,1.55,,,0.31,20.3,-9.9
+"older period, share moves",A/C signal,QQQ 2007-2016 cost 0.02%,83,69,,,1.58,,,0.339,30.2,-10.0
+"older period, share moves",A/C signal,QQQ 2007-2009 cost 0.02%,19,68,,,1.73,,,0.474,9.0,-6.0
+"older period, share moves",A/C signal,QQQ 2010-2016 cost 0.02%,64,69,,,1.53,,,0.3,19.5,-10.0
+"older period, share moves",B signal,QQQ 2007-2016 cost 0.01%,271,54,,,1.21,,,0.183,49.1,-30.6
+"older period, share moves",B signal,QQQ 2007-2009 cost 0.01%,92,53,,,1.27,,,0.308,25.8,-30.6
+"older period, share moves",B signal,QQQ 2010-2016 cost 0.01%,179,54,,,1.16,,,0.119,18.5,-14.9
+"older period, share moves",B signal,QQQ 2007-2016 cost 0.02%,271,54,,,1.19,,,0.173,45.1,-30.8
+"older period, share moves",B signal,QQQ 2007-2009 cost 0.02%,92,53,,,1.26,,,0.298,24.6,-30.8
+"older period, share moves",B signal,QQQ 2010-2016 cost 0.02%,179,54,,,1.14,,,0.109,16.4,-15.0
+"older period, share moves",A/C signal,IWM 2007-2016 cost 0.01%,73,77,,,1.64,,,0.377,27.8,-21.3
+"older period, share moves",A/C signal,IWM 2007-2009 cost 0.01%,19,74,,,2.31,,,0.754,14.8,-6.2
+"older period, share moves",A/C signal,IWM 2010-2016 cost 0.01%,54,78,,,1.41,,,0.244,11.4,-21.3
+"older period, share moves",A/C signal,IWM 2007-2016 cost 0.02%,73,77,,,1.62,,,0.367,26.9,-21.4
+"older period, share moves",A/C signal,IWM 2007-2009 cost 0.02%,19,74,,,2.29,,,0.744,14.6,-6.2
+"older period, share moves",A/C signal,IWM 2010-2016 cost 0.02%,54,78,,,1.39,,,0.234,10.8,-21.4
+"older period, share moves",B signal,IWM 2007-2016 cost 0.01%,280,56,,,1.21,,,0.214,61.4,-38.3
+"older period, share moves",B signal,IWM 2007-2009 cost 0.01%,96,61,,,1.3,,,0.376,34.2,-38.3
+"older period, share moves",B signal,IWM 2010-2016 cost 0.01%,184,53,,,1.15,,,0.129,20.3,-20.5
+"older period, share moves",B signal,IWM 2007-2016 cost 0.02%,280,56,,,1.2,,,0.204,56.9,-38.4
+"older period, share moves",B signal,IWM 2007-2009 cost 0.02%,96,61,,,1.29,,,0.366,32.9,-38.4
+"older period, share moves",B signal,IWM 2010-2016 cost 0.02%,184,53,,,1.14,,,0.119,18.1,-20.6
+first-hour breakout,breakout (D wbo),SPY built Dec24-Jan26 cost 0.01%,245,44,,,1.27,,,0.04,9.9,-5.3
+first-hour breakout,breakout (D wbo),SPY unseen Feb-Dec26 cost 0.01%,170,47,,,1.14,,,0.019,3.1,-5.4
+first-hour breakout,breakout (D wbo),SPY all cost 0.01%,415,45,,,1.22,,,0.031,13.3,-5.4
+first-hour breakout,breakout (D wbo),SPY built Dec24-Jan26 cost 0.02%,245,43,,,1.19,,,0.03,7.2,-5.6
+first-hour breakout,breakout (D wbo),SPY unseen Feb-Dec26 cost 0.02%,170,45,,,1.06,,,0.009,1.4,-6.0
+first-hour breakout,breakout (D wbo),SPY all cost 0.02%,415,44,,,1.14,,,0.021,8.7,-7.5
+first-hour breakout,breakout (D wbo),QQQ built Dec24-Jan26 cost 0.01%,232,49,,,1.15,,,0.027,6.0,-8.3
+first-hour breakout,breakout (D wbo),QQQ unseen Feb-Dec26 cost 0.01%,157,46,,,1.06,,,0.012,1.6,-5.9
+first-hour breakout,breakout (D wbo),QQQ all cost 0.01%,389,48,,,1.11,,,0.021,7.7,-10.9
+first-hour breakout,breakout (D wbo),QQQ built Dec24-Jan26 cost 0.02%,232,48,,,1.09,,,0.017,3.6,-9.7
+first-hour breakout,breakout (D wbo),QQQ unseen Feb-Dec26 cost 0.02%,157,45,,,1.01,,,0.002,0.0,-6.4
+first-hour breakout,breakout (D wbo),QQQ all cost 0.02%,389,47,,,1.06,,,0.011,3.6,-13.4

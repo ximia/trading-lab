@@ -41,6 +41,10 @@ and QQQ Dec 18 634/629 puts at 1.01 credit (risk $399, filled at halfway). Alpac
 - Evening research Dec 4: first E plan written (plans/E.json, Mon Dec 7: QQQ put debit, $300, invalid above 677).
   It only executes if the E workflow runs: if timers are still broken Monday, start "E Research (place and manage)"
   by hand after 10:00 AM ET. Real-option-price test: C pass, B/A weak, D dip fail on IWM+DIA (BACKLOG #13 proposal).
+- Weekly review Sat Dec 5 (results/2026-12-05-weekly-review.md): the timer test fired on schedule twice on Saturday
+  (2 of ~210 slots), so schedules can run but rarely; Monday is the real test. Robustness: C confirmed; B, A and the
+  first-hour breakout rejected. Proposals waiting on C: retire A, B on probation, pause D or run it as a known-weak
+  experiment. Nothing changed in rules or jobs.
 - Watch: did the :20/:38 scheduled trader runs fire on Monday? If GitHub keeps skipping them, the morning numbers
   flag "MISSED" and the backup close check covers it.
 

@@ -25,7 +25,8 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 | `.github/workflows/` | The scheduled scripts (see "Automation" below) and the offline tests |
 | `tests/` | Offline tests with a simulated Alpaca account (`python -m pytest -q`) |
 | `runs/` | One report per trader run (`YYYY-MM-DD-trader.md`) |
-| `data/` | Price snapshots (daily 10y: SPY, QQQ, IWM, DIA, VIX; SPY hourly 2y; SPY 15-min 60d) |
+| `data/` | Price snapshots (daily 10y: SPY, QQQ, IWM, DIA, VIX; SPY and QQQ hourly 2y; SPY 15-min 60d; `data/old/`: SPY, QQQ, IWM daily 2006-2016 for out-of-period checks) |
+| `lab/weekly_robust.py` | Weekly review robustness checks (doubled costs, other tickers, 2007-2016) |
 | `results/` | Study outputs and write-ups, one file per research round |
 | `ledger/trades.csv` | Every paper trade: Alpaca paper fills, Webull paper trades, rule-only forward test |
 | `notes/` | HANDOFF (status + next step), JOURNAL, BACKLOG, AUDIT_LOG, ALERTS (script self-check problems) |

@@ -529,6 +529,13 @@ def test_research_rejects_ideas_outside_the_rules():
     assert all("not allowed" in l for l in r.log) and not submits(fake)
 
 
+def test_research_skips_idea_already_past_its_invalidation():
+    plan = {"for_date": str(TODAY), "ideas": [dict(PLAN_NVDA["ideas"][0], invalidation={"below": 185})]}
+    fake = research_market(plan)                          # NVDA trades at 180, under 185
+    r = e_run(fake)
+    assert not submits(fake) and any("thesis already wrong" in l for l in r.log)
+
+
 def test_research_waits_for_its_plan_day_and_dry_run():
     plan = dict(PLAN_NVDA, for_date="2026-12-15")
     fake = research_market(plan)

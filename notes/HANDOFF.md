@@ -38,6 +38,9 @@ and QQQ Dec 18 634/629 puts at 1.01 credit (risk $399, filled at halfway). Alpac
   If the test fires, the timers work: delete timer-test.yml. If it never fires, go to fix option (a) or (b).
 - 4:54 PM PT check: the test did NOT fire (0 runs in 20 min, 4 slots). Retry failed. Waiting on C: fix (a) or (b).
   timer-test.yml stays until a fix is in, then delete it.
+- Evening research Dec 4: first E plan written (plans/E.json, Mon Dec 7: QQQ put debit, $300, invalid above 677).
+  It only executes if the E workflow runs: if timers are still broken Monday, start "E Research (place and manage)"
+  by hand after 10:00 AM ET. Real-option-price test: C pass, B/A weak, D dip fail on IWM+DIA (BACKLOG #13 proposal).
 - Watch: did the :20/:38 scheduled trader runs fire on Monday? If GitHub keeps skipping them, the morning numbers
   flag "MISSED" and the backup close check covers it.
 

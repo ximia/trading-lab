@@ -180,6 +180,10 @@ class Research:
                 self.say(f"E idea {t} skipped: only ${cap:.0f} of E's open-risk budget left")
                 continue
             try:
+                broken = self.invalidated(t, idea.get("invalidation") or {})
+                if broken:
+                    self.say(f"E idea {t} skipped: {broken} before entry (thesis already wrong)")
+                    continue
                 spec = self.pick(t, st, cap)
             except (Skip, BrokerError) as e:
                 self.say(f"E idea {t} skipped: {e}")
@@ -207,6 +211,17 @@ class Research:
                 self.open_info[cid] = {"invalidation": idea.get("invalidation") or {},
                                        "thesis": str(idea.get("thesis", ""))[:300], "opened": str(self.today)}
                 mine.append({"ticker": t, "risk_usd": debit * 100})
+
+    def invalidated(self, ticker, inv):
+        """Text like 'price 180.00 over 177.0' if the live price is already past the plan's invalidation."""
+        if not inv:
+            return ""
+        px = self.b.latest_price(ticker)
+        if "below" in inv and px < float(inv["below"]):
+            return f"price {px:.2f} under {inv['below']}"
+        if "above" in inv and px > float(inv["above"]):
+            return f"price {px:.2f} over {inv['above']}"
+        return ""
 
     def pick(self, ticker, structure, cap):
         typ = "call" if structure == "call_debit" else "put"

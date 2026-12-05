@@ -15,6 +15,8 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 | `lab/strategies.py` | Strategy library + the round-1 study (`python -m lab.strategies`) |
 | `lab/rsi2.py` | RSI(2) live signal state, forward-test path, option strike picker |
 | `lab/orb.py` | First-hour breakout live state for today |
+| `lab/structure.py` | Trend, levels and candlestick table for E's evening research (`python -m lab.structure bars/*.csv`) |
+| `lab/optreal.py` | RSI-2 put spreads priced with real Alpaca option bars (`data/options/`), results/2026-12-04-real-option-prices.md |
 | `lab/trader.py` | GitHub Actions daily close check for A, B, C (on/off switch: `trader-mode.txt`) |
 | `lab/checks.py` | Self-checks after every trader run; problems go to `notes/ALERTS.md` + phone |
 | `lab/morning.py` | Morning numbers pushed to the phone (levels, RSI-2 trigger prices, open spreads) |

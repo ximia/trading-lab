@@ -2,6 +2,28 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-04 (evening research, 4:43 PT)
+- Market: SPY 728.08 (-1.50%), QQQ 654.41 (-2.64%), IWM 275.80 (-0.33%), VIX 21.67 (+17%). Chips fell on a WSJ
+  report that OpenAI revenue runs ~20% under plan and on Nvidia missing its 10-Q deadline (NVDA -7.81% to 138.81);
+  Nov payrolls -6,000 vs +90,000 expected, 10-yr 5.02%. SPY 0.9% and QQQ 4.5% under their 200-day averages.
+- Next week: Mon quiet (NVDA 10-Q status); Wed FOMC 2 PM ET (25 bp hike priced) + AVGO/ADBE earnings; Thu CPI;
+  Fri shutdown deadline. B Loose's 3-day exit lands Wed Dec 9 (Fed day; trader runs after the 11 AM PT decision).
+- E plan for Mon Dec 7 (first E day): QQQ put debit spread, max risk $300, invalid above 677 (lower highs, gap-down
+  rejection at the 20-day, AI news; $300 not $500 because of Fed/CPI). Watch list, not traded: AAPL (uptrend, RSI(2)
+  4.6 at its 50-day 344.70, but no reversal candle yet), MSFT (sits on its 200-day 447, news bad), NVDA (too binary).
+  Note: B holds bullish QQQ/SPY put spreads, E's idea is bearish QQQ: separate strategies, partly offsetting.
+- Fix: E entries now skip an idea already past its invalidation price (AUDIT_LOG). Added lab/structure.py
+  (trend/levels/candles table for the evening research).
+- D: starts Mon; no D trades or scoreboard yet. Real-price test below says D's dip on IWM+DIA loses: proposal in BACKLOG #13.
+- Tested BACKLOG #1 round 1 (results/2026-12-04-real-option-prices.md): 539 trades priced with real option bars
+  (Feb 2024-Nov 2026). Real costs: C PF 2.39 (PASS), B 1.35 (WEAK: loses at paper costs and with a 4-day hold),
+  A 1.43 on 41 trades (WEAK), D dip 1.09 (FAIL; SPY+QQQ 1.32, IWM+DIA 0.90). Real prices are worse than the model
+  for all four. The edge needs fills near the close (day-average prices erase most of it).
+- GitHub timers still not firing (timer test 0 runs). If not fixed by Monday, E's plan needs a manual start:
+  Actions -> "E Research (place and manage)" -> Run workflow, after 10:00 AM ET.
+- Next session: re-read E's plan against Monday's open (close_ids if QQQ breaks out over 677 or news flips);
+  BACKLOG #1 round 2 (30-min option bars at the trader's time; deltas 0.25/0.35).
+
 ## 2026-12-04 (chat with C, 4:31 PT)
 - C asked why the scripts didn't run. Still 0 scheduled GitHub runs today (trader, D, E, 2:05 PM refresh all missed);
   the only trader run was started by hand at 12:29. Workflows are active and the code is fine.

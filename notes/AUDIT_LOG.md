@@ -2,6 +2,8 @@
 
 Format: date | severity (high/medium/low) | what was wrong | evidence | status (open/fixed) | fix.
 
+2026-12-04 | low | E executor would open a planned trade even if the price was already past the plan's invalidation, then close it at the next run (a wasted round trip) | lab/research.py place_entries had no price check; exits do check it | fixed | Evening research: entries now skip an idea whose live price is past its invalidation (`Research.invalidated`); new test
+
 2026-12-04 | medium | Timer retry failed: after re-saving all cron lines (commit 5c5a30a, pushed 00:33 UTC Dec 5) the 5-minute timer test got 0 scheduled runs in 20 min (slots 00:35-00:50 UTC) | `gh api actions/runs`: 12 runs, all push or workflow_dispatch; Timer test (temporary) is "active" | open | Points to the committer account (`claude`) as the cause. Needs C: fix A (re-save cron lines from his own account) or fix B (outside timer with his token). timer-test.yml left in place to prove the fix within minutes; delete it after
 2026-12-04 | medium | Update 4:31 PM PT: still 0 scheduled runs; the 2:05 PM PT data refresh (cron 5 22 * * 1-5) did not fire either | `gh api actions/runs`: 10 runs, all push or workflow_dispatch; workflows all "active"; repo public, not a fork; every commit to the workflow files is by the `claude` account (e.g. 4eea1a3, e44a5c1) | open | Likely cause: GitHub runs schedules as the user who last changed the cron line, here `claude`. Needs C: re-save the cron lines from his own account, or an outside timer with his token. Code unchanged
 

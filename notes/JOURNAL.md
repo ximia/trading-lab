@@ -2,6 +2,12 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-04 (chat with C, 4:31 PT)
+- C asked why the scripts didn't run. Still 0 scheduled GitHub runs today (trader, D, E, 2:05 PM refresh all missed);
+  the only trader run was started by hand at 12:29. Workflows are active and the code is fine.
+- Likely cause: the workflow files were all pushed by the `claude` account, and GitHub runs schedules as whoever
+  last changed the cron line. Fix needs C (re-save the cron lines himself, or an outside timer). Notes only, no code changed.
+
 ## 2026-12-04 (auditor, 1:47 PT)
 - Closes (Yahoo): SPY 728.08, QQQ 654.41, IWM 275.80. RSI(2) at the close: SPY 13.13, QQQ 22.76, IWM 43.60;
   all three below their 200-day average. Signals match the trader: B Loose entries SPY + QQQ; A and C none.

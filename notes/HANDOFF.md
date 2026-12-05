@@ -27,6 +27,12 @@ and QQQ Dec 18 634/629 puts at 1.01 credit (risk $399, filled at halfway). Alpac
   pause it in the Claude app (scheduled tasks) or tell Claude in chat to pause it.
 - Auditor Dec 4: NO scheduled (cron) run has fired yet on any workflow (trader, D, E all missed today's slots;
   only manual and push runs). Keep the Claude close check ON until a scheduled trader run is seen.
+- Chat 4:31 PM PT Dec 4: still 0 scheduled runs (the 2:05 PM data refresh never fired either; 10 runs total, all
+  push/manual). All 8 workflows "active", repo public, not a fork, main is default. Likely cause: every workflow
+  file was committed and pushed by the `claude` GitHub account, and GitHub runs schedules as whoever last changed
+  the cron line. Fix options for C (C's choice): (a) edit the cron line in the 5 scheduled workflows himself on
+  GitHub (morning, refresh-data, research-e, trade, wild), or (b) an outside timer (e.g. cron-job.org) that starts
+  the workflows with a token from C's account (also avoids GitHub's late starts).
 - Watch: did the :20/:38 scheduled trader runs fire on Monday? If GitHub keeps skipping them, the morning numbers
   flag "MISSED" and the backup close check covers it.
 

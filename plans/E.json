@@ -7,7 +7,7 @@
    "structure": "put_debit",
    "max_risk_usd": 300,
    "invalidation": {"above": 677.0},
-   "thesis": "QQQ 654.41 is 4.5% under its 200-day (685.23), lower highs 726/701/696/676, Dec 4 gap-down -2.6% from the 20-day (660); AI news bad (OpenAI revenue miss, NVDA 10-Q delay), Fed hike priced Wed. Targets 647 then 606. Wrong above 677 (Nov 19 high). $300 not $500: Fed Wed + CPI Thu."
+   "thesis": "QQQ 654.41 is 4.5% under its 200-day (685.23), lower highs 726/701/696/676, Dec 4 gapped down and fell 2.6%, back under the 20-day (660); AI news bad (OpenAI revenue miss, NVDA 10-Q delay), Fed hike priced Wed. Targets 647 then 606. Wrong above 677 (Nov 19 high). $300 not $500: Fed Wed + CPI Thu."
   }
  ],
  "close_ids": []

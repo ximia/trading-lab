@@ -36,6 +36,8 @@ and QQQ Dec 18 634/629 puts at 1.01 credit (risk $399, filled at halfway). Alpac
 - Retry 4:35 PM PT Dec 4 (C asked): re-saved all 9 cron lines (weekdays written as 1,2,3,4,5, same times) so GitHub
   registers them again, and added `.github/workflows/timer-test.yml` (every 5 min, only prints the time).
   If the test fires, the timers work: delete timer-test.yml. If it never fires, go to fix option (a) or (b).
+- 4:54 PM PT check: the test did NOT fire (0 runs in 20 min, 4 slots). Retry failed. Waiting on C: fix (a) or (b).
+  timer-test.yml stays until a fix is in, then delete it.
 - Watch: did the :20/:38 scheduled trader runs fire on Monday? If GitHub keeps skipping them, the morning numbers
   flag "MISSED" and the backup close check covers it.
 

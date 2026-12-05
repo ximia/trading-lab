@@ -9,6 +9,8 @@ Each run adds a dated entry: what it did, what it found, what it changed, what t
   last changed the cron line. Fix needs C (re-save the cron lines himself, or an outside timer). Notes only, no code changed.
 - Retry at C's request (4:35 PT): re-saved the 9 cron lines (same times) and added a temporary 5-minute timer test
   workflow. Next: check whether timer-test.yml gets a "schedule" run; delete it either way once we know.
+- 4:54 PT check: 0 scheduled runs for the 5-minute test in 20 min. Retry failed; account cause looks confirmed.
+  Asked C to pick fix A or B. Test left in place to prove the fix.
 
 ## 2026-12-04 (auditor, 1:47 PT)
 - Closes (Yahoo): SPY 728.08, QQQ 654.41, IWM 275.80. RSI(2) at the close: SPY 13.13, QQQ 22.76, IWM 43.60;

@@ -2,6 +2,13 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-05 (chat, Sat ~7:45 PT)
+- GitHub timer fix (a): C signed in to GitHub in the Claude app's browser; Claude re-saved the cron lines in 5 scheduled
+  workflows (trade, wild, research-e, morning, refresh-data) as ximia: `1,2,3,4,5` -> `1-5`, same times. 5 commits.
+- Alpaca (read-only) at 7:37 PM: B's 2 spreads open, -$51 on Alpaca's last-trade view; no open orders. Market reopens Mon.
+- Next: Monday, check that the 5:20 AM morning numbers, ~7:10 AM E executor, D every 15 min and the 12:20/12:38 PM
+  trader fire on schedule. If yes, delete timer-test.yml. C still to decide: retire A, B on probation, D pause or run.
+
 ## 2026-12-05 (weekly review, Sat 10:13 PT)
 - Scoreboard since Dec 4 (results/2026-12-05-weekly-review.md): 0 closed trades in any strategy (need 30 to judge).
   B holds 2 spreads (SPY 711/706, QQQ 634/629, risk $809), -$11.73 at the closing mid incl. $0.23 fees; A, C flat.

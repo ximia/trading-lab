@@ -1,6 +1,6 @@
 # Handoff: where the lab stands and what's next
 
-Last updated: 2026-12-04 (hybrid build chat). Update this file whenever the plan changes.
+Last updated: 2026-12-05 7:50 PM PT (chat: GitHub timer fix (a) done). Update this file whenever the plan changes.
 
 ## Where things stand
 - Paper trading is live (Alpaca paper account, options level 3) with three strategies, each on its own virtual bankroll:
@@ -45,6 +45,10 @@ and QQQ Dec 18 634/629 puts at 1.01 credit (risk $399, filled at halfway). Alpac
   (2 of ~210 slots), so schedules can run but rarely; Monday is the real test. Robustness: C confirmed; B, A and the
   first-hour breakout rejected. Proposals waiting on C: retire A, B on probation, pause D or run it as a known-weak
   experiment. Nothing changed in rules or jobs.
+- Chat Sat Dec 5, ~7:45 PM PT: fix (a) DONE. C signed in to GitHub in the Claude app's browser; Claude edited the
+  cron lines in trade, wild, research-e, morning and refresh-data (`1,2,3,4,5` -> `1-5`, same times) and committed
+  them as ximia (b3963d9, 098cc77, 1b06272, 7ad8c38, 0b5e38f). timer-test.yml was not touched (still Claude's commit):
+  delete it once weekday runs are seen. Proposals (retire A, B on probation, D pause or experiment) still wait on C.
 - Watch: did the :20/:38 scheduled trader runs fire on Monday? If GitHub keeps skipping them, the morning numbers
   flag "MISSED" and the backup close check covers it.
 

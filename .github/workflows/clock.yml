@@ -1,0 +1,41 @@
+name: Clock (outside timer)
+# GitHub's own cron timer barely fires for this repo, so cron-job.org starts this workflow every 5 minutes on
+# weekdays (13:00-22:55 UTC). lab/clock.py reads the cron lines of the trader, D Wild, E Research, morning
+# numbers and data refresh workflows and starts whichever is due, unless it already started for that slot.
+# Times are still set only in those workflow files.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "Only list what is due (starts nothing)"
+        type: boolean
+        default: false
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: clock
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            .github/workflows
+            lab/clock.py
+            lab/__init__.py
+          sparse-checkout-cone-mode: false
+      - name: Start what is due
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY: ${{ inputs.dry }}
+        run: |
+          if [ "$DRY" = "true" ]; then python3 -m lab.clock --dry; else python3 -m lab.clock; fi

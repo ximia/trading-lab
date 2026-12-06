@@ -2,6 +2,11 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-05 (chat, Sat ~9:45 PT): more ideas queued
+- C asked for more strategies to test. Raised to priority 1 with clear rules: #7 turn of the month, #6 fear gauge
+  (VIX spike buy; C's put spreads only when VIX > 20), #5 IBS closing-price dip. Order for the evening research:
+  #16 wider spreads, #2 C exits, #7, #6, #5, then #17 (everyday strategy for D).
+
 ## 2026-12-05 (chat, Sat ~9:40 PT): C2 live on paper from Monday
 - C: start C2 Monday so Saturday's review has live trades to check. Added C2 "Big 2" to lab/config.py (C's classic
   rules on DIA, XLK, XLV, XLI; $5,000 virtual; tag c2ps; signals from Dec 7). Trader, checks and ledger handle it

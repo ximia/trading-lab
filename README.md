@@ -40,6 +40,7 @@ buy W dollars lower, 10-18 days to expiration, 1 contract).
 | | Strategy | Signals | Tickers | Bankroll | Spread width | Tags | Limits |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | A | Small (RETIRED Dec 5) | classic | SPY, QQQ | $2,000 | $1 (+ $1 call debit spread) | `rsi2ps`, `rsi2cs` | Opens nothing new. $1 spreads lose after costs; C trades the same signal |
+| C2 | Big 2 (from Dec 7) | classic (C's exact rules) | DIA, XLK, XLV, XLI | $5,000 | $5 | `c2ps` | $450 per spread, 1 per ticker (4 open). Weak pass: results/2026-12-05-c2-more-symbols.md |
 | B | Loose | loose | SPY, QQQ | $5,000 | $5 | `lps` | $450 per spread, 3 open |
 | C | Big | classic | SPY, QQQ, IWM | $5,000 | $5 | `bps` | $450 per spread, 3 open |
 | E | Research (from Dec 7) | Claude's evening research (news, trend, levels, candles) | SPY, QQQ, IWM, AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA | $5,000 | call/put debit spreads 30-60 days out | `res` | $500 per trade, 3 open, $1,500 open risk; exits +50% / -50% / 10 days left / invalidation |

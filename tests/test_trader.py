@@ -36,8 +36,9 @@ def in_tmp_repo(tmp_path, monkeypatch):
 def dip_market(**kw):
     """Uptrend for all three; SPY drops 3% today -> classic and loose entry signals on SPY only."""
     up = trend_closes(420)
-    live = {"SPY": up[-1] * 0.97, "QQQ": up[-1] * 1.002, "IWM": up[-1] * 1.002, "DIA": up[-1] * 1.002}
-    return FakeAlpaca(today=TODAY, closes={"SPY": up, "QQQ": up, "IWM": up, "DIA": up}, live_prices=live, **kw)
+    live = {t: up[-1] * 1.002 for t in C.TICKER_ORDER}
+    live["SPY"] = up[-1] * 0.97
+    return FakeAlpaca(today=TODAY, closes={t: up for t in C.TICKER_ORDER}, live_prices=live, **kw)
 
 
 def run(fake, mode="live"):
@@ -173,8 +174,11 @@ def exit_market():
     """SPY: classic entry on Dec 10 (3% drop), today pops back above the 5-day average -> exit."""
     up = trend_closes(418)
     spy = up + [up[-1] * 0.97, up[-1] * 0.969]
-    live = {"SPY": spy[-1] * 1.03, "QQQ": up[-1] * 1.002, "IWM": up[-1] * 1.002, "DIA": up[-1] * 1.002}
-    return FakeAlpaca(today=TODAY, closes={"SPY": spy, "QQQ": up, "IWM": up, "DIA": up}, live_prices=live)
+    live = {t: up[-1] * 1.002 for t in C.TICKER_ORDER}
+    live["SPY"] = spy[-1] * 1.03
+    closes = {t: up for t in C.TICKER_ORDER}
+    closes["SPY"] = spy
+    return FakeAlpaca(today=TODAY, closes=closes, live_prices=live)
 
 
 def put_spread_legs(exp, k_short, k_long):
@@ -559,3 +563,20 @@ def test_retired_strategy_opens_nothing(monkeypatch):
     assert not tags & {"rsi2ps", "rsi2cs"}                 # A opened nothing
     assert {"bps", "lps", "wdip"} <= tags                  # the others still trade
     assert not any(p for p in probs if p["severity"] in ("high", "medium"))   # no "missed signal" alarm for A
+
+
+def test_c2_trades_its_own_etfs_only():
+    """A dip in XLK: only C2 (c2ps) has XLK, so only C2 opens a spread, with C's contract rules."""
+    up = trend_closes(420)
+    live = {t: up[-1] * 1.002 for t in C.TICKER_ORDER}
+    live["XLK"] = up[-1] * 0.97
+    fake = FakeAlpaca(today=TODAY, closes={t: up for t in C.TICKER_ORDER}, live_prices=live)
+    r, probs = run(fake)
+    book = spread_book(fake.orders(after=None))
+    got = {(s["tag"], s["ticker"]): s for s in book["open"]}
+    assert set(got) == {("c2ps", "XLK")}
+    sp = got["c2ps", "XLK"]
+    assert sp["kind"] == "put_credit" and sp["width"] == 5
+    assert C.MIN_DTE <= (sp["expiration"] - TODAY).days <= C.MAX_DTE
+    assert ledger.read()[0]["account"] == "alpaca-paper (C2 Big 2 $5,000 virtual)"
+    assert [p for p in probs if p["severity"] in ("high", "medium")] == []

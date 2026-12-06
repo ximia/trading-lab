@@ -89,8 +89,10 @@ and QQQ Dec 18 634/629 puts at 1.01 credit (risk $399, filled at halfway). Alpac
 - C2 backtest run tonight at C's request (results/2026-12-05-c2-more-symbols.md, lab/c2_symbols.py): C's exact
   rules on 13 new symbols with real option prices. All 13: fail (doubled-cost PF 1.07). Stocks: fail. DIA + XLK +
   XLV + XLI: weak pass (PF 1.88 real, 1.50 doubled, 2026 1.15, ~28 trades/yr; 49 of 77 entries on C's days).
-  WAITING ON C: turn on "C2" (those 4 ETFs, $5,000 virtual, tag c2ps) on paper now, or let Saturday's review re-check
-  first. Turning it on = a new STRATEGIES entry in lab/config.py + close-check/auditor prompts + README.
+  C (9:36 PM): turn it on now, so Saturday's review has live trades to check. DONE: C2 "Big 2" in lab/config.py
+  (classic rules, DIA/XLK/XLV/XLI, $5,000 virtual, tag c2ps, $450/spread, 1 per ticker, signals from Dec 7), runs in
+  the GitHub Actions trader. TICKER_ORDER now SPY, QQQ, IWM, DIA, XLK, XLV, XLI. 44 tests pass (new C2 test).
+  Weekly review and auditor prompts include C2; the Claude close check (backup) does not trade C2.
 
 ## Hybrid "scripts + AI": BUILT and LIVE (paper) since Dec 4, 11:45 AM PT
 

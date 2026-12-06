@@ -2,10 +2,10 @@
 
 Same rules as the Claude close-check task (see lab/config.py and README.md):
   1. Paper account check (refuses to run on anything else), market clock, time window.
-  2. Signals for SPY/QQQ/IWM from Alpaca daily bars + the LIVE price right now (lab.rsi2).
+  2. Signals for every ticker in lab/config.py TICKER_ORDER from Alpaca daily bars + the LIVE price right now (lab.rsi2).
   3. Exits first: close a strategy's spread if its exit signal fired, the rules show no position,
      or the options expire within 2 trading days. Exact legs and quantity that strategy opened.
-  4. Entries (A, then C, then B; SPY, QQQ, IWM): open spreads within each strategy's limits.
+  4. Entries (C, C2, B, D; tickers in TICKER_ORDER): open spreads within each strategy's limits.
   5. Fills: limit at mid -> halfway to natural -> natural -> cancel. Quotes re-checked each step.
      Entries skip instead of a step that would break a risk limit or turn a credit into a debit.
   6. First-hour breakout (orb-) clean-up, ledger rows, self-checks, report, phone alert.

@@ -2,6 +2,12 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-05 (chat, Sat ~9:40 PT): C2 live on paper from Monday
+- C: start C2 Monday so Saturday's review has live trades to check. Added C2 "Big 2" to lab/config.py (C's classic
+  rules on DIA, XLK, XLV, XLI; $5,000 virtual; tag c2ps; signals from Dec 7). Trader, checks and ledger handle it
+  like C. Morning numbers list the new tickers (wild-dip line only for D's tickers). 44 tests pass.
+- Weekly review: re-check C2 (scoreboard + robustness). Auditor: audit c2ps trades.
+
 ## 2026-12-05 (chat, Sat ~9:10 PT): C2 backtest (BACKLOG #15)
 - C's exact rules on 13 new symbols, real option prices Feb 2024-Nov 2026 (results/2026-12-05-c2-more-symbols.md).
   336 signals, 254 priced. All 13: PF 1.30 real / 1.07 doubled (fail). Stocks 1.19 / 1.00 (fail). ETFs 1.61 / 1.28.

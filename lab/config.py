@@ -7,7 +7,7 @@ Same rules as README.md "Paper strategies" and the Claude close-check task.
 START = "2026-12-04"                     # lab start: signals and scores count from here
 ORDERS_SINCE = "2026-12-01T00:00:00Z"    # order history the scripts read
 
-# Entry order: A, then C, then B (and SPY before QQQ before IWM).
+# Entry order: A (retired), C, C2, B, D (and SPY before QQQ before IWM before DIA, XLK, XLV, XLI).
 STRATEGIES = [
     # A "Small" RETIRED Dec 5, 2026 (C's decision): its $1 spreads lose once costs are counted (weekly review:
     # PF 0.84 at doubled costs) and C trades the same classic signal. Kept here so its tags stay known;
@@ -18,6 +18,12 @@ STRATEGIES = [
     dict(key="C", name="Big", version="classic", tickers=["SPY", "QQQ", "IWM"], bankroll=5000, width=5,
          spreads=[dict(tag="bps", kind="put_credit")],
          max_risk_per_spread=450, max_open_risk=None, max_open_spreads=3),
+    # C2 "Big 2" (C's decision, Dec 5): C's exact rules on 4 more ETFs so it trades about twice as often.
+    # Backtest with real option prices (results/2026-12-05-c2-more-symbols.md): PF 1.88 real, 1.50 at doubled costs,
+    # a weak pass picked after seeing results, so the weekly review re-checks it. One spread per ticker at most.
+    dict(key="C2", name="Big 2", version="classic", start="2026-12-07", tickers=["DIA", "XLK", "XLV", "XLI"],
+         bankroll=5000, width=5, spreads=[dict(tag="c2ps", kind="put_credit")],
+         max_risk_per_spread=450, max_open_risk=None, max_open_spreads=4),
     dict(key="B", name="Loose", version="loose", tickers=["SPY", "QQQ"], bankroll=5000, width=5,
          spreads=[dict(tag="lps", kind="put_credit")],
          max_risk_per_spread=450, max_open_risk=None, max_open_spreads=3),
@@ -27,11 +33,11 @@ STRATEGIES = [
          spreads=[dict(tag="wdip", kind="put_credit")],
          max_risk_per_spread=450, max_open_risk=2000, max_open_spreads=4),
 ]
-TICKER_ORDER = ["SPY", "QQQ", "IWM", "DIA"]
+TICKER_ORDER = ["SPY", "QQQ", "IWM", "DIA", "XLK", "XLV", "XLI"]
 
 TAG_TO_STRATEGY = {sp["tag"]: s for s in STRATEGIES for sp in s["spreads"]}
 TAG_KIND = {sp["tag"]: sp["kind"] for s in STRATEGIES for sp in s["spreads"]}
-LAB_TAGS = set(TAG_TO_STRATEGY)          # option-spread tags: rsi2ps, rsi2cs, bps, lps, wdip
+LAB_TAGS = set(TAG_TO_STRATEGY)          # option-spread tags: rsi2ps, rsi2cs, bps, c2ps, lps, wdip
 SHARE_TAGS = {"wbo"}                     # D's intraday breakout (SPY shares)
 OTHER_TAGS = {"orb", "test"} | SHARE_TAGS
 

@@ -96,7 +96,8 @@ def build(b, repo="."):
             lines.append(f"  classic: can't fire ({why})")
         if t in ("SPY", "QQQ"):
             lines.append(f"  loose (B): <= {tr['loose_below']:.2f}" if tr["loose_below"] else "  loose: n/a")
-        lines.append(f"  wild dip (D): <= {tr['wild_below']:.2f}" if tr["wild_below"] else "  wild dip: n/a")
+        if t in next(s["tickers"] for s in C.STRATEGIES if s["key"] == "D"):
+            lines.append(f"  wild dip (D): <= {tr['wild_below']:.2f}" if tr["wild_below"] else "  wild dip: n/a")
 
     lines += ["", "Open lab spreads"]
     try:

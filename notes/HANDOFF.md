@@ -86,6 +86,12 @@ and QQQ Dec 18 634/629 puts at 1.01 credit (risk $399, filled at halfway). Alpac
   Then #16 (wider spreads, C and B), #2 (exits), #18 (patient orders), #17 (everyday strategy for D). A clone that
   passes runs on paper next to C as C2 (new entry in lab/config.py STRATEGIES; C approves the switch-on).
 
+- C2 backtest run tonight at C's request (results/2026-12-05-c2-more-symbols.md, lab/c2_symbols.py): C's exact
+  rules on 13 new symbols with real option prices. All 13: fail (doubled-cost PF 1.07). Stocks: fail. DIA + XLK +
+  XLV + XLI: weak pass (PF 1.88 real, 1.50 doubled, 2026 1.15, ~28 trades/yr; 49 of 77 entries on C's days).
+  WAITING ON C: turn on "C2" (those 4 ETFs, $5,000 virtual, tag c2ps) on paper now, or let Saturday's review re-check
+  first. Turning it on = a new STRATEGIES entry in lab/config.py + close-check/auditor prompts + README.
+
 ## Hybrid "scripts + AI": BUILT and LIVE (paper) since Dec 4, 11:45 AM PT
 
 C asked to skip the multi-day dry-run comparison and start paper trading with the script right away.

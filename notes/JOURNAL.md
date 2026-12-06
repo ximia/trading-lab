@@ -2,6 +2,15 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-05 (chat, Sat ~9:10 PT): C2 backtest (BACKLOG #15)
+- C's exact rules on 13 new symbols, real option prices Feb 2024-Nov 2026 (results/2026-12-05-c2-more-symbols.md).
+  336 signals, 254 priced. All 13: PF 1.30 real / 1.07 doubled (fail). Stocks 1.19 / 1.00 (fail). ETFs 1.61 / 1.28.
+  DIA+XLK+XLV+XLI: 77 trades, +$15.8 avg, PF 1.88 / 1.50, 2026 1.15, worst DD -$300: weak pass, candidate C2.
+- Older-period share check 2016-21: signal held on 12 of 13 (XLE 0.78 failed). Stocks' shares fine, their put
+  spreads not: earnings gaps and wider spreads likely. New BACKLOG #19 (earnings filter).
+- New data: data/c2/ (12 tickers daily 2016-2026), data/options/c2_put_bars.csv. 43 tests pass.
+- Waiting on C: C2 on paper now, or after Saturday's review re-check.
+
 ## 2026-12-05 (chat, Sat ~9:00 PT): C clones
 - C asked to keep C Big unchanged and test changes as copies. Backlog re-ordered: #15 C on more symbols (DIA, sector
   ETFs, mega caps) is first for Monday's evening research, then #16 wider spreads (C and B), #2 exits, #18 patient

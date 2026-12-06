@@ -81,6 +81,11 @@ and QQQ Dec 18 634/629 puts at 1.01 credit (risk $399, filled at halfway). Alpac
   3. D Wild runs Monday as a paper experiment. C wants a strategy that trades every day: BACKLOG #17 (priority 1)
      improves D the right way (older data to build, unseen data to check, doubled costs), not by tuning to look good.
 
+- C (chat, Dec 5 ~9:00 PM PT): keep C Big exactly as it is (the one strategy that passed everything) and test changes
+  as C clones. First clone: C on more symbols so it trades more often (BACKLOG #15: DIA, sector ETFs, mega caps).
+  Then #16 (wider spreads, C and B), #2 (exits), #18 (patient orders), #17 (everyday strategy for D). A clone that
+  passes runs on paper next to C as C2 (new entry in lab/config.py STRATEGIES; C approves the switch-on).
+
 ## Hybrid "scripts + AI": BUILT and LIVE (paper) since Dec 4, 11:45 AM PT
 
 C asked to skip the multi-day dry-run comparison and start paper trading with the script right away.

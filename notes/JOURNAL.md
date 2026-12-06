@@ -2,6 +2,11 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-05 (chat, Sat ~9:00 PT): C clones
+- C asked to keep C Big unchanged and test changes as copies. Backlog re-ordered: #15 C on more symbols (DIA, sector
+  ETFs, mega caps) is first for Monday's evening research, then #16 wider spreads (C and B), #2 exits, #18 patient
+  orders, #17 everyday strategy for D. #4 merged into #15.
+
 ## 2026-12-05 (chat, Sat ~8:55 PT): C's decisions on A, B, D
 - A Small retired (C): config flag `retired`, trader skips its entries, checks skip its missed-signal alarm; new test
   (43 pass). Claude close-check and auditor task prompts updated (no A trades; auditor also checks the clock's runs).

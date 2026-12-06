@@ -34,17 +34,18 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 
 ## Paper strategies (from Dec 4, 2026)
 Alpaca's paper account holds $100,000 and can't be changed, so each strategy is sized and scored against its
-own virtual bankroll. All three trade RSI(2) dip signals with bull put credit spreads (sell ~0.30-delta put,
+own virtual bankroll. The spread strategies trade RSI(2) dip signals with bull put credit spreads (sell ~0.30-delta put,
 buy W dollars lower, 10-18 days to expiration, 1 contract).
 
 | | Strategy | Signals | Tickers | Bankroll | Spread width | Tags | Limits |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | A | Small (RETIRED Dec 5) | classic | SPY, QQQ | $2,000 | $1 (+ $1 call debit spread) | `rsi2ps`, `rsi2cs` | Opens nothing new. $1 spreads lose after costs; C trades the same signal |
-| C2 | Big 2 (from Dec 7) | classic (C's exact rules) | DIA, XLK, XLV, XLI | $5,000 | $5 | `c2ps` | $450 per spread, 1 per ticker (4 open). Weak pass: results/2026-12-05-c2-more-symbols.md |
+| C2 | Big 2 (from Dec 7) | classic (C's exact rules) | DIA, XLK, XLV, XLI | $5,000 | $5 | `c2ps` | $450 per spread, 1 per ticker (4 open). Take profit: closes once the spread can be bought back for half the credit or less. Weak pass: results/2026-12-05-c2-more-symbols.md |
+| CW | Big Wide (from Dec 7) | classic (C's exact rules) | SPY, QQQ, IWM | $10,000 | $10 (same short put as C) | `cwps` | $950 per spread, 3 open. Research night #16: results/2026-12-05-research-night.md |
 | B | Loose | loose | SPY, QQQ | $5,000 | $5 | `lps` | $450 per spread, 3 open |
 | C | Big | classic | SPY, QQQ, IWM | $5,000 | $5 | `bps` | $450 per spread, 3 open |
 | E | Research (from Dec 7) | Claude's evening research (news, trend, levels, candles) | SPY, QQQ, IWM, AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA | $5,000 | call/put debit spreads 30-60 days out | `res` | $500 per trade, 3 open, $1,500 open risk; exits +50% / -50% / 10 days left / invalidation |
-| D | Wild (experiment, from Dec 7) | wild dip + intraday breakout | SPY, QQQ, IWM, DIA (+ SPY shares) | $5,000 | $5 | `wdip`, `wbo` | $450 per spread, 4 open, $2,000 open risk; breakout ~$150 risk |
+| D | Wild (experiment, from Dec 7) | wild dip + intraday breakout + IBS dip (shares) | SPY, QQQ, IWM, DIA (+ shares) | $5,000 | $5 | `wdip`, `wbo`, `wibs` | $450 per spread, 4 open, $2,000 open risk; breakout ~$150 risk; IBS ~$2,500 of shares a trade, 2 open |
 
 Signals (`python -m lab.rsi2 state --version classic|loose`):
 - classic: enter near the close when RSI(2) < 10 and the close is above its 200-day average; exit at the close
@@ -54,6 +55,10 @@ Signals (`python -m lab.rsi2 state --version classic|loose`):
 - wild (D's dip part): like loose but RSI(2) < 30, on SPY, QQQ, IWM, DIA. D also trades the SPY first-hour
   breakout in shares every day it fires (lab/wild.py, checked every 15 minutes), learns from its own results
   (lab/wild_learn.py: benches a losing part, daily loss stop, account floor). See results/2026-12-04-wild-d.md.
+- IBS dip (D's every-day part, from Dec 7, run by the trader near the close): IBS = (price - day's low) /
+  (day's high - day's low). Buy about $2,500 of shares when IBS < 0.2; sell when IBS > 0.8 or after 5 trading
+  days; at most 2 open. SPY, QQQ, IWM, DIA. Waits on SPY while a breakout trade is open there, and the breakout
+  skips SHORT trades while IBS holds SPY (Alpaca rejects orders that cross). Research night #5.
 
 Why $5 spreads for B and C: trading costs are charged per contract, so on $1 spreads they eat most of the edge
 (see results/2026-12-04-sizing.md). A stays at $1 as the small, low-risk baseline.

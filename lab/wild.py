@@ -107,8 +107,14 @@ class Wild:
         if why:
             self.say(f"D breakout {st['side']} skipped: {why}")
             return True
-        price = self.b.latest_price(self.ticker)
         long = st["side"] == "long"
+        ibs = [o for o in self.b.orders(after=C.ORDERS_SINCE) if tag_of(o.get("client_order_id")) == W["ibs_tag"]]
+        ibs_held = leg_nets(ibs).get(self.ticker, 0)
+        if ibs_held and not long:
+            # a short sale while D's IBS part is long the same stock would flip the account's position
+            self.say(f"D breakout short skipped: D's IBS part holds {ibs_held:g} {self.ticker}")
+            return True
+        price = self.b.latest_price(self.ticker)
         if (long and price <= st["range_high"]) or (not long and price >= st["range_low"]):
             self.say(f"D breakout {st['side']}: price {price:.2f} is back inside the range; skipped")
             return True

@@ -24,7 +24,7 @@ import os
 import sys
 import time
 import traceback
-from datetime import timedelta
+from datetime import date, timedelta
 from math import exp, log, sqrt
 
 import pandas as pd
@@ -150,6 +150,7 @@ class Run:
             book["open"] = [s for s in book["open"] if (s["tag"], s["ticker"]) not in self.closed_today]
         self.do_entries(book)
         self.orb_cleanup()
+        self.do_ibs()
         if self.live:
             self.orders = self.b.orders(after=C.ORDERS_SINCE)
         self.book = spread_book(self.orders)
@@ -200,8 +201,23 @@ class Run:
                     self.problem("high", f"{sp['tag']} {sp['ticker']}: legs don't form a normal spread",
                                  json.dumps(sp["legs"]))
                     continue
+                if not reasons and s.get("take_profit") and sp["kind"] == "put_credit" and sp["entry_net"]:
+                    reasons += self.take_profit_reason(s, sp)
                 if reasons:
                     self.close_spread(s, sp, ", ".join(reasons))
+
+    def take_profit_reason(self, s, sp):
+        """[reason] when the spread can be bought back (mid) for (1 - take_profit) x the credit or less."""
+        legs = [{"symbol": l["symbol"], "side": "buy" if l["net"] < 0 else "sell"} for l in sp["legs"]]
+        try:
+            mid, _ = spread_prices(legs, self.b.option_quotes([l["symbol"] for l in legs]))
+        except (Skip, BrokerError) as e:
+            self.problem("low", f"{sp['tag']} {sp['ticker']}: take-profit check skipped", str(e))
+            return []
+        credit = -sp["entry_net"]
+        if credit > 0 and mid <= (1 - s["take_profit"]) * credit:
+            return [f"take profit: {mid:.2f} to close vs {credit:.2f} credit"]
+        return []
 
     def close_spread(self, s, sp, why):
         legs = [{"symbol": l["symbol"], "side": "buy" if l["net"] < 0 else "sell",
@@ -491,6 +507,130 @@ class Run:
                     self.problem("high", f"could not close orb position {sym}", str(e))
             self.act("orb", sym, f"{side} {abs(q):g} shares (orb clean-up)", result="sent" if self.live else "DRY RUN")
 
+    # ------------------------------------------------------------------ D: IBS dip (shares)
+    def ibs_now(self, t):
+        """(IBS, price, high, low) right now: today's range so far from intraday bars plus the latest trade."""
+        price = self.b.latest_price(t)
+        bars = self.b.intraday_bars(t, self.today, "5Min")
+        hi = max([price] + ([float(bars.high.max())] if len(bars) else []))
+        lo = min([price] + ([float(bars.low.min())] if len(bars) else []))
+        if hi - lo <= 0:
+            raise Skip("no range today yet")
+        return (price - lo) / (hi - lo), price, hi, lo
+
+    def do_ibs(self):
+        W = C.WILD
+        tag = W["ibs_tag"]
+        mine = [o for o in self.orders if tag_of(o.get("client_order_id")) == tag]
+        held = {t: q for t, q in leg_nets(mine).items() if q}
+        started = self.today >= date.fromisoformat(W["ibs_start"])
+        if not started and not held:
+            return
+        seen = []
+        busy = self.breakout_busy()
+        for t in W["ibs_tickers"]:
+            if t in busy:
+                # Alpaca rejects an order while an opposite-side order on the same stock is open, so IBS waits
+                self.act("D", t, "IBS check", result=f"skipped today: {busy[t]}")
+                continue
+            try:
+                ibs, price, hi, lo = self.ibs_now(t)
+            except Skip as e:
+                self.problem("low", f"D IBS {t}: no IBS today", str(e))
+                continue
+            except BrokerError as e:
+                self.problem("medium", f"D IBS {t}: could not read today's range", str(e))
+                continue
+            seen.append(f"{t} {ibs:.2f}")
+            q = held.get(t, 0)
+            if q:
+                entry = [o for o in mine if o.get("symbol") == t and base_id(o["client_order_id"]).endswith("-open")
+                         and float(o.get("filled_qty") or 0) > 0][-1:]
+                e_day = pd.Timestamp(entry[0]["filled_at"]).tz_convert(NY).date() if entry else self.today
+                days = sum(1 for c in self.b.calendar(e_day, self.today)
+                           if e_day < pd.Timestamp(c["date"]).date() <= self.today)
+                why = (f"IBS {ibs:.2f} > {W['ibs_high']}" if ibs > W["ibs_high"]
+                       else f"held {days} trading days" if days >= W["ibs_max_days"] else "")
+                if why:
+                    self.ibs_trade(t, q, "sell", price, why, entry[0] if entry else None)
+                continue
+            if not started or ibs >= W["ibs_low"]:
+                continue
+            if len(held) >= W["ibs_max_open"]:
+                self.act("D", t, f"IBS dip {ibs:.2f}", result=f"skipped: {len(held)} IBS positions already open")
+                continue
+            why = wild_learn.blocked("ibs", self.today, ledger.read(os.path.join(self.repo, ledger.PATH)))
+            if why:                                # D's daily loss stop / floor, or the IBS part benched
+                self.act("D", t, f"IBS dip {ibs:.2f}", result="skipped: " + why)
+                continue
+            qty = int(W["ibs_notional"] // price)
+            if qty < 1:
+                continue
+            if self.ibs_trade(t, qty, "buy", price, f"IBS {ibs:.2f} < {W['ibs_low']} (range {lo:.2f}-{hi:.2f})"):
+                held[t] = qty
+        if seen:
+            self.notes.append("D IBS now: " + ", ".join(seen))
+
+    def breakout_busy(self):
+        """{ticker: reason} while D's breakout part holds shares or has working orders there."""
+        W = C.WILD
+        bo = [o for o in self.orders if tag_of(o.get("client_order_id")) == W["breakout_tag"]]
+        out = {}
+        net = leg_nets(bo).get(W["breakout_ticker"], 0)
+        working = [x for o in bo for x in [o] + list(o.get("legs") or [])
+                   if x.get("status") in ("new", "accepted", "partially_filled", "held", "pending_new",
+                                          "pending_replace", "accepted_for_bidding")]
+        if net or working:
+            out[W["breakout_ticker"]] = (f"breakout trade open ({net:+g} shares)" if net
+                                         else "breakout orders still working")
+        return out
+
+    def ibs_trade(self, t, qty, side, price, why, entry=None):
+        W = C.WILD
+        tag, opening = W["ibs_tag"], side == "buy"
+        cid = f"{tag}-{t}-{self.today:%Y%m%d}-{'open' if opening else 'close'}"
+        label = f"{'buy' if opening else 'sell'} {qty:g} {t} shares (IBS)"
+        if cid in self.attempted:
+            self.act("D", t, label, why, result="skipped: already tried today")
+            return False
+        if not self.live:
+            self.act("D", t, label, why, f"~{price:.2f}", f"${qty * price:,.0f}" if opening else "", "DRY RUN")
+            return True
+        try:
+            o = self.b.submit_market(t, qty, side, cid)
+            for _ in range(12):
+                if o.get("status") == "filled":
+                    break
+                self.sleep(5)
+                o = self.b.get_order(o["id"])
+        except BrokerError as e:
+            self.problem("high", f"D IBS {t}: {side} order failed", str(e))
+            self.act("D", t, label, why, result="ERROR")
+            return False
+        if o.get("status") != "filled":
+            self.problem("high", f"D IBS {t}: {side} order not filled after 60s", f"status {o.get('status')}")
+            self.act("D", t, label, why, result=f"not filled ({o.get('status')})")
+            return False
+        fill = float(o["filled_avg_price"])
+        path = os.path.join(self.repo, ledger.PATH)
+        acct = "alpaca-paper (D Wild $5,000 virtual)"
+        if opening:
+            ledger.add_open({"opened": str(self.today), "closed": "", "strategy_tag": tag, "ticker": t,
+                             "structure": "shares (IBS dip)", "legs": f"buy {qty} {t} @ {fill:.2f}", "qty": str(qty),
+                             "entry_price": f"{fill:.2f}", "exit_price": "", "max_risk_usd": f"{qty * fill:.0f}",
+                             "pnl_usd": "", "account": acct, "order_ids": cid, "notes": why}, path=path)
+            self.act("D", t, label, why, f"{fill:.2f}", f"${qty * fill:,.0f}", "filled")
+        else:
+            en = float(entry["filled_avg_price"]) if entry else None
+            pnl = round((fill - en) * qty, 2) if en else None
+            fallback = {"opened": (entry or {}).get("filled_at", "")[:10], "strategy_tag": tag, "ticker": t,
+                        "qty": str(qty), "entry_price": f"{en:.2f}" if en else "", "account": acct,
+                        "order_ids": (entry or {}).get("client_order_id", ""), "structure": "shares (IBS dip)"}
+            ledger.record_close(tag, t, (entry or {}).get("client_order_id", ""), str(self.today), f"{fill:.2f}", pnl,
+                                cid, f"sell {qty} {t} @ {fill:.2f}", f"closed: {why}", fallback, path=path)
+            self.act("D", t, label, why, f"{fill:.2f}", "", "filled" + (f"; P/L ${pnl:,.2f}" if pnl is not None else ""))
+        return True
+
     # ------------------------------------------------------------------ ledger row
     def ledger_row(self, s, tag, ticker, kind, o, opened, risk, notes):
         net = float(o.get("filled_avg_price") or 0) if o else 0
@@ -531,7 +671,7 @@ def write_report(run, problems, repo="."):
     md += [f"Paper account confirmed. Minutes to the close at start: {run.start_minutes:.0f}."] + \
           [f"- {n}" for n in run.notes] + [""]
     md += ["## Signals (live price)", "",
-           "| Ticker | Price | RSI(2) | 5-day avg | 200-day avg | Classic (C, C2) | Loose (B) | Wild (D) |",
+           "| Ticker | Price | RSI(2) | 5-day avg | 200-day avg | Classic (C, C2, CW) | Loose (B) | Wild (D) |",
            "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for t in C.TICKER_ORDER:
         c, l, w = (run.signals.get((t, v)) for v in ("classic", "loose", "wild"))

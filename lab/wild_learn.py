@@ -1,7 +1,7 @@
 """Strategy D "Wild": how it learns from its own results, and its safety stops.
 
 Every day, from D's closed trades in ledger/trades.csv:
-  - Scoreboard per part (dip = wdip, breakout = wbo): trades, wins, P/L, profit factor.
+  - Scoreboard per part (dip = wdip, breakout = wbo, ibs = wibs): trades, wins, P/L, profit factor.
   - Bench: a part with 15+ closed trades and a profit factor under 0.9 stops opening new trades.
     (Fewer than 15 trades is mostly luck either way, so nothing is benched before that.)
   - Daily stop: if D's closed trades lost more than $250 today, no new D trades until tomorrow.
@@ -14,7 +14,7 @@ import os
 
 from lab import config as C, ledger
 
-PARTS = {"dip": "wdip", "breakout": "wbo"}
+PARTS = {"dip": "wdip", "breakout": "wbo", "ibs": "wibs"}
 
 
 def _pnls(rows, tag):

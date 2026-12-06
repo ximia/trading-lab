@@ -71,21 +71,26 @@ def test_entry_signal_opens_all_four_strategies_with_right_contracts():
     r, probs = run(fake)
     book = spread_book(fake.orders(after=None))
     got = {(s["tag"], s["ticker"]): s for s in book["open"]}
-    assert set(got) == {("rsi2ps", "SPY"), ("rsi2cs", "SPY"), ("bps", "SPY"), ("lps", "SPY"), ("wdip", "SPY")}
+    assert set(got) == {("rsi2ps", "SPY"), ("rsi2cs", "SPY"), ("bps", "SPY"), ("cwps", "SPY"), ("lps", "SPY"),
+                        ("wdip", "SPY")}
     assert got["rsi2ps", "SPY"]["kind"] == "put_credit" and got["rsi2ps", "SPY"]["width"] == 1
     assert got["rsi2cs", "SPY"]["kind"] == "call_debit" and got["rsi2cs", "SPY"]["width"] == 1
     assert got["bps", "SPY"]["width"] == 5 and got["lps", "SPY"]["width"] == 5 and got["wdip", "SPY"]["width"] == 5
+    assert got["cwps", "SPY"]["width"] == 10 and got["cwps", "SPY"]["kind"] == "put_credit"
+    # CW sells the same short put as C, with the long put $10 lower instead of $5
+    short = lambda sp: next(l["symbol"] for l in sp["legs"] if l["net"] < 0)
+    assert short(got["cwps", "SPY"]) == short(got["bps", "SPY"])
     for s in got.values():
         assert C.MIN_DTE <= (s["expiration"] - TODAY).days <= C.MAX_DTE
-    # entry order: A (put, call), then C, then B, then D
+    # entry order: A (put, call), then C, then CW, then B, then D
     order = [c[1].split("-")[0] for c in submits(fake)]
-    assert order == ["rsi2ps", "rsi2cs", "bps", "lps", "wdip"]
+    assert order == ["rsi2ps", "rsi2cs", "bps", "cwps", "lps", "wdip"]
     # fill stepping: mid first, then -r1 halfway, -r2 natural (fake only fills at natural)
     reps = [c[1] for c in fake.calls if isinstance(c, tuple) and c[0] == "replace"]
     assert "bps-SPY-20261214-open-r1" in reps and "bps-SPY-20261214-open-r2" in reps
     # ledger: one row per spread, all checks clean
     rows = ledger.read()
-    assert len(rows) == 5 and all(r["closed"] == "" for r in rows)
+    assert len(rows) == 6 and all(r["closed"] == "" for r in rows)
     assert os.path.exists("runs/wild_scoreboard.md") or True
     assert [p for p in probs if p["severity"] in ("high", "medium")] == []
     # max risk in the report = actual fill (C: width 5 - credit)
@@ -101,7 +106,7 @@ def test_dry_run_places_nothing_and_plans_everything():
     fake = dip_market()
     r, probs = run(fake, mode="dry-run")
     assert submits(fake) == []
-    assert sum(1 for a in r.actions if a["result"].startswith("DRY RUN: would place")) == 5
+    assert sum(1 for a in r.actions if a["result"].startswith("DRY RUN: would place")) == 6
     assert all(">" in a["price"] for a in r.actions)          # mid > halfway > natural plan
     text = trader.write_report(r, probs)
     assert "DRY RUN" in text and os.path.exists("runs/last_trader.json")
@@ -580,3 +585,185 @@ def test_c2_trades_its_own_etfs_only():
     assert C.MIN_DTE <= (sp["expiration"] - TODAY).days <= C.MAX_DTE
     assert ledger.read()[0]["account"] == "alpaca-paper (C2 Big 2 $5,000 virtual)"
     assert [p for p in probs if p["severity"] in ("high", "medium")] == []
+
+
+# ---------------------------------------------------------------------- C2 take profit, CW wide, D IBS shares
+def held_dip_market(tickers):
+    """`tickers` dipped 3% on Dec 10 and stay low (classic rules still in the trade, no exit today)."""
+    up = trend_closes(418)
+    dip = up + [up[-1] * 0.97, up[-1] * 0.969]
+    closes = {t: (dip if t in tickers else trend_closes(420)) for t in C.TICKER_ORDER}
+    live = {t: closes[t][-1] * (1.0 if t in tickers else 1.002) for t in C.TICKER_ORDER}
+    return FakeAlpaca(today=TODAY, closes=closes, live_prices=live)
+
+
+def legs_for(t, exp, k_short, k_long):
+    s, l = f"{t}{exp:%y%m%d}P{k_short * 1000:08d}", f"{t}{exp:%y%m%d}P{k_long * 1000:08d}"
+    return [{"symbol": s, "side": "sell", "position_intent": "sell_to_open"},
+            {"symbol": l, "side": "buy", "position_intent": "buy_to_open"}], s, l
+
+
+def test_c2_takes_profit_at_half_the_credit_but_c_does_not():
+    fake = held_dip_market({"XLK", "SPY"})
+    exp = date(2026, 12, 23)
+    legs, s, l = legs_for("XLK", exp, 650, 645)              # far below the price: now worth a few cents
+    fake.add_filled("c2ps-XLK-20261210-open", legs, -1.50, "2026-12-10", {s: 3.00, l: 1.50})
+    legs2, s2, l2 = legs_for("SPY", exp, 650, 645)
+    fake.add_filled("bps-SPY-20261210-open", legs2, -1.50, "2026-12-10", {s2: 3.00, l2: 1.50})
+    fake.add_filled("cwps-SPY-20261210-open", legs_for("SPY", exp, 650, 640)[0], -2.00, "2026-12-10",
+                    {s2: 3.00, f"SPY{exp:%y%m%d}P00640000": 1.00})
+    for tag, t, credit, risk in (("c2ps", "XLK", "1.50", "350"), ("bps", "SPY", "1.50", "350"),
+                                 ("cwps", "SPY", "2.00", "800")):
+        ledger.add_open({"opened": "2026-12-10", "strategy_tag": tag, "ticker": t, "structure": "put credit spread",
+                         "qty": "1", "entry_price": f"{credit} credit", "max_risk_usd": risk, "account": "x",
+                         "order_ids": f"{tag}-{t}-20261210-open"})
+    r, probs = run(fake)
+    closes = [c[1] for c in submits(fake) if "close" in c[1]]
+    assert closes == ["c2ps-XLK-20261214-close"]          # C and CW have no take-profit: they stay open
+    why = next(a["detail"] for a in r.actions if a["strategy"] == "C2")
+    assert why.startswith("take profit:") and "1.50 credit" in why
+    book = spread_book(fake.orders(after=None))
+    assert {x["tag"] for x in book["open"]} == {"bps", "cwps"}
+    assert [p for p in probs if p["severity"] in ("high", "medium")] == []
+
+
+def test_c2_keeps_spread_when_not_yet_half():
+    fake = held_dip_market({"XLK"})
+    exp = date(2026, 12, 23)
+    legs, s, l = legs_for("XLK", exp, 735, 730)              # near the price: still worth well over half
+    fake.add_filled("c2ps-XLK-20261210-open", legs, -1.50, "2026-12-10", {s: 9.00, l: 7.50})
+    assert spread_prices_mid(fake, s, l) > 0.75
+    r, probs = run(fake)
+    assert not [c for c in submits(fake) if "close" in c[1]]
+
+
+def spread_prices_mid(fake, s, l):
+    q = fake.option_quotes([s, l])
+    return (q[s]["bp"] + q[s]["ap"]) / 2 - (q[l]["bp"] + q[l]["ap"]) / 2
+
+
+def test_cw_respects_its_risk_cap(monkeypatch):
+    cw = next(s for s in C.STRATEGIES if s["key"] == "CW")
+    fake = dip_market()
+    r, _ = run(fake)
+    sp = next(s for s in spread_book(fake.orders(after=None))["open"] if s["tag"] == "cwps")
+    assert sp["risk_usd"] <= cw["max_risk_per_spread"] == 950
+    monkeypatch.setitem(cw, "max_risk_per_spread", 500)    # a $10 spread risks ~$800: over this cap -> skip
+    fake = dip_market()
+    r, probs = run(fake)
+    res = {(a["strategy"], a["what"]): a["result"] for a in r.actions}
+    assert "skipped" in res[("CW", "open put credit spread")] or "unfilled" in res[("CW", "open put credit spread")]
+    assert not any(s["tag"] == "cwps" for s in spread_book(fake.orders(after=None))["open"])
+
+
+def ibs_bars(t, hi, lo, last):
+    """Two 5-minute bars today with the given high/low; the live price is `last`."""
+    return [("2026-12-14 09:30", hi, hi, lo, lo, 1000), ("2026-12-14 10:00", lo, hi, lo, last, 1000)]
+
+
+def ibs_market(ibs_by_ticker):
+    """Flat uptrend (no RSI-2 signals); today's IBS per ticker set from the intraday range."""
+    up = trend_closes(420)
+    live, intraday = {}, {}
+    for t in C.TICKER_ORDER:
+        lo, hi = up[-1] * 0.99, up[-1] * 1.01
+        ibs = ibs_by_ticker.get(t, 0.5)
+        live[t] = lo + ibs * (hi - lo)
+        intraday[t] = ibs_bars(t, hi, lo, live[t])
+    fake = FakeAlpaca(today=TODAY, closes={t: up for t in C.TICKER_ORDER}, live_prices=live)
+    fake.intraday = intraday
+    return fake
+
+
+def test_ibs_buys_shares_below_02_max_two():
+    fake = ibs_market({"SPY": 0.1, "QQQ": 0.05, "IWM": 0.15, "DIA": 0.5})
+    r, probs = run(fake)
+    buys = [c for c in fake.calls if isinstance(c, tuple) and c[0] == "market" and c[3] == "buy"]
+    assert len(buys) == 2                                  # max 2 open at a time
+    assert {b[1] for b in buys} <= {"SPY", "QQQ", "IWM"}
+    for b in buys:
+        assert b[2] == int(C.WILD["ibs_notional"] // fake.latest_price(b[1]))
+    rows = [x for x in ledger.read() if x["strategy_tag"] == "wibs"]
+    assert len(rows) == 2 and all(x["closed"] == "" for x in rows)
+    assert [p for p in probs if p["severity"] in ("high", "medium")] == []
+
+
+def test_ibs_sells_when_ibs_above_08():
+    fake = ibs_market({"SPY": 0.9})
+    o = fake._stock_order("wibs-SPY-20261211-open", "SPY", 3, "buy", "market")
+    fake._fill_stock(o, 700.0)
+    o.update(submitted_at="2026-12-11T20:50:00+00:00", filled_at="2026-12-11T20:50:01+00:00")
+    fake.orders_.append(o)
+    ledger.add_open({"opened": "2026-12-11", "strategy_tag": "wibs", "ticker": "SPY",
+                     "structure": "shares (IBS dip)", "qty": "3", "entry_price": "700.00",
+                     "max_risk_usd": "2100", "account": "x", "order_ids": "wibs-SPY-20261211-open"})
+    r, probs = run(fake)
+    sells = [c for c in fake.calls if isinstance(c, tuple) and c[0] == "market" and c[3] == "sell"]
+    assert sells == [("market", "SPY", 3, "sell")]
+    row = next(x for x in ledger.read() if x["strategy_tag"] == "wibs")
+    assert row["closed"] == "2026-12-14" and float(row["pnl_usd"]) == pytest.approx(
+        3 * (fake.latest_price("SPY") - 700.0), abs=0.05)
+    assert [p for p in probs if p["severity"] in ("high", "medium")] == []
+
+
+def test_ibs_sells_after_five_days_and_dry_run_places_nothing():
+    fake = ibs_market({"SPY": 0.5})                        # neutral IBS, but held since Dec 7 (5 trading days)
+    o = fake._stock_order("wibs-SPY-20261207-open", "SPY", 3, "buy", "market")
+    fake._fill_stock(o, 700.0)
+    o.update(submitted_at="2026-12-07T20:50:00+00:00", filled_at="2026-12-07T20:50:01+00:00")
+    fake.orders_.append(o)
+    r, probs = run(fake, mode="dry-run")
+    assert not [c for c in fake.calls if isinstance(c, tuple) and c[0] == "market"]
+    act = next(a for a in r.actions if a["strategy"] == "D" and a["ticker"] == "SPY" and "sell" in a["what"])
+    assert act["result"].startswith("DRY RUN") and "5 trading days" in act["detail"]
+
+
+def test_ibs_waits_for_start_date(monkeypatch):
+    monkeypatch.setitem(C.WILD, "ibs_start", "2026-12-15")
+    fake = ibs_market({"SPY": 0.05})
+    run(fake)
+    assert not [c for c in fake.calls if isinstance(c, tuple) and c[0] == "market"]
+
+
+def hold_ibs_spy(fake, qty=3, day="2026-12-11"):
+    o = fake._stock_order(f"wibs-SPY-{day.replace('-', '')}-open", "SPY", qty, "buy", "market")
+    fake._fill_stock(o, 700.0)
+    o.update(submitted_at=f"{day}T20:50:00+00:00", filled_at=f"{day}T20:50:01+00:00")
+    fake.orders_.append(o)
+
+
+def test_breakout_short_skipped_while_ibs_holds_spy_but_long_still_trades():
+    fake = breakout_market(price=697.9)
+    fake.intraday["SPY"] = [("2026-12-14 09:30", 700, 701, 699.5, 700.5, 1),
+                            ("2026-12-14 10:00", 700.5, 700.8, 699, 700.2, 1),
+                            ("2026-12-14 10:30", 700.2, 700.4, 698.8, 699.2, 1),
+                            ("2026-12-14 11:00", 699.2, 699.3, 697.6, 698.0, 1),
+                            ("2026-12-14 11:30", 698.0, 698.2, 697.7, 697.9, 1)]
+    hold_ibs_spy(fake)
+    w, acted = wild_run(fake)
+    assert acted and "IBS part holds 3 SPY" in w.log[0]
+    assert not [c for c in fake.calls if isinstance(c, tuple) and c[0] == "bracket"]
+    fake2 = breakout_market()                            # long breakout: same direction as IBS, allowed
+    hold_ibs_spy(fake2)
+    wild_run(fake2)
+    assert len([c for c in fake2.calls if isinstance(c, tuple) and c[0] == "bracket"]) == 1
+
+
+def test_ibs_waits_on_spy_while_the_breakout_trade_is_open():
+    fake = ibs_market({"SPY": 0.05, "QQQ": 0.05})
+    fake.assert_paper()
+    fake.submit_bracket("SPY", 28, "buy", 710.0, 690.0, "wbo-SPY-20261214-open")
+    r, probs = run(fake)
+    buys = [c[1] for c in fake.calls if isinstance(c, tuple) and c[0] == "market" and c[3] == "buy"]
+    assert buys == ["QQQ"]
+    act = next(a for a in r.actions if a["strategy"] == "D" and a["ticker"] == "SPY" and a["what"] == "IBS check")
+    assert act["result"].startswith("skipped today: breakout trade open")
+
+
+def test_ibs_part_has_its_own_bench():
+    _wild_rows("wibs", [-40] * 10 + [30] * 5)
+    assert "ibs part benched" in wild_learn.blocked("ibs", TODAY)
+    assert wild_learn.blocked("breakout", TODAY) == ""
+    fake = ibs_market({"QQQ": 0.05})
+    run(fake)
+    assert not [c for c in fake.calls if isinstance(c, tuple) and c[0] == "market"]

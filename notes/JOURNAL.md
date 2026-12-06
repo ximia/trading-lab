@@ -2,6 +2,19 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-06 (chat, Sun): research-night winners built (C approved all three)
+- CW "Big Wide" (lab/config.py): C's classic signal, SPY/QQQ/IWM, $10-wide put spreads (same short put as C),
+  $10,000 virtual, $950 cap, 3 open, tag cwps, from Dec 7.
+- C2 take profit 50% (`take_profit=0.5`): trader.do_exits closes a C2 spread when its quote mid is half the credit
+  or less. C and CW unchanged.
+- D IBS shares part (tag wibs, WILD ibs_* settings): trader.do_ibs near the close; buy ~$2,500 when IBS < 0.2, sell at
+  IBS > 0.8 or 5 trading days, 2 open. Added to D's scoreboard/stops (wild_learn PARTS "ibs").
+- Found while building: Alpaca rejects an order while an opposite-side order on the same stock is open (wash-trade
+  rule), and the breakout trades SPY shares too. Guard both ways: IBS waits on SPY while the breakout is active;
+  the breakout skips shorts while IBS holds SPY.
+- Tests 44 -> 54 (CW contracts and cap, C2 take profit and no-TP for C/CW, IBS buy/sell/5-day/dry run/start date/
+  max open/bench, SPY overlap guards). Watch Monday: first CW, wibs and C2-TP actions in runs/<date>-trader.md.
+
 ## 2026-12-05 (chat, Sat ~10:15 PT): research night, everything tested
 - results/2026-12-05-research-night.md. Pass: C $10 wide (cautious PF 2.85/2.53/1.94; raw 7.97 was inflated by 6
   unpriced trades incl. C's 2 worst losers, filled in at 2.05x). Weak: B $10 wide (1.17 doubled), TP 50% for C2.

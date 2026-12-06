@@ -7,7 +7,7 @@ Same rules as README.md "Paper strategies" and the Claude close-check task.
 START = "2026-12-04"                     # lab start: signals and scores count from here
 ORDERS_SINCE = "2026-12-01T00:00:00Z"    # order history the scripts read
 
-# Entry order: A (retired), C, C2, B, D (and SPY before QQQ before IWM before DIA, XLK, XLV, XLI).
+# Entry order: A (retired), C, C2, CW, B, D (and SPY before QQQ before IWM before DIA, XLK, XLV, XLI).
 STRATEGIES = [
     # A "Small" RETIRED Dec 5, 2026 (C's decision): its $1 spreads lose once costs are counted (weekly review:
     # PF 0.84 at doubled costs) and C trades the same classic signal. Kept here so its tags stay known;
@@ -23,7 +23,15 @@ STRATEGIES = [
     # a weak pass picked after seeing results, so the weekly review re-checks it. One spread per ticker at most.
     dict(key="C2", name="Big 2", version="classic", start="2026-12-07", tickers=["DIA", "XLK", "XLV", "XLI"],
          bankroll=5000, width=5, spreads=[dict(tag="c2ps", kind="put_credit")],
-         max_risk_per_spread=450, max_open_risk=None, max_open_spreads=4),
+         max_risk_per_spread=450, max_open_risk=None, max_open_spreads=4,
+         take_profit=0.5),   # Dec 6 (C): close once the spread can be bought back for half the credit (#2: PF 1.88 -> 2.33)
+    # CW "Big Wide" (C's decision, Dec 6): C's exact signals with $10-wide put spreads (same 0.30-delta short, long
+    # $10 lower). Research night (results/2026-12-05-research-night.md): cautious PF 2.85 real / 2.53 doubled /
+    # 1.94 paper vs C's 2.39 / 1.93 / 1.16; ~2x profit and ~2x risk per trade (~$835). $10,000 virtual keeps the
+    # share of the bankroll at risk about the same as C's.
+    dict(key="CW", name="Big Wide", version="classic", start="2026-12-07", tickers=["SPY", "QQQ", "IWM"],
+         bankroll=10000, width=10, spreads=[dict(tag="cwps", kind="put_credit")],
+         max_risk_per_spread=950, max_open_risk=None, max_open_spreads=3),
     dict(key="B", name="Loose", version="loose", tickers=["SPY", "QQQ"], bankroll=5000, width=5,
          spreads=[dict(tag="lps", kind="put_credit")],
          max_risk_per_spread=450, max_open_risk=None, max_open_spreads=3),
@@ -37,8 +45,8 @@ TICKER_ORDER = ["SPY", "QQQ", "IWM", "DIA", "XLK", "XLV", "XLI"]
 
 TAG_TO_STRATEGY = {sp["tag"]: s for s in STRATEGIES for sp in s["spreads"]}
 TAG_KIND = {sp["tag"]: sp["kind"] for s in STRATEGIES for sp in s["spreads"]}
-LAB_TAGS = set(TAG_TO_STRATEGY)          # option-spread tags: rsi2ps, rsi2cs, bps, c2ps, lps, wdip
-SHARE_TAGS = {"wbo"}                     # D's intraday breakout (SPY shares)
+LAB_TAGS = set(TAG_TO_STRATEGY)          # option-spread tags: rsi2ps, rsi2cs, bps, c2ps, cwps, lps, wdip
+SHARE_TAGS = {"wbo", "wibs"}             # D's intraday breakout (SPY shares) and IBS dip (shares)
 OTHER_TAGS = {"orb", "test"} | SHARE_TAGS
 
 # Strategy E "Research": Claude researches every trading evening and writes plans/E.json;
@@ -67,6 +75,13 @@ WILD = dict(
     bench_pf=0.9,                    # ...and a profit factor under this stops opening trades
     daily_loss_stop=250,             # D lost more than this today (closed P/L): no new D trades today
     floor=4000,                      # D's virtual account under this: D stops until C says go
+    # IBS dip part (Dec 6, C's decision; research night #5): shares, run by the daily trader near the close.
+    # IBS = (price - day's low) / (day's high - day's low). Buy when IBS < 0.2, sell at the first close-check
+    # with IBS > 0.8 or after 5 trading days. Shares 2007-2026: PF 1.5-1.7 at doubled costs, ~31 trades a year a ticker.
+    ibs_tag="wibs", ibs_tickers=["SPY", "QQQ", "IWM", "DIA"], ibs_start="2026-12-07",
+    ibs_low=0.2, ibs_high=0.8, ibs_max_days=5,
+    ibs_notional=2500,               # dollars of shares per trade (no margin)
+    ibs_max_open=2,                  # at most 2 IBS positions at once ($5,000 = D's bankroll)
 )
 
 # Contract choice

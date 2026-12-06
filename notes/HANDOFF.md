@@ -1,11 +1,12 @@
 # Handoff: where the lab stands and what's next
 
-Last updated: 2026-12-05 7:50 PM PT (chat: GitHub timer fix (a) done). Update this file whenever the plan changes.
+Last updated: 2026-12-06 (chat: CW, C2 take profit and D's IBS shares part built, all start Mon Dec 7).
+Update this file whenever the plan changes.
 
 ## Where things stand
-- Paper trading is live (Alpaca paper account, options level 3) with three strategies, each on its own virtual bankroll:
-  A Small (classic RSI-2, SPY/QQQ, $1 spreads, $2,000), B Loose (loose RSI-2, SPY/QQQ, $5 put spreads, $5,000),
-  C Big (classic RSI-2, SPY/QQQ/IWM, $5 put spreads, $5,000). Details: README.md.
+- Paper trading is live (Alpaca paper account, options level 3), each strategy on its own virtual bankroll.
+  From Mon Dec 7: C Big, C2 Big 2 (take profit 50%), CW Big Wide ($10 spreads), B Loose (probation), D Wild
+  (dip spreads + SPY breakout + IBS shares), E Research. A Small retired Dec 5. Details: README.md.
 - Claude scheduled tasks (Pacific time) still place the paper trades today:
 
 | Task | ID | When | Status |
@@ -98,7 +99,18 @@ and QQQ Dec 18 634/629 puts at 1.01 credit (risk $399, filled at halfway). Alpac
   (cautious PF 2.85 / 2.53 doubled / 1.94 paper, ~2x profit per trade, ~2x risk) -> candidate paper clone "C-wide",
   C decides. B $10 wide weak. TP 50% helps C2 (1.88 -> 2.33), stops hurt. VIX ideas fail. Turn of month and IBS
   pass on shares but fail as put spreads; IBS on SHARES is the best lead for D's everyday strategy (#17).
-  WAITING ON C: C-wide on paper? TP 50% for C2? IBS-shares version of D built and tested next?
+  C approved all three (chat, Sun Dec 6: "let's implement those"). DONE, all start Mon Dec 7 in the GitHub trader:
+  1. CW "Big Wide": C's classic signal on SPY/QQQ/IWM, same 0.30-delta short put as C, long put $10 lower,
+     $10,000 virtual, $950 cap per spread, 3 open, tag cwps. Opens on the same days as C (C itself unchanged).
+  2. C2 take profit: at each close check, if the spread's quote mid is half the credit or less, C2 closes it
+     ("take profit: X to close vs Y credit"). C and CW have no take profit.
+  3. D's IBS part (tag wibs, shares): SPY/QQQ/IWM/DIA, buy ~$2,500 when IBS < 0.2, sell when IBS > 0.8 or after
+     5 trading days, 2 open max. Runs inside the trader near the close (not wild.py). Counts in D's scoreboard,
+     daily loss stop, floor, and has its own bench ("ibs" part in lab/wild_learn.py).
+     Guard (Alpaca rejects orders that cross an open opposite order): IBS skips SPY for the day while the breakout
+     holds SPY or has working orders; the breakout skips a SHORT trade while IBS holds SPY.
+  54 tests pass. Scheduled-task prompts (auditor, weekly review, close-check backup) updated for CW, C2 take
+  profit and wibs. Weekly review: re-check CW ($7.50 / 0.40-delta neighbors untested) and IBS live trade count.
 
 ## Hybrid "scripts + AI": BUILT and LIVE (paper) since Dec 4, 11:45 AM PT
 

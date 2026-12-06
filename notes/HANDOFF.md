@@ -54,6 +54,21 @@ and QQQ Dec 18 634/629 puts at 1.01 credit (risk $399, filled at halfway). Alpac
   NOT the cause. Fix (a) did not work quickly. Next: fix (b) outside timer (cron-job.org + a token C creates with
   Actions permission), or wait for Monday's weekday slots. The Claude close check (12:38 PM) still covers A/B/C trades;
   D, E, morning numbers and data refresh have no backup.
+- Fix (b) DONE Sat Dec 5, 8:42 PM PT. Outside clock is live:
+  - cron-job.org job "Trading Lab clock" (C's account, job 9019411): POST
+    https://api.github.com/repos/ximia/trading-lab/actions/workflows/clock.yml/dispatches, body {"ref":"main"},
+    headers Accept / X-GitHub-Api-Version / Content-Type / Authorization (Bearer token). Every 5 min, 5:00 AM-3:55 PM
+    Pacific, Mon-Fri (covers 13:00-22:55 UTC in winter and summer). Email on failure. First run Mon Dec 7, 5:00 AM.
+  - Token: fine-grained "trading-lab clock (cron-job.org)", only ximia/trading-lab, Actions read/write, expires
+    Dec 4, 2027 (renew before then: regenerate on GitHub, paste into the cron-job.org job's Authorization header).
+  - `.github/workflows/clock.yml` + `lab/clock.py`: reads the cron lines of trade, wild, research-e, morning,
+    refresh-data; starts whatever is due in the last 7 min unless a run already started for that slot (so GitHub's
+    own timer firing too does not double-start). Trader is started with dry_run_now=false (normal run). 42 tests pass.
+  - Verified: cron-job.org test run -> clock run 47609546066 (ximia, success, "nothing due" on Saturday night).
+  - Monday: check that the morning numbers (~5:20), E (~7:10, ~12:10), D (every 15 min) and the trader (12:20/12:38)
+    ran from the clock. If yes, pause the Claude close check (C decides) and delete timer-test.yml.
+  - Lesson: copy/paste inside the Claude app's browser did not reach C's clipboard; Chrome worked. cron-job.org's
+    test-run button has a Cloudflare check that only clears in C's own Chrome.
 - Watch: did the :20/:38 scheduled trader runs fire on Monday? If GitHub keeps skipping them, the morning numbers
   flag "MISSED" and the backup close check covers it.
 

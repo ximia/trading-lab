@@ -2,6 +2,14 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-05 (chat, Sat ~8:45 PT): outside clock live
+- GitHub's timer barely fires, so added an outside clock: cron-job.org (C's account) calls clock.yml every 5 min,
+  5:00 AM-3:55 PM PT weekdays; lab/clock.py starts whichever of trade, wild, research-e, morning, refresh-data is due
+  (skips if already started for that slot). Fine-grained token (Actions read/write, trading-lab only, expires
+  2027-12-04) lives only in the cron-job.org job. 7 new tests, 42 pass.
+- Verified end to end: cron-job.org test run -> GitHub clock run (ximia) -> "nothing due" (Saturday). First real tick
+  Mon Dec 7, 5:00 AM PT. Monday: confirm each job ran from the clock; then C decides on pausing the Claude close check.
+
 ## 2026-12-05 (chat, Sat ~7:45 PT)
 - GitHub timer fix (a): C signed in to GitHub in the Claude app's browser; Claude re-saved the cron lines in 5 scheduled
   workflows (trade, wild, research-e, morning, refresh-data) as ximia: `1,2,3,4,5` -> `1-5`, same times. 5 commits.

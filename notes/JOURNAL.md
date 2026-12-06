@@ -8,6 +8,8 @@ Each run adds a dated entry: what it did, what it found, what it changed, what t
 - Alpaca (read-only) at 7:37 PM: B's 2 spreads open, -$51 on Alpaca's last-trade view; no open orders. Market reopens Mon.
 - Next: Monday, check that the 5:20 AM morning numbers, ~7:10 AM E executor, D every 15 min and the 12:20/12:38 PM
   trader fire on schedule. If yes, delete timer-test.yml. C still to decide: retire A, B on probation, D pause or run.
+- Live test right after: re-saved timer-test.yml as ximia too; 0 scheduled runs from 7:51 to 8:16 PM PT (5 slots).
+  The earlier 3 scheduled runs already show ximia as actor, so the cron author likely isn't the problem. Next: fix (b).
 
 ## 2026-12-05 (weekly review, Sat 10:13 PT)
 - Scoreboard since Dec 4 (results/2026-12-05-weekly-review.md): 0 closed trades in any strategy (need 30 to judge).

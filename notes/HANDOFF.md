@@ -49,6 +49,11 @@ and QQQ Dec 18 634/629 puts at 1.01 credit (risk $399, filled at halfway). Alpac
   cron lines in trade, wild, research-e, morning and refresh-data (`1,2,3,4,5` -> `1-5`, same times) and committed
   them as ximia (b3963d9, 098cc77, 1b06272, 7ad8c38, 0b5e38f). timer-test.yml was not touched (still Claude's commit):
   delete it once weekday runs are seen. Proposals (retire A, B on probation, D pause or experiment) still wait on C.
+- Test 7:51-8:16 PM PT: re-saved timer-test.yml as ximia too (`*/5` -> `0-59/5`, commit 1d2028b). 0 runs in 25 min
+  (5 slots). Also, GitHub already credits the 3 earlier scheduled runs to ximia, so "who saved the cron" was probably
+  NOT the cause. Fix (a) did not work quickly. Next: fix (b) outside timer (cron-job.org + a token C creates with
+  Actions permission), or wait for Monday's weekday slots. The Claude close check (12:38 PM) still covers A/B/C trades;
+  D, E, morning numbers and data refresh have no backup.
 - Watch: did the :20/:38 scheduled trader runs fire on Monday? If GitHub keeps skipping them, the morning numbers
   flag "MISSED" and the backup close check covers it.
 

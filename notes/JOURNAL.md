@@ -2,6 +2,13 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-05 (chat, Sat ~10:15 PT): research night, everything tested
+- results/2026-12-05-research-night.md. Pass: C $10 wide (cautious PF 2.85/2.53/1.94; raw 7.97 was inflated by 6
+  unpriced trades incl. C's 2 worst losers, filled in at 2.05x). Weak: B $10 wide (1.17 doubled), TP 50% for C2.
+  Fail: stops, VIX>20 filter, VIX spike buy, turn of month and IBS as put spreads. Shares: IBS strong, turn of month ok.
+- New: lab/night_tests.py, lab/night_options.py, data/old/vix_daily_2006_2016.csv, data/options/night_put_bars.csv.
+  44 tests pass. Backlog statuses updated. Proposals to C: C-wide clone, TP 50% for C2, IBS shares for D.
+
 ## 2026-12-05 (chat, Sat ~9:45 PT): more ideas queued
 - C asked for more strategies to test. Raised to priority 1 with clear rules: #7 turn of the month, #6 fear gauge
   (VIX spike buy; C's put spreads only when VIX > 20), #5 IBS closing-price dip. Order for the evening research:

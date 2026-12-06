@@ -1,0 +1,41 @@
+test,strat,setting,cost,avg_days_held,n,win_pct,avg,total,pf,worst_dd
+#2 C exits,C,rule exit only (live),real,3.1,81,84,20.9,1695,2.39,-762
+#2 C exits,C,rule exit only (live),doubled,3.1,81,81,14.9,1209,1.93,-810
+#2 C exits,C,TP 50%,real,3.0,81,84,20.9,1692,2.38,-775
+#2 C exits,C,TP 50%,doubled,3.0,81,81,14.9,1206,1.93,-823
+#2 C exits,C,stop 2x,real,2.8,81,83,19.7,1595,2.24,-537
+#2 C exits,C,stop 2x,doubled,2.8,81,80,13.7,1109,1.81,-591
+#2 C exits,C,TP 50% + stop 2x,real,2.7,81,84,21.6,1749,2.5,-550
+#2 C exits,C,TP 50% + stop 2x,doubled,2.7,81,81,15.6,1263,2.02,-604
+#2 C exits,C,TP 40%,real,2.7,81,85,20.8,1686,2.4,-775
+#2 C exits,C,TP 40%,doubled,2.7,81,83,14.8,1200,1.94,-823
+#2 C exits,C,TP 60%,real,3.0,81,84,21.7,1756,2.44,-762
+#2 C exits,C,TP 60%,doubled,3.0,81,81,15.7,1270,1.98,-810
+#2 C exits,C,stop 1.5x,real,2.4,81,74,11.9,962,1.57,-444
+#2 C exits,C,stop 1.5x,doubled,2.4,81,72,5.9,476,1.26,-498
+#2 C exits,C,stop 3x,real,2.9,81,84,16.3,1322,1.83,-557
+#2 C exits,C,stop 3x,doubled,2.9,81,81,10.3,836,1.5,-611
+#2 C exits,C,TP 40% + stop 3x,real,2.5,81,85,16.2,1313,1.83,-570
+#2 C exits,C,TP 40% + stop 3x,doubled,2.5,81,83,10.2,827,1.5,-624
+#2 C exits,C,TP 60% + stop 1.5x,real,2.4,81,75,14.6,1180,1.75,-444
+#2 C exits,C,TP 60% + stop 1.5x,doubled,2.4,81,73,8.6,694,1.41,-498
+#2 C exits,C2,rule exit only (live),real,3.5,77,73,15.8,1215,1.88,-300
+#2 C exits,C2,rule exit only (live),doubled,3.5,77,70,9.8,753,1.5,-324
+#2 C exits,C2,TP 50%,real,3.1,77,79,20.6,1588,2.33,-281
+#2 C exits,C2,TP 50%,doubled,3.1,77,77,14.6,1126,1.87,-312
+#2 C exits,C2,stop 2x,real,2.9,77,66,5.6,434,1.21,-481
+#2 C exits,C2,stop 2x,doubled,2.9,77,65,-0.4,-28,0.99,-605
+#2 C exits,C2,TP 50% + stop 2x,real,2.5,77,73,11.5,889,1.5,-462
+#2 C exits,C2,TP 50% + stop 2x,doubled,2.5,77,71,5.5,427,1.22,-486
+#2 C exits,C2,TP 40%,real,2.9,77,79,18.8,1444,2.21,-281
+#2 C exits,C2,TP 40%,doubled,2.9,77,77,12.8,982,1.75,-312
+#2 C exits,C2,TP 60%,real,3.2,77,77,18.4,1415,2.07,-300
+#2 C exits,C2,TP 60%,doubled,3.2,77,74,12.4,953,1.66,-324
+#2 C exits,C2,stop 1.5x,real,2.5,77,55,-6.2,-481,0.82,-817
+#2 C exits,C2,stop 1.5x,doubled,2.5,77,55,-12.2,-943,0.67,-1040
+#2 C exits,C2,stop 3x,real,3.3,77,71,7.9,612,1.31,-633
+#2 C exits,C2,stop 3x,doubled,3.3,77,70,1.9,150,1.07,-639
+#2 C exits,C2,TP 40% + stop 3x,real,2.7,77,78,10.9,841,1.47,-633
+#2 C exits,C2,TP 40% + stop 3x,doubled,2.7,77,77,4.9,379,1.2,-639
+#2 C exits,C2,TP 60% + stop 1.5x,real,2.2,77,60,-1.1,-81,0.97,-696
+#2 C exits,C2,TP 60% + stop 1.5x,doubled,2.2,77,60,-7.1,-543,0.79,-847

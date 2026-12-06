@@ -94,6 +94,12 @@ and QQQ Dec 18 634/629 puts at 1.01 credit (risk $399, filled at halfway). Alpac
   the GitHub Actions trader. TICKER_ORDER now SPY, QQQ, IWM, DIA, XLK, XLV, XLI. 44 tests pass (new C2 test).
   Weekly review and auditor prompts include C2; the Claude close check (backup) does not trade C2.
 
+- Research night (C asked to test everything, results/2026-12-05-research-night.md): C with $10-wide spreads = pass
+  (cautious PF 2.85 / 2.53 doubled / 1.94 paper, ~2x profit per trade, ~2x risk) -> candidate paper clone "C-wide",
+  C decides. B $10 wide weak. TP 50% helps C2 (1.88 -> 2.33), stops hurt. VIX ideas fail. Turn of month and IBS
+  pass on shares but fail as put spreads; IBS on SHARES is the best lead for D's everyday strategy (#17).
+  WAITING ON C: C-wide on paper? TP 50% for C2? IBS-shares version of D built and tested next?
+
 ## Hybrid "scripts + AI": BUILT and LIVE (paper) since Dec 4, 11:45 AM PT
 
 C asked to skip the multi-day dry-run comparison and start paper trading with the script right away.

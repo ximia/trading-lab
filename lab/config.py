@@ -9,9 +9,12 @@ ORDERS_SINCE = "2026-12-01T00:00:00Z"    # order history the scripts read
 
 # Entry order: A, then C, then B (and SPY before QQQ before IWM).
 STRATEGIES = [
+    # A "Small" RETIRED Dec 5, 2026 (C's decision): its $1 spreads lose once costs are counted (weekly review:
+    # PF 0.84 at doubled costs) and C trades the same classic signal. Kept here so its tags stay known;
+    # a retired strategy opens nothing new and still closes anything it holds.
     dict(key="A", name="Small", version="classic", tickers=["SPY", "QQQ"], bankroll=2000, width=1,
          spreads=[dict(tag="rsi2ps", kind="put_credit"), dict(tag="rsi2cs", kind="call_debit")],
-         max_risk_per_spread=100, max_open_risk=300, max_open_spreads=None),
+         max_risk_per_spread=100, max_open_risk=300, max_open_spreads=None, retired="2026-12-05"),
     dict(key="C", name="Big", version="classic", tickers=["SPY", "QQQ", "IWM"], bankroll=5000, width=5,
          spreads=[dict(tag="bps", kind="put_credit")],
          max_risk_per_spread=450, max_open_risk=None, max_open_spreads=3),

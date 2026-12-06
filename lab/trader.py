@@ -236,6 +236,8 @@ class Run:
 
     def do_entries(self, book):
         for s in C.STRATEGIES:
+            if s.get("retired"):                      # retired: opens nothing new (exits still run)
+                continue
             for t in [x for x in C.TICKER_ORDER if x in s["tickers"]]:
                 sig = self.signals.get((t, s["version"]))
                 if not sig or not sig["entry_signal_today"]:

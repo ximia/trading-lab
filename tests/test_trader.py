@@ -28,6 +28,9 @@ def in_tmp_repo(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(C, "FILL_STEPS", [("mid", 20), ("halfway", 10), ("natural", 10)])
     monkeypatch.delenv("NTFY_TOPIC", raising=False)
+    # A was retired Dec 5; most tests still exercise its entry logic, so they run with A switched back on.
+    # test_retired_strategy_opens_nothing covers the real (retired) setting.
+    monkeypatch.setitem(C.STRATEGIES[0], "retired", None)
 
 
 def dip_market(**kw):
@@ -544,3 +547,15 @@ def test_research_waits_for_its_plan_day_and_dry_run():
     fake2 = research_market(PLAN_NVDA)
     r = e_run(fake2, mode="dry-run")
     assert not submits(fake2) and any("DRY RUN" in l for l in r.log)
+
+
+def test_retired_strategy_opens_nothing(monkeypatch):
+    a = next(s for s in C.STRATEGIES if s["key"] == "A")
+    monkeypatch.setitem(a, "retired", "2026-12-05")
+    fake = dip_market()
+    r, probs = run(fake)
+    book = spread_book(fake.orders(after=None))
+    tags = {s["tag"] for s in book["open"]}
+    assert not tags & {"rsi2ps", "rsi2cs"}                 # A opened nothing
+    assert {"bps", "lps", "wdip"} <= tags                  # the others still trade
+    assert not any(p for p in probs if p["severity"] in ("high", "medium"))   # no "missed signal" alarm for A

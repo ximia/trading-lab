@@ -145,6 +145,8 @@ def run_checks(broker, orders, signals, today, trading_days, mode, actions=(), l
     if live:
         explained = {(a["strategy"], a["ticker"]) for a in actions}
         for s in C.STRATEGIES:
+            if s.get("retired"):
+                continue
             tags = {sp["tag"] for sp in s["spreads"]}
             for t in s["tickers"]:
                 sig = signals.get((t, s["version"]))

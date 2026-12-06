@@ -2,6 +2,13 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-05 (chat, Sat ~8:55 PT): C's decisions on A, B, D
+- A Small retired (C): config flag `retired`, trader skips its entries, checks skip its missed-signal alarm; new test
+  (43 pass). Claude close-check and auditor task prompts updated (no A trades; auditor also checks the clock's runs).
+- B stays on probation; C is fine with bigger trades if it finds a winner. Bigger B = wider spreads, tested first
+  (BACKLOG #16, priority 1). D runs Monday as an experiment; BACKLOG #17 (priority 1): make D an everyday strategy the
+  right way. Next evening research (Mon 4:43 PM) takes #16.
+
 ## 2026-12-05 (chat, Sat ~8:45 PT): outside clock live
 - GitHub's timer barely fires, so added an outside clock: cron-job.org (C's account) calls clock.yml every 5 min,
   5:00 AM-3:55 PM PT weekdays; lab/clock.py starts whichever of trade, wild, research-e, morning, refresh-data is due

@@ -72,6 +72,15 @@ and QQQ Dec 18 634/629 puts at 1.01 credit (risk $399, filled at halfway). Alpac
 - Watch: did the :20/:38 scheduled trader runs fire on Monday? If GitHub keeps skipping them, the morning numbers
   flag "MISSED" and the backup close check covers it.
 
+- C's decisions on the weekly-review proposals (chat, Sat Dec 5 ~8:55 PM PT):
+  1. A Small RETIRED. `retired="2026-12-05"` in lab/config.py: the trader opens no A spreads and the checks don't flag
+     A signals (exits would still run; A holds nothing). Claude close-check task and auditor prompts updated to match.
+  2. B Loose stays, on probation. C wants it bigger and is fine with more risk per trade "as long as we find a strategy
+     that works". More contracts won't help (costs grow with them), so BACKLOG #16 (priority 1): B with $10-wide /
+     ~0.40-delta spreads on real prices. If it passes and the weekly review confirms, propose the switch (C approves).
+  3. D Wild runs Monday as a paper experiment. C wants a strategy that trades every day: BACKLOG #17 (priority 1)
+     improves D the right way (older data to build, unseen data to check, doubled costs), not by tuning to look good.
+
 ## Hybrid "scripts + AI": BUILT and LIVE (paper) since Dec 4, 11:45 AM PT
 
 C asked to skip the multi-day dry-run comparison and start paper trading with the script right away.

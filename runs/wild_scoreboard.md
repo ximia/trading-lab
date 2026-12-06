@@ -6,5 +6,6 @@ Virtual account: $5,000.00 (started at $5,000). Closed P/L today: $0.00.
 | --- | --- | --- | --- | --- | --- | --- |
 | dip | 0 | 0 | $0.00 | $0.00 | - | learning (<15 trades) |
 | breakout | 0 | 0 | $0.00 | $0.00 | - | learning (<15 trades) |
+| ibs | 0 | 0 | $0.00 | $0.00 | - | learning (<15 trades) |
 
 Rules: a part is benched after 15+ trades with profit factor under 0.9; D stops for the day after losing $250, and stops until C says go under $4,000. Paper trading only.

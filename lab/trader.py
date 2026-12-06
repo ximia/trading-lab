@@ -531,7 +531,7 @@ def write_report(run, problems, repo="."):
     md += [f"Paper account confirmed. Minutes to the close at start: {run.start_minutes:.0f}."] + \
           [f"- {n}" for n in run.notes] + [""]
     md += ["## Signals (live price)", "",
-           "| Ticker | Price | RSI(2) | 5-day avg | 200-day avg | Classic (A, C) | Loose (B) | Wild (D) |",
+           "| Ticker | Price | RSI(2) | 5-day avg | 200-day avg | Classic (C, C2) | Loose (B) | Wild (D) |",
            "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for t in C.TICKER_ORDER:
         c, l, w = (run.signals.get((t, v)) for v in ("classic", "loose", "wild"))

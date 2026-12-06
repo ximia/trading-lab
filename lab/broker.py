@@ -169,11 +169,14 @@ class Alpaca:
             "take_profit": {"limit_price": f"{take_profit:.2f}"}, "stop_loss": {"stop_price": f"{stop_loss:.2f}"}})
 
     # ------------------------------------------------------------------ market data
-    def intraday_bars(self, symbol, day, timeframe="30Min", feed="iex"):
-        """Today's bars (real-time IEX feed on the free plan) as a DataFrame: ts (New York), OHLCV."""
+    def intraday_bars(self, symbol, day, timeframe="30Min", feed="iex", end=None):
+        """Today's bars (real-time IEX feed on the free plan) as a DataFrame: ts (New York), OHLCV.
+        feed="sip" (all exchanges) needs `end` 15+ minutes ago on the free plan."""
         start = pd.Timestamp(f"{day} 04:00", tz=NY).tz_convert("UTC")
-        r = self._data("/v2/stocks/bars", params={"symbols": symbol, "timeframe": timeframe, "start": _iso(start),
-                                                    "feed": feed, "limit": 10000})
+        params = {"symbols": symbol, "timeframe": timeframe, "start": _iso(start), "feed": feed, "limit": 10000}
+        if end is not None:
+            params["end"] = _iso(pd.Timestamp(end).tz_convert("UTC"))
+        r = self._data("/v2/stocks/bars", params=params)
         rows = (r.get("bars") or {}).get(symbol, [])
         if not rows:
             return pd.DataFrame(columns=["ts", "open", "high", "low", "close", "volume"])

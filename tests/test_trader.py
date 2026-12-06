@@ -767,3 +767,13 @@ def test_ibs_part_has_its_own_bench():
     fake = ibs_market({"QQQ": 0.05})
     run(fake)
     assert not [c for c in fake.calls if isinstance(c, tuple) and c[0] == "market"]
+
+
+def test_ibs_ignores_premarket_bars_and_asks_for_all_exchange_bars():
+    fake = ibs_market({"QQQ": 0.05})
+    lo = fake.intraday["QQQ"][0][3]
+    fake.intraday["QQQ"].insert(0, ("2026-12-14 08:00", lo, lo, lo * 0.9, lo, 10))   # pre-market spike down
+    r, _ = run(fake, mode="dry-run")
+    act = next(a for a in r.actions if a["strategy"] == "D" and a["ticker"] == "QQQ" and "IBS" in a["what"])
+    assert act["result"] == "DRY RUN" and "IBS 0.05" in act["detail"]
+    assert ("bars", "QQQ", "sip") in fake.calls and ("bars", "QQQ", "iex") in fake.calls

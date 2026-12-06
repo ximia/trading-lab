@@ -109,7 +109,7 @@ and QQQ Dec 18 634/629 puts at 1.01 credit (risk $399, filled at halfway). Alpac
      daily loss stop, floor, and has its own bench ("ibs" part in lab/wild_learn.py).
      Guard (Alpaca rejects orders that cross an open opposite order): IBS skips SPY for the day while the breakout
      holds SPY or has working orders; the breakout skips a SHORT trade while IBS holds SPY.
-  54 tests pass. Scheduled-task prompts (auditor, weekly review, close-check backup) updated for CW, C2 take
+  55 tests pass. GitHub dry run Sun (47634107506): CW listed, checks clean. Scheduled-task prompts (auditor, weekly review, close-check backup) updated for CW, C2 take
   profit and wibs. Weekly review: re-check CW ($7.50 / 0.40-delta neighbors untested) and IBS live trade count.
 
 ## Hybrid "scripts + AI": BUILT and LIVE (paper) since Dec 4, 11:45 AM PT

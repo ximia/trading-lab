@@ -13,7 +13,10 @@ Each run adds a dated entry: what it did, what it found, what it changed, what t
   rule), and the breakout trades SPY shares too. Guard both ways: IBS waits on SPY while the breakout is active;
   the breakout skips shorts while IBS holds SPY.
 - Tests 44 -> 54 (CW contracts and cap, C2 take profit and no-TP for C/CW, IBS buy/sell/5-day/dry run/start date/
-  max open/bench, SPY overlap guards). Watch Monday: first CW, wibs and C2-TP actions in runs/<date>-trader.md.
+  max open/bench, SPY overlap guards, pre-market filter) -> 55. IBS range = regular hours only, all-exchange (SIP)
+  5-min bars up to 16 min ago + IEX for the rest (IEX alone sees a narrower range). GitHub dry run 47634107506
+  (Sun, outside hours): CW in the table, all checks passed, IBS quiet until its Dec 7 start.
+  Watch Monday: first CW, wibs and C2-TP actions in runs/<date>-trader.md; "all-exchange bars not available" notes.
 
 ## 2026-12-05 (chat, Sat ~10:15 PT): research night, everything tested
 - results/2026-12-05-research-night.md. Pass: C $10 wide (cautious PF 2.85/2.53/1.94; raw 7.97 was inflated by 6

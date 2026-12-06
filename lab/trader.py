@@ -509,11 +509,24 @@ class Run:
 
     # ------------------------------------------------------------------ D: IBS dip (shares)
     def ibs_now(self, t):
-        """(IBS, price, high, low) right now: today's range so far from intraday bars plus the latest trade."""
+        """(IBS, price, high, low) right now: today's regular-session range so far plus the latest trade.
+        Range: all-exchange (SIP) 5-minute bars up to 16 minutes ago (free plan limit) + IEX bars for the rest.
+        Pre-market bars are left out (the research used regular-hours highs and lows)."""
         price = self.b.latest_price(t)
-        bars = self.b.intraday_bars(t, self.today, "5Min")
-        hi = max([price] + ([float(bars.high.max())] if len(bars) else []))
-        lo = min([price] + ([float(bars.low.min())] if len(bars) else []))
+        open_ = pd.Timestamp(f"{self.today} 09:30", tz=NY)
+        frames = [self.b.intraday_bars(t, self.today, "5Min")]
+        try:
+            frames.append(self.b.intraday_bars(t, self.today, "5Min", feed="sip",
+                                               end=self.now() - pd.Timedelta(minutes=16)))
+        except BrokerError as e:
+            self.problem("low", f"D IBS {t}: all-exchange bars not available, IEX bars only", str(e)[:200])
+        highs, lows = [price], [price]
+        for b in frames:
+            b = b[b.ts >= open_] if len(b) else b
+            if len(b):
+                highs.append(float(b.high.max()))
+                lows.append(float(b.low.min()))
+        hi, lo = max(highs), min(lows)
         if hi - lo <= 0:
             raise Skip("no range today yet")
         return (price - lo) / (hi - lo), price, hi, lo

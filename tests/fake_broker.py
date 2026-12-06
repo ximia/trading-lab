@@ -258,7 +258,8 @@ class FakeAlpaca:
         self.orders_.append(o)
         return dict(o)
 
-    def intraday_bars(self, symbol, day, timeframe="30Min", feed="iex"):
+    def intraday_bars(self, symbol, day, timeframe="30Min", feed="iex", end=None):
+        self.calls.append(("bars", symbol, feed))
         rows = self.intraday.get(symbol, [])
         df = pd.DataFrame(rows, columns=["ts", "open", "high", "low", "close", "volume"])
         if len(df):

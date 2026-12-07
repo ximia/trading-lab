@@ -2,6 +2,14 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-07 (chat, Mon ~10:45 PT): flow-following idea (BACKLOG #20)
+- C asked about the account: equity $99,875.62, open P/L about -$102 (B's SPY 711/706 -$64, QQQ 634/629 -$76,
+  D breakout short 27 SPY +$38; short sold 8:30 AM PT at 720.43, C confirmed it is D's bot).
+- C wants to test "follow big option buys" from an Instagram reel (@4c_ema, Unusual Whales filters) on Unusual
+  Whales itself. Blocker: UW data needs a paid API key (7-day free trial, then $99+/mo); shell and Alpaca can't
+  stand in (no ask side, no past open interest). Added BACKLOG #20. Waiting on C to start the trial and add
+  UW_API_KEY as a repo secret. Nothing changed in rules or jobs.
+
 ## 2026-12-06 (chat, Sun): research-night winners built (C approved all three)
 - CW "Big Wide" (lab/config.py): C's classic signal, SPY/QQQ/IWM, $10-wide put spreads (same short put as C),
   $10,000 virtual, $950 cap, 3 open, tag cwps, from Dec 7.

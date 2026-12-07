@@ -1,7 +1,12 @@
 # Handoff: where the lab stands and what's next
 
-Last updated: 2026-12-06 (chat: CW, C2 take profit and D's IBS shares part built, all start Mon Dec 7).
+Last updated: 2026-12-07 (chat: BACKLOG #20 flow following, waiting on C's Unusual Whales API key).
 Update this file whenever the plan changes.
+
+- Dec 7 chat: C wants to test "follow big option buys" (Unusual Whales flow, BACKLOG #20). Next step is C's:
+  start UW's 7-day API trial and add the key as repo secret UW_API_KEY. Then: a GitHub workflow pulls past flow
+  alerts with the reel's filters (check on day 1 how far back they go), backtest with Alpaca option prices.
+  Cancel the trial before day 7 unless C wants to keep paying.
 
 ## Where things stand
 - Paper trading is live (Alpaca paper account, options level 3), each strategy on its own virtual bankroll.

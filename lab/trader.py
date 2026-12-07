@@ -338,7 +338,18 @@ class Run:
         exps = [e for e in exps if C.MIN_DTE <= (e - self.today).days <= C.MAX_DTE]
         if not exps:
             raise Skip(f"no {typ} expirations {C.MIN_DTE}-{C.MAX_DTE} days out")
-        exp_ = min(exps, key=lambda e: (abs((e - self.today).days - C.TARGET_DTE), e))
+        # Closest to TARGET_DTE first. A brand-new weekly can list only a few strikes (Dec 7: IWM Dec 21 had
+        # 260 and 267-270, so 267/262 failed): then try the next-closest expiration instead of skipping the trade.
+        # The first choice is unchanged, so C and CW still share the short put whenever the first choice works.
+        misses = []
+        for exp_ in sorted(exps, key=lambda e: (abs((e - self.today).days - C.TARGET_DTE), e)):
+            try:
+                return self._pick_in_expiration(snaps, exp_, typ, price, W)
+            except Skip as e:
+                misses.append(str(e))
+        raise Skip("; ".join(misses))
+
+    def _pick_in_expiration(self, snaps, exp_, typ, price, W):
         dte = (exp_ - self.today).days
         chain = {}
         for sym, snap in snaps.items():

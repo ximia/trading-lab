@@ -2,6 +2,19 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-07 (auditor, 1:47 PT)
+- Closes (Yahoo): SPY 721.14, QQQ 644.16, IWM 271.44, DIA 504.42, XLK 157.23, XLV 185.34, XLI 166.91. RSI(2):
+  6.34 / 12.40 / 7.82 / 11.27 / 14.02 / 76.50 / 14.26. All under their 200-day except XLV, so no classic signal:
+  C, C2, CW correctly did nothing. D dip signals on all 4; B holds SPY/QQQ to Wed. No A orders.
+- First day of the clock: every job ran (morning numbers, E x4, trader, D every 15 min) except one D check at
+  19:15 UTC (3 clock runs stuck in GitHub's queue).
+- Medium, fixed: D's IWM spread was skipped because IWM's new Dec 21 weekly lists only a few strikes (no 262).
+  The picker now tries the next-closest expiration in the 10-18 day window. Low, fixed: D Wild crashed at 9:30 ET
+  with no bars yet. 2 new tests, 57 pass.
+- Low, noted: DIA spread never filled (thin quotes); IBS decides ~35 min early (QQQ 0.19 then, 0.39 at the close;
+  2-year check still PF ~1.45, a bit weaker than at the close); E's first trade skipped (cost $301 vs $300 cap).
+- Ledger = Alpaca, no change. Next: weekly review watches DIA fills (C2) and wibs vs the lower expectation.
+
 ## 2026-12-07 (chat, Mon ~11:25 PT): skip bad days (BACKLOG #11 raised)
 - C (reel @teaguehib, posted today): check the economic calendar and skip low-probability days. This week (official
   calendars): FOMC Dec 8-9, decision Wed 11:00 AM PT, press conference 11:30 AM PT; CPI Thu Dec 10 5:30 AM PT.

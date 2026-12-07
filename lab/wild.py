@@ -34,7 +34,9 @@ def hour_blocks(bars, day):
     open_ = pd.Timestamp(f"{day} 09:30", tz=NY)
     b = bars[(bars.ts >= open_) & (bars.ts < open_ + pd.Timedelta(hours=6, minutes=30))]
     if b.empty:
-        return pd.DataFrame(columns=["ts", "open", "high", "low", "close"])
+        # typed empty frame: an untyped one crashed `blocks.ts + 1h <= now` at 9:30 ET (auditor, Dec 7)
+        return pd.DataFrame({"ts": pd.Series(dtype=f"datetime64[ns, {NY}]"),
+                             **{c: pd.Series(dtype=float) for c in ["open", "high", "low", "close"]}})
     k = ((b.ts - open_) // pd.Timedelta(hours=1)).astype(int)
     g = b.groupby(k)
     return pd.DataFrame({"ts": [open_ + pd.Timedelta(hours=int(i)) for i in g.open.first().index],

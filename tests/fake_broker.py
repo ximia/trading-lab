@@ -113,6 +113,8 @@ class FakeAlpaca:
                      (expiration_lte is None or d <= expiration_lte) and (expiration is None or d == expiration)
                 if ok:
                     for k in range(int(strike_gte), int(strike_lte) + 1):
+                        if (underlying, d, k) in getattr(self, "missing_strikes", ()):
+                            continue                          # sparse new weekly (IWM Dec 21, 2026)
                         sym = f"{underlying}{d:%y%m%d}{'P' if kind == 'put' else 'C'}{k * 1000:08d}"
                         out[sym] = {"latestQuote": self._quote(sym), "greeks": {"delta": round(self._delta(sym), 4)}}
             d += timedelta(days=1)

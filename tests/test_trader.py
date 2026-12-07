@@ -12,7 +12,7 @@ import pytest
 from lab import checks, config as C, ledger, trader
 from lab.broker import NotPaperError
 from lab.data import load_csv
-from lab.positions import spread_book
+from lab.positions import parse_occ, spread_book
 from lab.rsi2 import state, state_from_df
 from tests.fake_broker import FakeAlpaca, trend_closes
 
@@ -359,6 +359,33 @@ def test_hour_blocks_start_at_930():
     b = wild.hour_blocks(fake.intraday_bars("SPY", TODAY), TODAY)
     assert [f"{t:%H:%M}" for t in b.ts] == ["09:30", "10:30"]      # 11:30 bar still forming at 11:35
     assert b.high.iloc[0] == 701 and b.low.iloc[0] == 699 and b.close.iloc[1] == 702.5
+
+
+def test_missing_long_strike_falls_back_to_next_expiration():
+    """Dec 7: IWM's new Dec 21 weekly listed no 262 put, so D skipped a valid signal. Try the next expiration."""
+    first = dip_market()
+    run(first)
+    c1 = next(s for s in spread_book(first.orders(after=None))["open"] if s["tag"] == "bps")
+    exp1 = c1["expiration"]
+    k1 = parse_occ(next(l["symbol"] for l in c1["legs"] if l["net"] < 0))[3]
+    with open(ledger.PATH, "w", newline="") as f:              # fresh ledger for the second account
+        csv.writer(f).writerow(ledger.COLUMNS)
+    fake = dip_market()
+    fake.missing_strikes = {("SPY", exp1, int(k1) - 5)}       # C's long put missing in the first-choice expiration
+    r, probs = run(fake)
+    got = {s["tag"]: s for s in spread_book(fake.orders(after=None))["open"]}
+    assert "bps" in got and got["bps"]["expiration"] != exp1 and got["bps"]["width"] == 5
+    assert C.MIN_DTE <= (got["bps"]["expiration"] - TODAY).days <= C.MAX_DTE
+    assert got["cwps"]["expiration"] == exp1                  # CW's long ($10 lower) exists: first choice kept
+    assert [p for p in probs if p["severity"] in ("high", "medium")] == []
+
+
+def test_breakout_check_at_the_open_with_no_bars_does_not_crash():
+    fake = breakout_market(minutes_to_close=390)          # 9:30 ET: no bars yet (crashed on Dec 7)
+    fake.intraday["SPY"] = []
+    w, acted = wild_run(fake)
+    assert acted is False
+    assert not [c for c in fake.calls if isinstance(c, tuple) and c[0] == "bracket"]
 
 
 def test_breakout_entry_sizes_and_brackets():

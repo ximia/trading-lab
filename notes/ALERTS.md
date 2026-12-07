@@ -4,7 +4,7 @@ Written by lab/checks.py after every trader run that finds a problem. The AI wat
 this file: it fixes bugs (and logs them in AUDIT_LOG.md), and asks C about anything else.
 Severity: high = money or rules at risk; medium = records wrong or a step failed; low = note.
 
-## 2026-12-07 12:28 PT | trader live | 2 problems (worst: medium) | status: open
+## 2026-12-07 12:28 PT | trader live | 2 problems (worst: medium) | status: IWM fixed, DIA noted (auditor Dec 7, see AUDIT_LOG)
 
 - [medium] D IWM: entry signal but no contracts picked (no 262 strike for 2026-12-21)
 - [medium] wdip-DIA-20261207-open: no fill after all price steps; canceled (last limit -0.71)

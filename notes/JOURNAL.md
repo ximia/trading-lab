@@ -2,6 +2,14 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-07 (chat, Mon ~11:25 PT): skip bad days (BACKLOG #11 raised)
+- C (reel @teaguehib, posted today): check the economic calendar and skip low-probability days. This week (official
+  calendars): FOMC Dec 8-9, decision Wed 11:00 AM PT, press conference 11:30 AM PT; CPI Thu Dec 10 5:30 AM PT.
+- For the bots: BACKLOG #11 raised to priority 1 with a clear test (do trades opened/held around FOMC, CPI, jobs
+  days and holiday weeks do worse?). Next for the evening research. No rule changes.
+- For C's manual trading: tried to add a RED/YELLOW/GREEN "trade day" rating (rules of thumb) to the morning brief
+  task (trig_01KEEHN4n1bnjjgtkRfTyggD); the update was blocked by a permission check in this session. Waiting on C.
+
 ## 2026-12-07 (chat, Mon ~10:45 PT): flow-following idea (BACKLOG #20)
 - C asked about the account: equity $99,875.62, open P/L about -$102 (B's SPY 711/706 -$64, QQQ 634/629 -$76,
   D breakout short 27 SPY +$38; short sold 8:30 AM PT at 720.43, C confirmed it is D's bot).

@@ -7,6 +7,10 @@ Update this file whenever the plan changes.
   start UW's 7-day API trial and add the key as repo secret UW_API_KEY. Then: a GitHub workflow pulls past flow
   alerts with the reel's filters (check on day 1 how far back they go), backtest with Alpaca option prices.
   Cancel the trial before day 7 unless C wants to keep paying.
+- Dec 7 chat: C wants to skip bad trading days (economic calendar). BACKLOG #11 (big-event days) is now priority 1:
+  evening research should test it next. Morning brief "trade day" rating (RED/YELLOW/GREEN for C's manual trading,
+  also lists C2/CW/D/E positions and MES on NinjaTrader) was written but the task update was blocked by a
+  permission check: needs C to OK it or edit the task in the Claude app.
 
 ## Where things stand
 - Paper trading is live (Alpaca paper account, options level 3), each strategy on its own virtual bankroll.

@@ -2,6 +2,18 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-08 (auditor, 1:47 PT)
+- Closes (Yahoo): SPY 724.36, QQQ 649.73, IWM 270.49, DIA 507.52, XLK 159.55, XLV 185.10, XLI 166.77. No classic
+  signal (IWM RSI(2) 5.76 but under its 200-day), so C, C2, CW correctly did nothing. B holds to Wed, D dips to Thu.
+- Trades today: E opened QQQ Jan 22 2027 669/663 put debit at 3.51 ($351, cap $400). D breakout short 27 SPY stopped
+  out: -$99.53 (D virtual $4,895.77). IBS: no buys or sells. Everything matches Alpaca; every job ran from the clock.
+- Medium, fixed: the 2:05 PM data refresh never worked (Yahoo blocks GitHub with HTTP 429, job still showed green);
+  data/ stuck at Dec 4. Daily SPY/QQQ/IWM/DIA now fall back to Alpaca; VIX and intraday files still open.
+- Low, fixed: trader's virtual-account table showed D at $5,000 (spreads only, now labeled); E ledger row missing
+  the year. Low, open: GitHub's late overnight timer runs (harmless until phone alerts are set up). 60 tests pass.
+  Verified: tonight's 22:05 UTC refresh filled data/ through Dec 8 from Alpaca (closes = Yahoo).
+- Next: VIX and SPY 1h/15m files still stale (need another source); B's SPY/QQQ exits Wed (FOMC day).
+
 ## 2026-12-07 (evening research, 4:43 PT)
 - Market: S&P 500 -1.02% to 7,222.54, Nasdaq -1.49%, Dow -0.67%, Russell -1.7/-1.8%, VIX +7.5% to 23.29. Chips/AI
   sold off again (NVDA -5.7% to 130.87 after delaying its 10-Q over "material weaknesses"; MU -8%), TSLA -10.4% (ended

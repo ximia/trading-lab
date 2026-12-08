@@ -2,6 +2,25 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-07 (evening research, 4:43 PT)
+- Market: S&P 500 -1.02% to 7,222.54, Nasdaq -1.49%, Dow -0.67%, Russell -1.7/-1.8%, VIX +7.5% to 23.29. Chips/AI
+  sold off again (NVDA -5.7% to 130.87 after delaying its 10-Q over "material weaknesses"; MU -8%), TSLA -10.4% (ended
+  SpaceX merger talks), 10-yr 5.00%. Fed decision Wed 2 PM ET: 25 bp hike to 4.00-4.25% fully priced; CPI Thu
+  (consensus 0.0% m/m, core 0.2%); Broadcom + Adobe earnings this week. SPY 1.6% under its 200-day, QQQ 5.9% under.
+- E plan for Tue Dec 8: QQQ put debit, $400 cap, wrong above 677 (lower highs 726/701/696/676/675, under falling
+  20/50/200-day, gap-downs Dec 4 and 7). Same thesis as Friday's plan, which was skipped today: halfway price $301 vs
+  its $300 cap. Process note in E_LESSONS; E spread-shape proposal added (BACKLOG #22). No open E trades, nothing to close.
+- D: virtual $4,995.30. Breakout 1 trade -$4.70; dip spreads SPY 705/700 and QQQ 625/620 open (IWM skipped by the
+  strike bug the auditor fixed, DIA unfilled on thin quotes); IBS holds 3 QQQ and 9 IWM. Too early to judge any part
+  (needs 15+ trades each); nothing broken after today's two auditor fixes. Both dip spreads hold through FOMC and CPI.
+- Tested BACKLOG #11 big-event days (lab/event_days.py, results/2026-12-07-event-days.md): FAIL. Official FOMC/CPI/
+  jobs dates 2006-2026 (data/events/us_events.csv). 0 of 72 skip versions pass; the 6 candidates from 2007-18 all
+  failed on 2019-26. C and CW's event-day entries were their best option trades (C: PF 15.49 on 23 vs 1.40): no skip.
+  Weak lead only for B/D dips opened the day before an event (BACKLOG #21, priority 2). ~178 comparisons counted.
+  2 new tests, 59 pass.
+- Next session: re-check E if the QQQ trade opens (fill vs cap, entry price); after FOMC (Wed) and CPI (Thu) review
+  B/D spreads held through them; next backlog idea: #19 (earnings filter for stocks) or #18 (needs C's OK).
+
 ## 2026-12-07 (auditor, 1:47 PT)
 - Closes (Yahoo): SPY 721.14, QQQ 644.16, IWM 271.44, DIA 504.42, XLK 157.23, XLV 185.34, XLI 166.91. RSI(2):
   6.34 / 12.40 / 7.82 / 11.27 / 14.02 / 76.50 / 14.26. All under their 200-day except XLV, so no classic signal:

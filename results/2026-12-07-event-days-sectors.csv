@@ -1,0 +1,7 @@
+strat,version,n_all,pf_all,n_skipped,pf_skipped,pf_kept,lift
+classic,jobs eve+day,395,1.45,44,1.31,1.47,0.02
+classic,any eve,395,1.45,45,1.27,1.48,0.03
+loose,jobs eve+day,1333,1.11,109,0.97,1.13,0.02
+loose,any eve,1333,1.11,167,0.93,1.14,0.03
+wild,jobs eve+day,1533,1.21,124,0.97,1.25,0.04
+wild,any eve,1533,1.21,192,0.79,1.31,0.1

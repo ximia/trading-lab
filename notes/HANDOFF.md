@@ -1,7 +1,12 @@
 # Handoff: where the lab stands and what's next
 
-Last updated: 2026-12-07 (chat: BACKLOG #20 flow following, waiting on C's Unusual Whales API key).
+Last updated: 2026-12-07 (evening research: #11 big-event days FAIL; E plan Dec 8 QQQ put debit $400).
 Update this file whenever the plan changes.
+
+- Dec 7 evening research: BACKLOG #11 (skip big-event days) tested and FAILED (results/2026-12-07-event-days.md):
+  no skip rule for any bot; C/CW must NOT skip (their event-day entries were their best trades). Weak lead for B/D
+  dips only (#21, priority 2). New proposal for C: E spread shape on pricey tickers (#22). E plan for Tue Dec 8:
+  QQQ put debit, $400 cap, wrong above 677. Next evening idea: #19 (earnings filter) unless C picks another.
 
 - Dec 7 chat: C wants to test "follow big option buys" (Unusual Whales flow, BACKLOG #20). Next step is C's:
   start UW's 7-day API trial and add the key as repo secret UW_API_KEY. Then: a GitHub workflow pulls past flow

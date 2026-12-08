@@ -1,13 +1,13 @@
 {
- "for_date": "2026-12-07",
- "written": "2026-12-04T17:05:00-08:00",
+ "for_date": "2026-12-08",
+ "written": "2026-12-07T16:48:00-08:00",
  "ideas": [
   {
    "ticker": "QQQ",
    "structure": "put_debit",
-   "max_risk_usd": 300,
+   "max_risk_usd": 400,
    "invalidation": {"above": 677.0},
-   "thesis": "QQQ 654.41 is 4.5% under its 200-day (685.23), lower highs 726/701/696/676, Dec 4 gapped down and fell 2.6%, back under the 20-day (660); AI news bad (OpenAI revenue miss, NVDA 10-Q delay), Fed hike priced Wed. Targets 647 then 606. Wrong above 677 (Nov 19 high). $300 not $500: Fed Wed + CPI Thu."
+   "thesis": "QQQ 644.16: 5.9% under 200d (684.52), under falling 20d (659.17) and 50d (696.29); lower highs 726/701/696/676/675; gap-downs Dec 4 and 7. Chip selloff (NVDA 10-Q delay, -5.7%), 10y 5.00%, Fed hike Wed. Spread sits in the money: wins if QQQ stays under ~665. Target 606. $400: FOMC Wed, CPI Thu."
   }
  ],
  "close_ids": []

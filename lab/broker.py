@@ -188,8 +188,9 @@ class Alpaca:
         r = self._data(f"/v2/stocks/{symbol}/trades/latest", params={"feed": "iex"})
         return float(r["trade"]["p"])
 
-    def daily_bars(self, symbol, days=600):
-        """Split- and dividend-adjusted daily bars as a DataFrame in lab.data format.
+    def daily_bars(self, symbol, days=600, adjustment="all"):
+        """Daily bars as a DataFrame in lab.data format. adjustment="all" (default): split- and
+        dividend-adjusted; "split": split-adjusted only (like Yahoo's close column).
         SIP data (free plan allows it when it ends 15+ minutes ago); falls back to IEX."""
         end = datetime.now(timezone.utc) - timedelta(minutes=16)
         start = end - timedelta(days=days)
@@ -199,7 +200,7 @@ class Alpaca:
                 rows, token = [], None
                 for _ in range(20):
                     params = {"symbols": symbol, "timeframe": "1Day", "start": _iso(start), "end": _iso(end),
-                              "adjustment": "all", "feed": feed, "limit": 10000}
+                              "adjustment": adjustment, "feed": feed, "limit": 10000}
                     if token:
                         params["page_token"] = token
                     r = self._data("/v2/stocks/bars", params=params)

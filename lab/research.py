@@ -267,7 +267,7 @@ class Research:
             except Skip:
                 continue
             if 0 < nat * 100 <= cap:
-                label = f"{exp_:%b %d} {k_long:g}/{k_short:g} {typ}s"
+                label = f"{exp_:%b %d %Y} {k_long:g}/{k_short:g} {typ}s"
                 return {"legs": legs, "dte": dte, "label": label}
         raise Skip(f"no {typ} debit spread on {exp_} costs under ${cap:.0f}")
 

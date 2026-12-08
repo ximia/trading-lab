@@ -27,6 +27,8 @@ jobs:
       - name: Download and check the data
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}       # fallback data source (read-only data calls)
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: python -m lab.refresh
       - name: Save the data
         if: always()

@@ -319,6 +319,38 @@ def test_refresh_keeps_old_file_when_download_looks_wrong():
     assert list(load_csv("data/spy_daily.csv").columns[:7]) == list(full.columns[:7])
 
 
+def test_refresh_falls_back_to_alpaca_daily_when_yahoo_refuses(monkeypatch):
+    import shutil
+    from lab import refresh
+    from lab.broker import bars_to_frame
+    os.makedirs("data", exist_ok=True)
+    shutil.copy(REPO_SPY, "data/spy_daily.csv")
+    full = load_csv(REPO_SPY)
+
+    class FakeAlpaca:                     # Alpaca daily bars: stamped midnight New York, 'close' per adjustment
+        def daily_bars(self, symbol, days=600, adjustment="all"):
+            col = "close" if adjustment == "split" else "adjclose"
+            rows = [{"t": f"{d}T05:00:00Z", "o": o, "h": h, "l": l, "c": c, "v": v}
+                    for d, o, h, l, c, v in zip(full.day, full.open, full.high, full.low, full[col], full.volume)]
+            return bars_to_frame(rows, symbol)
+
+    def no_yahoo(*a):
+        raise RuntimeError("Yahoo SPY 1d: HTTP 429")
+    monkeypatch.setattr(refresh, "fetch_yahoo", no_yahoo)
+    got = refresh.fetch("SPY", "1d", 3660, alpaca=lambda s, d: refresh.fetch_alpaca_daily(s, d, FakeAlpaca()))
+    assert got.attrs["source"].startswith("Alpaca")
+    assert str(got.ts.iloc[-1].time()) == "09:30:00" and got.ts.iloc[-1] == full.ts.iloc[-1]
+    assert (got.close.values == full.close.values).all() and (got.adjclose.values == full.adjclose.values).all()
+    rows, probs = refresh.refresh([("SPY", "1d", 3660, "data/spy_daily.csv")], fetch=lambda *a: got, now=NIGHT)
+    assert rows[0][1] == "OK" and "Alpaca" in rows[0][2] and probs == []
+    assert list(load_csv("data/spy_daily.csv").columns[:7]) == list(full.columns[:7])
+    try:                                   # VIX and intraday files have no fallback: the Yahoo error stands
+        refresh.fetch("^VIX", "1d", 3660)
+        assert False
+    except RuntimeError as e:
+        assert "429" in str(e)
+
+
 def test_mode_switch_file_and_variable(monkeypatch):
     monkeypatch.delenv("TRADER_MODE", raising=False)
     assert trader.default_mode() == "dry-run"                 # no file

@@ -675,7 +675,10 @@ def virtual_accounts(book):
         closed = [x for x in book["closed"] if x["tag"] in tags]
         opn = [x for x in book["open"] if x["tag"] in tags]
         pnl = sum(x["pnl_usd"] for x in closed)
-        rows.append({"strategy": f"{s['key']} {s['name']}", "bankroll": s["bankroll"], "closed_trades": len(closed),
+        # D's share parts (breakout wbo, IBS wibs) are not in the spread book: its full account is in
+        # runs/wild_scoreboard.md, so say so instead of showing a spreads-only figure as D's whole account
+        label = f"{s['key']} {s['name']}" + (" (spreads only)" if s["key"] == "D" else "")
+        rows.append({"strategy": label, "bankroll": s["bankroll"], "closed_trades": len(closed),
                      "closed_pnl": round(pnl, 2), "value": round(s["bankroll"] + pnl, 2),
                      "open_spreads": len(opn), "open_risk": round(sum(x["risk_usd"] or 0 for x in opn), 2)})
     R = C.RESEARCH
@@ -723,7 +726,8 @@ def write_report(run, problems, repo="."):
     for r in virtual_accounts(run.book):
         md.append(f"| {r['strategy']} | ${r['bankroll']:,} | {r['closed_trades']} | ${r['closed_pnl']:,.2f} | "
                   f"${r['value']:,.2f} | {r['open_spreads']} | ${r['open_risk']:,.0f} |")
-    md += ["", "## Self-checks", ""]
+    md += ["", "D Wild's share trades (breakout, IBS) are scored in runs/wild_scoreboard.md.",
+           "", "## Self-checks", ""]
     md += [f"- **{p['severity']}**: {p['what']}" + (f" ({p['evidence']})" if p["evidence"] else "")
            for p in problems] or ["All checks passed."]
     text = "\n".join(md) + "\n"

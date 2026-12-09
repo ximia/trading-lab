@@ -2,6 +2,14 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-09 (close check backup, 12:38 PT)
+- Script trader closed B's QQQ 634/629 (1.76 debit, -$75) but B's SPY 711/706 close went unfilled up to 1.70 and was
+  canceled at 12:27 PT. Backup closed it at mid 1.50 debit at 12:42 PT (id lps-SPY-20261209-close-r3), -$60.
+  B Loose is now flat, virtual $4,865. No entries: classic RSI(2) SPY 15.7, QQQ 26.0, IWM 4.0, all under the 200-day;
+  loose SPY 15.7 < 25 but no same-day re-entry on an exit day. C Big flat, $5,000. No A or orb orders found.
+- Next: auditor should look at why the script's close step gave up while the spread filled at mid 15 min later
+  (a 1-minute wait at natural may be too short on a Fed day).
+
 ## 2026-12-08 (evening research, 4:43 PT)
 - Market: S&P 500 +0.48% to 7,257.08, Nasdaq +0.84%, Dow +0.63%, Russell -0.32%, VIX ~21.8 (-6%). Software rebound
   (MSFT +4.0%, Okta/SailPoint ~+10%); chips weak (NVDA -0.8% to 129.86, 5th down day: NT 10-Q, DOJ GPU-diversion case,

@@ -7,6 +7,7 @@ Same rules as the Claude close-check task (see lab/config.py and README.md):
      or the options expire within 2 trading days. Exact legs and quantity that strategy opened.
   4. Entries (C, C2, B, D; tickers in TICKER_ORDER): open spreads within each strategy's limits.
   5. Fills: limit at mid -> halfway to natural -> natural -> cancel. Quotes re-checked each step.
+     Closing orders get up to EXIT_EXTRA_TRIES more re-quoted tries at natural before they are canceled.
      Entries skip instead of a step that would break a risk limit or turn a credit into a debit.
   6. First-hour breakout (orb-) clean-up, ledger rows, self-checks, report, phone alert.
 
@@ -35,6 +36,12 @@ from lab.positions import base_id, leg_nets, legs_text, parse_occ, spread_book, 
 from lab.rsi2 import _ncdf, bs_call, bs_put, state_from_df
 
 NY, PT = "America/New_York", "America/Los_Angeles"
+
+# Closing orders (a rule says the spread must go today) do not give up after the normal fill steps: they keep
+# re-quoting at natural. Dec 9 (Fed day): B's SPY close chased a fast market for 4 minutes, was canceled with
+# 32 minutes left and only the Claude backup closed it. Execution only: no signal, strike, size or exit rule changes.
+EXIT_EXTRA_TRIES = 4          # extra tries at the re-quoted natural price, each waiting like the natural step
+EXIT_EXTRA_MIN_LEFT = 8       # no extra try with fewer minutes than this before the close
 
 
 class Skip(Exception):
@@ -407,8 +414,13 @@ class Run:
                     "risk": f"${risk_num:.0f}" if risk_num is not None else "", "risk_num": risk_num}
 
         order, last_lim, risk_num = None, None, None
-        for i, (step, wait) in enumerate(C.FILL_STEPS):
+        steps = list(C.FILL_STEPS)
+        if risk_fn is None:                                  # closing order: keep trying at natural
+            steps += [("natural", C.FILL_STEPS[-1][1])] * EXIT_EXTRA_TRIES
+        for i, (step, wait) in enumerate(steps):
             if self.minutes_left() < (C.LAST_ORDER_MIN if order is None else 1):
+                break
+            if i >= len(C.FILL_STEPS) and self.minutes_left() < EXIT_EXTRA_MIN_LEFT:
                 break
             try:
                 mid, nat = spread_prices(legs, self.b.option_quotes(syms))
@@ -431,6 +443,8 @@ class Run:
             try:
                 if order is None:
                     order = self.b.submit_mleg(cid, legs, lim, qty)
+                elif i >= len(C.FILL_STEPS) and lim == last_lim:
+                    pass                                     # extra try, natural unchanged: keep the order working
                 else:
                     order = self.b.replace(order["id"], lim, f"{cid}-r{i}")
             except BrokerError as e:

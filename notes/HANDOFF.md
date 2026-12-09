@@ -3,6 +3,10 @@
 Last updated: 2026-12-08 (evening research: #19 earnings filter FAIL; no new E trade for Dec 9).
 Update this file whenever the plan changes.
 
+- Dec 9 auditor: the script trader gave up on B's SPY exit (fast post-Fed market); the 12:38 PM Claude close check
+  closed it. Fixed: closing orders now keep retrying at natural. Keep the 12:38 backup ON until a live exit has
+  needed and used the extra tries (AUDIT_LOG Dec 9).
+
 - Dec 8 evening research: BACKLOG #19 (earnings filter for C's rules on single stocks) tested and FAILED
   (results/2026-12-08-earnings-filter.md): stocks stay out of C's rules. E holds QQQ Jan 22 669/663 put debit (opened
   Dec 8, $351); no new E idea for Wed Dec 9 (Fed day). Next evening idea: #18 if C OKs it, else #8 or #9.

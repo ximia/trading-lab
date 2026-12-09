@@ -4,7 +4,7 @@ Written by lab/checks.py after every trader run that finds a problem. The AI wat
 this file: it fixes bugs (and logs them in AUDIT_LOG.md), and asks C about anything else.
 Severity: high = money or rules at risk; medium = records wrong or a step failed; low = note.
 
-## 2026-12-09 12:27 PT | trader live | 2 problems (worst: high) | status: open
+## 2026-12-09 12:27 PT | trader live | 2 problems (worst: high) | status: fixed (B SPY closed by the 12:38 backup at 12:42 PT; exits now retry at natural, auditor Dec 9, see AUDIT_LOG)
 
 - [high] B lps SPY: rules say close (exit signal or no rule position) but it is still open
 - [medium] lps-SPY-20261209-close: no fill after all price steps; canceled (last limit +1.70)

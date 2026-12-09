@@ -2,6 +2,18 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-09 (auditor, 1:47 PT)
+- Closes (Yahoo): SPY 724.75, QQQ 653.69, IWM 272.44, DIA 507.60, XLK 160.87, XLV 183.81, XLI 168.58. Fed day: stocks
+  fell after 2 PM ET, then rallied in the last 30 minutes. No classic signal anywhere, so C, C2, CW correctly did nothing.
+- B closed both spreads on its exit day: QQQ -$75 (script), SPY -$60 (the 12:38 Claude backup; the script had given
+  up). B flat, $4,865. D breakout short 21 SPY -$76.18 (D $4,819.59). Ledger = Alpaca; no ledger changes.
+- Medium, fixed: the script trader canceled a rule exit after 4 minutes with 32 minutes left. Closing orders now get
+  up to 4 more re-quoted tries at natural (entries unchanged). 2 new tests, 65 pass.
+- Low, open: IBS at the close was QQQ 0.88 / IWM 0.82 (sell level 0.8) vs 0.07 / 0.13 at the run, so the research's
+  close rule would have sold both today. Alpaca's option position marks are stale (E shows $0.04 for a ~$2.92 spread).
+- Next: watch the first live exit that needs the extra tries (D's SPY/QQQ dip spreads exit Thu, CPI day); keep the
+  12:38 backup on until then.
+
 ## 2026-12-09 (close check backup, 12:38 PT)
 - Script trader closed B's QQQ 634/629 (1.76 debit, -$75) but B's SPY 711/706 close went unfilled up to 1.70 and was
   canceled at 12:27 PT. Backup closed it at mid 1.50 debit at 12:42 PT (id lps-SPY-20261209-close-r3), -$60.

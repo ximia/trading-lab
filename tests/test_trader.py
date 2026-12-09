@@ -231,6 +231,37 @@ def test_close_uses_exact_quantity_not_close_position():
     assert pos == {s: (1, "short"), l: (1, "long")}
 
 
+def _no_fill_until(fake, seconds, part):
+    """Orders whose id contains `part` find no fill until `seconds` into the run (a fast market, like Dec 9)."""
+    orig = fake._try_fill
+    fake._try_fill = lambda o: None if (part in o["client_order_id"] and fake.elapsed < seconds) else orig(o)
+
+
+def test_exit_keeps_trying_at_natural_after_the_normal_steps():
+    # Dec 9: B's SPY close went unfilled through mid/halfway/natural and was canceled with 32 minutes left
+    fake = exit_market()
+    legs, s, l = put_spread_legs(date(2026, 12, 23), 700, 695)
+    fake.add_filled("bps-SPY-20261210-open", legs, -1.20, "2026-12-10", {s: 3.40, l: 2.20})
+    _no_fill_until(fake, 55, "close")                   # normal steps end at ~40 s in the tests
+    r, probs = run(fake)
+    assert spread_book(fake.orders(after=None))["open"] == []
+    close = next(o for o in fake.orders_ if o["status"] == "filled" and "close" in o["client_order_id"])
+    # filled during the extra tries (after the normal three steps), never canceled
+    assert pd.Timestamp(close["filled_at"]) >= fake.t0 + pd.Timedelta(seconds=55)
+    assert not [c for c in fake.calls if isinstance(c, tuple) and c[0] == "cancel" and "close" in c[1]]
+    assert [p for p in probs if p["severity"] in ("high", "medium")] == []
+
+
+def test_entries_still_stop_after_the_normal_steps():
+    fake = dip_market()
+    _no_fill_until(fake, 10 ** 6, "open")
+    run(fake)
+    tries = [c for c in fake.calls if isinstance(c, tuple) and c[0] in ("submit", "replace")
+             and c[1].startswith("bps-SPY-20261214-open")]
+    assert len(tries) == len(C.FILL_STEPS)              # mid, halfway, natural, then cancel: no extra tries
+    assert fake.open_orders() == []
+
+
 # ---------------------------------------------------------------------- checks
 def test_checks_catch_leftovers_and_position_mismatch():
     fake = dip_market()

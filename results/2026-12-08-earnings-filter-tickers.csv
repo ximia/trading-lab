@@ -1,0 +1,8 @@
+ticker,all_n,all_double_pf,kept_n,kept_double_pf,kept_double_total,skipped_n,skipped_double_total
+AAPL,24,1.18,23,1.03,19,1,110
+MSFT,18,1.12,15,1.96,193,3,-142
+NVDA,29,1.47,24,1.4,297,5,121
+AMZN,30,1.43,28,1.47,285,2,-17
+GOOGL,25,0.49,24,0.49,-618,1,-4
+META,19,0.88,17,1.72,234,2,-317
+TSLA,20,0.81,14,0.42,-516,6,351

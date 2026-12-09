@@ -2,6 +2,27 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-08 (evening research, 4:43 PT)
+- Market: S&P 500 +0.48% to 7,257.08, Nasdaq +0.84%, Dow +0.63%, Russell -0.32%, VIX ~21.8 (-6%). Software rebound
+  (MSFT +4.0%, Okta/SailPoint ~+10%); chips weak (NVDA -0.8% to 129.86, 5th down day: NT 10-Q, DOJ GPU-diversion case,
+  Huang at House Intel Thu). 10-yr ~5.00%. Wed: Fed decision 2 PM ET (25 bp hike to 4.00-4.25% ~93-95% priced, new
+  dots, presser 2:30), Broadcom + Adobe after the close; Thu: CPI + claims 8:30 ET, Costco after the close.
+  SPY 1.2% under its 200-day (hammer today), QQQ 5.1% under, IWM 3.1% under: still a downtrend under the 200-day.
+- E: open QQQ Jan 22 669/663 put debit (paid 3.51, mid 3.07 at the close, -$44): thesis intact (under falling
+  20/50/200-day, 677 invalidation 4.2% away), keep. No new idea for Wed (plans/E.json empty): Fed decision lands
+  after E's entry time and nothing lined up on news + trend + levels (notes/E_LESSONS.md). Nothing to close.
+- D: virtual $4,895.77. Breakout 2 trades, 0 wins, -$104.23 (stopped out today, -$99.53). Dip spreads SPY 705/700 and
+  QQQ 625/620 open (exit Thu), IBS 3 QQQ (+~$16) and 9 IWM (-~$8) open, day 2 of 5. No part near 15 trades, nothing
+  broken (today's fixes were the auditor's). No rule-change proposal.
+- Tested BACKLOG #19 (earnings filter for C's rules on 7 mega caps): FAIL (results/2026-12-08-earnings-filter.md).
+  Earnings dates from SEC EDGAR 8-K Item 2.02 (data/events/earnings.csv, lab/earnings.py). 0 of 8 versions pass:
+  main kept PF 0.98 at doubled costs (no filter 1.00), best window 1.08, exit-before-earnings 0.94. On older shares
+  (2016-23) earnings-window trades did better. ~60 numbers looked at. New: lab/earnings.py, lab/earnings_filter.py,
+  3 tests (63 pass).
+- Next session: if C OKs #18 (patient orders) test it on a clone; otherwise #8 overnight hold (shares, cheap) or #9
+  (opening-range breakout + VWAP, for D's everyday goal #17). Watch the Fed (Wed 2 PM ET) and CPI (Thu): B's spreads
+  exit Wed, D's dip spreads exit Thu; E's QQQ thesis gets its first real test.
+
 ## 2026-12-08 (auditor, 1:47 PT)
 - Closes (Yahoo): SPY 724.36, QQQ 649.73, IWM 270.49, DIA 507.52, XLK 159.55, XLV 185.10, XLI 166.77. No classic
   signal (IWM RSI(2) 5.76 but under its 200-day), so C, C2, CW correctly did nothing. B holds to Wed, D dips to Thu.

@@ -1,7 +1,11 @@
 # Handoff: where the lab stands and what's next
 
-Last updated: 2026-12-07 (evening research: #11 big-event days FAIL; E plan Dec 8 QQQ put debit $400).
+Last updated: 2026-12-08 (evening research: #19 earnings filter FAIL; no new E trade for Dec 9).
 Update this file whenever the plan changes.
+
+- Dec 8 evening research: BACKLOG #19 (earnings filter for C's rules on single stocks) tested and FAILED
+  (results/2026-12-08-earnings-filter.md): stocks stay out of C's rules. E holds QQQ Jan 22 669/663 put debit (opened
+  Dec 8, $351); no new E idea for Wed Dec 9 (Fed day). Next evening idea: #18 if C OKs it, else #8 or #9.
 
 - Dec 7 evening research: BACKLOG #11 (skip big-event days) tested and FAILED (results/2026-12-07-event-days.md):
   no skip rule for any bot; C/CW must NOT skip (their event-day entries were their best trades). Weak lead for B/D

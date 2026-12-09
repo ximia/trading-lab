@@ -1,11 +1,11 @@
 # Strategy D (Wild) scoreboard, 2026-12-09
 
-Virtual account: $4,895.77 (started at $5,000). Closed P/L today: $0.00.
+Virtual account: $4,819.59 (started at $5,000). Closed P/L today: $-76.18.
 
 | Part | Trades | Wins | P/L | Avg trade | Profit factor | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | dip | 0 | 0 | $0.00 | $0.00 | - | learning (<15 trades) |
-| breakout | 2 | 0 | $-104.23 | $-52.12 | 0.00 | learning (<15 trades) |
+| breakout | 3 | 0 | $-180.41 | $-60.14 | 0.00 | learning (<15 trades) |
 | ibs | 0 | 0 | $0.00 | $0.00 | - | learning (<15 trades) |
 
 Rules: a part is benched after 15+ trades with profit factor under 0.9; D stops for the day after losing $250, and stops until C says go under $4,000. Paper trading only.

@@ -2,6 +2,15 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-10 (chat, 11:50 PT)
+- C shared a reel (@nickafischer): Python bot on Alpaca trading QQQ options off 1-min candles, 9/21/50 EMA + VWAP
+  crossover entries, exits first (stop, trailing stop, profit lock, daily loss limit), paper for months first.
+  Claude's read: process is sound and matches the lab; the entry is a common signal that whipsaws in chop; the
+  reel's +$5,132 / 92% win rate has no dates, size, trade count or drawdown, so it is not evidence.
+- C wants it tested: added BACKLOG #24 (priority 2). No rules, jobs or code changed.
+- Next: evening research can pick #24 after #18/#9 (or sooner if C bumps it). Backtest first; a paper bot only if it
+  passes and C approves.
+
 ## 2026-12-09 (evening research, 4:43 PT)
 - Market: S&P 500 7,258.07 (+0.01%), Nasdaq 24,063.38 (+0.16%), Dow -0.01%, Russell 2000 +0.68%, VIX 20.57 (-5.8%),
   10-yr ~4.94-4.96% (down ~5-7 bp). Fed hiked 25 bp to 4.00-4.25% with dots for 2 more hikes in 2027 (median 4.6%):

@@ -4,8 +4,9 @@ Last updated: 2026-12-10 (chat: new idea BACKLOG #24, EMA/VWAP QQQ scalper, C wa
 Update this file whenever the plan changes.
 
 - Dec 10 chat: C wants the @nickafischer reel strategy tested (QQQ 1-min, 9/21/50 EMA + VWAP crossover, buys a
-  call/put; stop, trailing stop, profit lock, daily loss limit). Added as BACKLOG #24, priority 2: backtest on 1-min
-  QQQ bars + real option prices with doubled costs before any paper bot (C approves a switch-on). Nothing else changed.
+  call/put; stop, trailing stop, profit lock, daily loss limit). Added as BACKLOG #24, PRIORITY 1 (C, 11:57 AM PT):
+  TONIGHT's evening research tests #24 first, ahead of #18/#9. Backtest on 1-min QQQ bars + real option prices with
+  doubled costs before any paper bot (C approves a switch-on). Nothing else changed.
 
 - Dec 9 evening research: BACKLOG #8 (overnight hold: buy the close after a down day, sell the next open) PASSED on
   shares at doubled cost on all 4 ETFs, unseen 2017-26 (results/2026-12-09-overnight.md), but the edge is thin

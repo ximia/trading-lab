@@ -2,6 +2,18 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-10 (auditor, 1:47 PT)
+- CPI day, S&P -2.9%. Closes (Yahoo): SPY 703.50, QQQ 632.60, IWM 264.13, DIA 491.58, XLK 154.20, XLV 179.64,
+  XLI 162.46. Signals at the close = the trader's calls (no flips). Ledger = Alpaca fills; no ledger changes.
+- B opened SPY Dec 23 685/680 (0.92, $408) and QQQ Dec 24 613/608 (1.12, $388). D closed its dip spreads on exit
+  day: SPY -$137, QQQ -$51 (both filled in 1 step, so the new exit retries are still untested live: keep the
+  12:38 backup on). D breakout short 19 SPY +$113.86 (first win). IBS held QQQ/IWM (day 3 of 5). E holds (+19%).
+- Low: C2's first-ever signal (XLV) got no trade. The 0.30-delta strike (176/171) had open interest 8/11 and no bid
+  on the 171, so natural was 0.38 credit = $462 risk, over the $450 cap. Rules followed; liquidity is the issue.
+- Research: #8 overnight hold re-checked: method sound, data/ opens = Yahoo; extra tickers XLK PF 1.28, XLI 1.44,
+  XLV 0.88 (2 years, doubled cost). Holds on the 4 index ETFs, not universal.
+- Next: weekly review counts C2 signals vs fills per ticker (XLV/XLI thin strikes) and re-checks #8.
+
 ## 2026-12-10 (chat, 11:50 PT)
 - C shared a reel (@nickafischer): Python bot on Alpaca trading QQQ options off 1-min candles, 9/21/50 EMA + VWAP
   crossover entries, exits first (stop, trailing stop, profit lock, daily loss limit), paper for months first.

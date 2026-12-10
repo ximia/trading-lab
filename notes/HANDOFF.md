@@ -1,7 +1,13 @@
 # Handoff: where the lab stands and what's next
 
-Last updated: 2026-12-08 (evening research: #19 earnings filter FAIL; no new E trade for Dec 9).
+Last updated: 2026-12-09 (evening research: #8 overnight hold PASS on shares, candidate; no new E trade for Dec 10).
 Update this file whenever the plan changes.
+
+- Dec 9 evening research: BACKLOG #8 (overnight hold: buy the close after a down day, sell the next open) PASSED on
+  shares at doubled cost on all 4 ETFs, unseen 2017-26 (results/2026-12-09-overnight.md), but the edge is thin
+  (~$1 a night on $2,500, break-even near 0.05% per round trip). Candidate only: the auditor and Saturday's weekly
+  review re-check it; then C decides on BACKLOG #23 (a D overnight part). No rules or jobs changed. E keeps its QQQ
+  put debit; no new E idea for Thu Dec 10 (CPI day). Next evening idea: #18 if C OKs it, else #9.
 
 - Dec 9 auditor: the script trader gave up on B's SPY exit (fast post-Fed market); the 12:38 PM Claude close check
   closed it. Fixed: closing orders now keep retrying at natural. Keep the 12:38 backup ON until a live exit has

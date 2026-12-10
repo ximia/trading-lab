@@ -2,6 +2,30 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-09 (evening research, 4:43 PT)
+- Market: S&P 500 7,258.07 (+0.01%), Nasdaq 24,063.38 (+0.16%), Dow -0.01%, Russell 2000 +0.68%, VIX 20.57 (-5.8%),
+  10-yr ~4.94-4.96% (down ~5-7 bp). Fed hiked 25 bp to 4.00-4.25% with dots for 2 more hikes in 2027 (median 4.6%):
+  S&P/Nasdaq fell ~1.4-1.5% after 2 PM ET, then recovered during Chair Warsh's presser. MU +11.1% (buyback), NVDA
+  +2.3% (132.82), MSFT -4.0% (457.89), TSLA -4.3% (349.02, RSI(2) 1.3). After the close: AVGO beat and guided Q1
+  $38.7B vs $36.98B (+2.85% after hours); ADBE's FY27 outlook below consensus; NVDA filed its late 10-Q (material
+  weaknesses). Thu: CPI 8:30 ET (~3.7% y/y expected; core 0.2-0.3% m/m by source), jobless claims, 30-yr auction.
+  SPY 1.1% under its 200-day (733.05), QQQ 4.6% under (685.01), IWM 2.5% under (279.30): still under, trend stalled.
+- E: open QQQ Jan 22 2027 669/663 put debit (paid 3.51, mid ~2.92 at 4:14 PM ET, -$59): thesis intact (QQQ 653.69
+  under its 20/50/200-day, lower highs, 677 invalidation 3.6% away). Keep, nothing in close_ids. No new idea for Thu
+  Dec 10 (plans/E.json empty): CPI lands before E's entry but after this plan; the bear charts sit on support (MSFT
+  446, TSLA 338-349, NVDA 124.30 low) and AAPL's bull chart has no news. Process note in notes/E_LESSONS.md.
+- D: virtual $4,819.59. Breakout 3 trades, 0 wins, -$180.41 (all shorts; today's entered 2:30 PM ET, 30 min after the
+  Fed statement, flattened -$76.18). Dip spreads SPY 705/700 (mid ~0.86 vs 0.86 credit, ~$0) and QQQ 625/620 (~0.74
+  vs 1.20, ~+$46, wide quotes) exit Thu. IBS QQQ 3 (+$34) and IWM 9 (+$10) open, day 2 of 5. No part near 15 trades;
+  nothing broken. New proposal for D: overnight part (BACKLOG #23, from #8 below), waits on weekly review + C.
+- Tested BACKLOG #8 overnight hold (lab/overnight.py, results/2026-12-09-overnight.md): PASS on shares, thin edge.
+  6 versions; "after a down day" chosen on 2007-16 (tie with IBS < 0.5); unseen 2017-26 at doubled cost PF SPY 1.17,
+  QQQ 1.17, IWM 1.16, DIA 1.11; every nearby version profitable; 34/40 ticker-years profitable (2022 flat/down).
+  Deciding at 3:30 PM ET agrees 92-93% with the same result. Thin: break-even near 0.05% per round trip, ~$1 a night
+  on $2,500. ~160 numbers looked at. Candidate only until the auditor and Saturday review re-check. 2 tests, 67 pass.
+- Next session: after CPI, check D's SPY/QQQ dip exits (first live use of the new exit retries) and E's QQQ trade vs
+  its 20-day (656.64). Next backlog idea: #18 if C OKs it, else #9 (opening-range breakout + VWAP, for #17).
+
 ## 2026-12-09 (auditor, 1:47 PT)
 - Closes (Yahoo): SPY 724.75, QQQ 653.69, IWM 272.44, DIA 507.60, XLK 160.87, XLV 183.81, XLI 168.58. Fed day: stocks
   fell after 2 PM ET, then rallied in the last 30 minutes. No classic signal anywhere, so C, C2, CW correctly did nothing.

@@ -5,6 +5,19 @@ and one lesson for the next plan. Read this before writing plans/E.json.
 
 (No closed E trades yet. E started Monday, Dec 7, 2026.)
 
+## 2026-12-09 (process note: no trade closed; Fed day)
+- Open QQQ Jan 22 2027 669/663 put debit (paid 3.51): quote mid ~2.92 at 4:14 PM ET (-$59; quotes wide, 669 put
+  28.06/30.49, 663 put 24.84/27.87). QQQ fell to 641.40 after the Fed's hawkish 2027 dots, then rallied to close
+  653.69 (+0.61%, 88% of the day's range). Thesis still intact: under its 20-day (656.64), 50-day (692.87) and
+  200-day (685.01); lower highs 701/696/676/675; 677 invalidation 3.6% away. Keep. Watch: a close over the 20-day
+  plus chip strength (AVGO +2.85% after hours on its beat) would be the first crack.
+- No new E idea for Thu Dec 10: CPI comes out at 8:30 ET, before E's ~10:10 ET entry but after this plan, so the
+  plan can't see it. The market shrugged off the hawkish Fed (S&P flat, VIX -5.8%, 10-yr down), so the downtrend
+  stalled. The clean bear charts sit on support (MSFT 457.89 vs 446 = 200-day + Dec 4 low; TSLA 349 in its 338-349
+  floor at RSI(2) 1.3; NVDA near its 124.30 low with new 10-Q news after hours); AAPL's bull chart has no news.
+- Pattern so far: 2 plans in a row with no new idea, both event days (Fed Wed, CPI Thu). Fine while E holds one bear
+  trade, but the weekly review should check whether E is too picky once the event week is over.
+
 ## 2026-12-08 (process note: no trade closed; first E trade opened)
 - Opened: QQQ Jan 22 2027 669/663 put debit at 3.51 ($351, halfway price, cap $400): the $50-100 room from Dec 7 worked.
   $6 wide, cost 58% of the width: max gain $249 vs $351 risk. Take profit (+50%) needs the spread at ~5.27, i.e.

@@ -5,6 +5,7 @@ recent highs/lows, swing points, RSI(2)/RSI(14), ATR(14) and simple candlestick 
 
     python -m lab.structure bars/SPY.csv bars/QQQ.csv ...      # one table per ticker + a summary table
 """
+import os
 import sys
 
 import numpy as np
@@ -87,6 +88,8 @@ def snapshot(df):
 
 def report(path, bars=5):
     df = load_csv(path)
+    if "symbol" not in df.columns:          # data/<ticker>_daily.csv (Alpaca refresh) has no symbol column
+        df["symbol"] = os.path.basename(path).split("_")[0].split(".")[0].upper()
     s = snapshot(df)
     hs, ls = swings(df)
     out = [f"## {s['ticker']} {s['day']}: close {s['close']:.2f} ({s['chg%']:+.2f}% day, {s['chg5d%']:+.2f}% 5d)",

@@ -1,6 +1,14 @@
 {
- "for_date": "2026-12-10",
- "written": "2026-12-09T16:55:00-08:00",
- "ideas": [],
+ "for_date": "2026-12-11",
+ "written": "2026-12-10T17:25:00-08:00",
+ "ideas": [
+  {
+   "ticker": "MSFT",
+   "structure": "put_debit",
+   "max_risk_usd": 400,
+   "invalidation": {"above": 458.0},
+   "thesis": "MSFT 441.60 (-3.56%, close at 3% of range): broke under its 200-day (448.44) and the Dec 4 low (446.13); 20-day 486.24 falling 6%/10d, 50-day 512.50; Dec 8 bounce failed at 477.83; -21% off 559.15. News: Outlook outage cuts M365 cloud growth 1-2 pts (Dec 2), EU DMA gatekeeper (Dec 8), AI-funding scare + hawkish Fed (Dec 10). Wrong above 458 (Dec 9 close). Earnings ~late Jan, after the 10-days-left exit."
+  }
+ ],
  "close_ids": []
 }

@@ -5,6 +5,22 @@ and one lesson for the next plan. Read this before writing plans/E.json.
 
 (No closed E trades yet. E started Monday, Dec 7, 2026.)
 
+## 2026-12-10 (process note: no trade closed; CPI day, S&P -2.9%)
+- Open QQQ Jan 22 2027 669/663 put debit (paid 3.51): closing quote mid ~4.19 (669 put 44.30/45.07, 663 put
+  40.03/40.96) = +19%, about +$68. QQQ fell 3.2% to 632.60 (close at 4% of the day's range), now $31 under the 663
+  short strike, yet the $6 spread is worth only ~4.19: with 43 days left the deep in-the-money legs still carry time
+  value, so the +50% exit (5.27) needs either more downside or time. Thesis intact (under 20/50/200-day, 677
+  invalidation 7% away). Keep. This is the #22 shape problem showing up on a WINNING trade: a narrow in-the-money
+  spread caps the gain even when the call is right.
+- Plan for Fri Dec 11: one new idea, MSFT put debit ($400, wrong above 458). Unlike Dec 8/9 the three parts agree:
+  news (company-specific: Outlook-outage hit to M365 growth, EU gatekeeper; plus the AI-funding scare and the Fed),
+  trend (under all three averages, 20-day falling fast) and level (closed under the 200-day AND the Dec 4 low).
+  Not chosen: SPY/IWM (mid-range, B and D are already long the bounce), NVDA/GOOGL/TSLA (sitting on 52-week or
+  multi-month lows after -7% to -18% weeks), AAPL/AMZN (on support, above or at the 200-day), META (mixed: relative
+  strength but two bearish candles). Risk to watch: everything closed at its low with RSI(2) under 20, so a sharp
+  1-3 day bounce is likely; the 458 invalidation and the -50% stop handle that, and both open E trades are now bets
+  on the same tech-down story.
+
 ## 2026-12-09 (process note: no trade closed; Fed day)
 - Open QQQ Jan 22 2027 669/663 put debit (paid 3.51): quote mid ~2.92 at 4:14 PM ET (-$59; quotes wide, 669 put
   28.06/30.49, 663 put 24.84/27.87). QQQ fell to 641.40 after the Fed's hawkish 2027 dots, then rallied to close

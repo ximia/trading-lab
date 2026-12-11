@@ -99,3 +99,4 @@ def test_contract_symbols():
     assert sc.contract(d, -1, 497.4, "weekly") == "QQQ250314P00497000"   # first Friday 5+ days out
     assert sc.contract(d, -1, 497.4, "weekly", thursday=True) == "QQQ250313P00497000"
     assert len(sc.versions()) == 24
+

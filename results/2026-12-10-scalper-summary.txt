@@ -1,0 +1,52 @@
+versions tried: 24 option versions x 3 cost levels; share checks: 5 tests
+signals: 7941 over 706 days
+picked on older (doubled cost): 0dte stop25 lock50 trail25: PF 0.805, n 1309, avg $-5.84
+  unseen none: n 1463, win 0.311, PF 0.979, avg $-0.61, total $-887.0, max DD $-4727.25
+  unseen real: n 1463, win 0.311, PF 0.867, avg $-4.16, total $-6089.1, max DD $-7564.86
+  unseen doubled: n 1463, win 0.311, PF 0.77, avg $-7.72, total $-11291.07, max DD $-11396.31
+  nearby versions profitable on unseen (doubled): 0 of 5
+VERDICT: FAIL
+picked version by half-year (doubled cost):
+               n  win_rate     pf    avg    total
+  half                                           
+  2024-H1  341.0     0.290  0.970  -0.68  -231.44
+  2024-H2  498.0     0.293  0.805  -5.33 -2653.45
+  2025-H1  470.0     0.285  0.731 -10.13 -4761.88
+  2025-H2  506.0     0.314  0.936  -1.63  -826.07
+  2026-H1  492.0     0.307  0.674 -12.05 -5930.57
+  2026-H2  465.0     0.312  0.747  -9.75 -4534.43
+exit reasons: stop 1935, trail 814, time 23
+unseen doubled: 0 of 24 versions profitable; best PF 0.846 (seen after the fact, not a pick)
+
+share checks:
+                 test period    cost    n  win_rate    pf  avg_bp
+              +15 min unseen    none 4054     0.500 1.019    0.11
+              +15 min unseen    real 4054     0.433 0.739   -1.89
+              +15 min unseen doubled 4054     0.367 0.538   -3.89
+              +15 min  older    none 3887     0.486 0.919   -0.55
+              +15 min  older    real 3887     0.423 0.678   -2.55
+              +15 min  older doubled 3887     0.359 0.502   -4.55
+              +30 min unseen    none 4054     0.505 1.016    0.13
+              +30 min unseen    real 4054     0.455 0.804   -1.87
+              +30 min unseen doubled 4054     0.405 0.637   -3.87
+              +30 min  older    none 3887     0.478 0.934   -0.63
+              +30 min  older    real 3887     0.438 0.752   -2.63
+              +30 min  older doubled 3887     0.392 0.607   -4.63
+               +5 min unseen    none 4054     0.497 0.996   -0.01
+               +5 min unseen    real 4054     0.373 0.574   -2.01
+               +5 min unseen doubled 4054     0.275 0.340   -4.01
+               +5 min  older    none 3887     0.490 0.939   -0.24
+               +5 min  older    real 3887     0.384 0.558   -2.24
+               +5 min  older doubled 3887     0.284 0.338   -4.24
+              +60 min unseen    none 4054     0.508 1.039    0.44
+              +60 min unseen    real 4054     0.474 0.874   -1.56
+              +60 min unseen doubled 4054     0.438 0.735   -3.56
+              +60 min  older    none 3887     0.468 0.956   -0.56
+              +60 min  older    real 3887     0.440 0.814   -2.56
+              +60 min  older doubled 3887     0.412 0.694   -4.56
+hold to EMA9/21 cross unseen    none 3178     0.328 0.988   -0.08
+hold to EMA9/21 cross unseen    real 3178     0.285 0.742   -2.08
+hold to EMA9/21 cross unseen doubled 3178     0.256 0.572   -4.08
+hold to EMA9/21 cross  older    none 3004     0.312 1.040    0.30
+hold to EMA9/21 cross  older    real 3004     0.280 0.810   -1.70
+hold to EMA9/21 cross  older doubled 3004     0.248 0.645   -3.70

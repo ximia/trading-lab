@@ -44,4 +44,5 @@ jobs:
         run: python -m lab.scalper run --out results/2026-12-10-scalper
       - name: Save the results
         if: always()
-        run: .github/save-to-repo.sh "research: #24 scalper backtest results" results
+        run: |
+          .github/save-to-repo.sh "research - BACKLOG 24 scalper backtest results" results

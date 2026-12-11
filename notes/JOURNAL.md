@@ -2,6 +2,36 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-10 (evening research, 4:43 PT)
+- Market: S&P 500 -2.91% to 7,046.57 (9.9% off its Oct 6 record), Nasdaq -3.03%, Dow -3.13% (-1,587), Russell
+  -2.99%, VIX ~26.2 (+27%), 10-yr flat 4.93%, ~95% of S&P stocks down, tech -4.2%. Why: Nov CPI in line (headline
+  -0.1% m/m, 3.7% y/y; core +0.2%, 2.9%) but "sticky" the day after the Fed's hike + 2 more dotted; AI-funding scare
+  (Nscale ramp-down at its West Virginia campus, Anthropic's ~$45B commitment in question; CoreWeave, Nebius, CAT
+  down); NVDA -5.5% (10-Q: SEC/DOJ probes). Everything closed at its low: SPY 703.50 (4.3% under its 200-day 735.26,
+  close at 3% of range), QQQ 632.60 (7.8% under), IWM 264.13 (5.7% under). Fri Dec 11: no US data listed; PPI Tue
+  Dec 15, retail sales Wed Dec 16, monthly options expiration Fri Dec 18.
+- E: QQQ Jan 22 2027 669/663 put debit mid ~4.19 vs 3.51 paid (+19%): thesis intact (QQQ 632.60, 677 invalidation
+  7% away), keep; nothing in close_ids. Plan for Fri Dec 11: MSFT put debit, $400, wrong above 458 (closed under its
+  200-day 448.44 and Dec 4 low 446.13; 20-day falling 6%/10d; Outlook-outage and EU gatekeeper news + AI/Fed).
+  No other idea: SPY/IWM mid-range, NVDA/GOOGL/TSLA on multi-month lows, AAPL/AMZN on support, META mixed.
+  Both E bets would be the same tech-down story; a 1-3 day bounce is likely after closes at the lows. E_LESSONS note.
+- D: virtual $4,745.45 (closed). Dip 2 trades -$188 (both lost holding through FOMC + CPI); breakout 4 trades,
+  1 win, -$66.55, PF 0.63 (today's short +$113.86, the first win); IBS 0 closed, 2 open (3 QQQ @642.73 ~-$30,
+  9 IWM @271.10 ~-$63 at the close), max-hold exit Mon Dec 14 unless IBS > 0.8 first. Every part under 15 trades:
+  too early to judge; nothing broken; no rule-change proposal.
+- Tested BACKLOG #24 EMA/VWAP QQQ 1-min option scalper (C's reel): FAIL (results/2026-12-10-scalper.md). New
+  lab/scalper.py + manual Actions job .github/workflows/research-scalper.yml (read-only Alpaca data; raw minute
+  bars stay in the Actions cache, only results committed): 287,921 QQQ 1-min bars 2024-26, real 1-min option prices,
+  7,941 signals (11/day). The signal predicts nothing: QQQ 5-60 min later, no costs, PF 0.92-1.04, avg ~0 bp.
+  24 option versions, 0 profitable at real or doubled cost; picked on older (0DTE, stop 25%, lock +50%, trail 25%)
+  unseen doubled PF 0.77 (1,463 trades at 1 contract, 31% wins, -$11,291), no-cost 0.98; nearby 0 of 5; best unseen
+  PF even at zero cost 1.11. ~250 numbers looked at. Spot-checked one trade against Alpaca bars: matches.
+- Fixed: lab/structure.py crashed on data/*_daily.csv (no symbol column since the Alpaca refresh); test added,
+  AUDIT_LOG. 76 tests pass.
+- Next session: check E's MSFT fill (cap $400, strikes/width) and the QQQ trade vs its +50% exit (5.27); D's IBS
+  exits Mon Dec 14. Next backlog idea: #18 if C OKs it, else #10 (0DTE iron condors on calm days) or #9 (expect
+  little from VWAP filters after tonight). The research-scalper job can be deleted once the weekly review is done.
+
 ## 2026-12-10 (auditor, 1:47 PT)
 - CPI day, S&P -2.9%. Closes (Yahoo): SPY 703.50, QQQ 632.60, IWM 264.13, DIA 491.58, XLK 154.20, XLV 179.64,
   XLI 162.46. Signals at the close = the trader's calls (no flips). Ledger = Alpaca fills; no ledger changes.

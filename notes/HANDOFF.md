@@ -1,7 +1,14 @@
 # Handoff: where the lab stands and what's next
 
-Last updated: 2026-12-10 (chat: new idea BACKLOG #24, EMA/VWAP QQQ scalper, C wants it tested).
+Last updated: 2026-12-10 evening research (#24 scalper FAILED; E plans MSFT put debit for Fri Dec 11).
 Update this file whenever the plan changes.
+
+- Dec 10 evening research: BACKLOG #24 (C's EMA/VWAP QQQ 1-min option scalper reel) tested and FAILED
+  (results/2026-12-10-scalper.md): the signal predicts nothing (QQQ 5-60 min later PF ~1.0 before costs); 0 of 24
+  option versions profitable after costs; picked version unseen PF 0.77 at doubled cost. No paper bot. The test runs
+  on GitHub Actions (new manual job research-scalper.yml, read-only data, no schedule; raw minute bars stay in the
+  Actions cache, not the public repo): delete it after the weekly review. E plan Fri Dec 11: MSFT put debit, $400,
+  wrong above 458; E keeps its QQQ put debit (+19%). Next evening idea: #18 if C OKs it, else #10 or #9.
 
 - Dec 10 chat: C wants the @nickafischer reel strategy tested (QQQ 1-min, 9/21/50 EMA + VWAP crossover, buys a
   call/put; stop, trailing stop, profit lock, daily loss limit). Added as BACKLOG #24, PRIORITY 1 (C, 11:57 AM PT):

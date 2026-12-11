@@ -78,6 +78,7 @@ Keys live only in repo secrets: `ALPACA_API_KEY`, `ALPACA_SECRET_KEY` (paper), o
 | Morning numbers | ~5:20 AM trading days | Levels, VIX, RSI(2) trigger prices, open spreads and exit prices, last trader run |
 | Refresh research data | ~2:05 PM trading days | Re-downloads `data/` (research only) |
 | Clock (outside timer) | every 5 min, 5:00 AM-3:55 PM weekdays | Started by cron-job.org because GitHub's own timer rarely fires here. `lab/clock.py` reads the cron lines above and starts whatever is due (skips anything already started for that slot) |
+| Research - scalper backtest | by hand (or when `lab/scalper.py` changes) | BACKLOG #24 study on 1-minute QQQ + option bars; read-only data, commits only `results/2026-12-10-scalper*` (temporary) |
 | Check connection | on demand | Confirms the keys reach a PAPER account; tests data and phone alerts |
 | Tests | every push | Offline tests with a simulated Alpaca account |
 

@@ -1,6 +1,6 @@
-# Strategy D (Wild) scoreboard, 2026-12-10
+# Strategy D (Wild) scoreboard, 2026-12-11
 
-Virtual account: $4,745.45 (started at $5,000). Closed P/L today: $-74.14.
+Virtual account: $4,745.45 (started at $5,000). Closed P/L today: $0.00.
 
 | Part | Trades | Wins | P/L | Avg trade | Profit factor | Status |
 | --- | --- | --- | --- | --- | --- | --- |

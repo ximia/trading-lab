@@ -2,6 +2,21 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-11 (auditor, 1:47 PT)
+- Closes (Yahoo = Alpaca): SPY 705.29, QQQ 640.57, IWM 263.25, DIA 490.21, XLK 156.07, XLV 179.46, XLI 163.53.
+  Signals at the close = the trader's calls. No classic trade anywhere (IWM/DIA under their 200-day), so C, C2, CW
+  correctly did nothing. Ledger = Alpaca fills; no ledger changes.
+- D dip had 3 signals (SPY, IWM, DIA): IWM opened Dec 24 257/252 at 0.95 ($405). D breakout long 23 SPY -$79.73
+  (D $4,665.72). IBS held QQQ/IWM (day 4 of 5, exit Mon). B holds both spreads (exit Tue). E holds QQQ (-5%).
+- Medium, FIXED: D's SPY order was rejected because it had to buy the 685 put that B is short; one Alpaca account
+  nets contracts, so it read the buy as a close. The picker now skips an expiration whose legs would cross another
+  strategy's position and tries the next one (like the Dec 7 missing-strike fix). 2 new tests, 78 pass.
+- Low: D DIA had no $5-lower strike in Christmas Eve's thin Dec 24 list (rule skip; same next week). E's MSFT plan
+  never placed: the executor needs the natural cost under the cap, and MSFT's $5-strike quotes made even the
+  narrowest spread cost $586 at natural.
+- Next: evening research: check natural cost before planning a $5-strike E name. Weekly review: holiday-week strike
+  gaps (try a strike $1-2 away?), and count clash fallbacks in the trader reports.
+
 ## 2026-12-10 (evening research, 4:43 PT)
 - Market: S&P 500 -2.91% to 7,046.57 (9.9% off its Oct 6 record), Nasdaq -3.03%, Dow -3.13% (-1,587), Russell
   -2.99%, VIX ~26.2 (+27%), 10-yr flat 4.93%, ~95% of S&P stocks down, tech -4.2%. Why: Nov CPI in line (headline

@@ -1,7 +1,11 @@
 # Handoff: where the lab stands and what's next
 
-Last updated: 2026-12-10 evening research (#24 scalper FAILED; E plans MSFT put debit for Fri Dec 11).
+Last updated: 2026-12-11 auditor (trader picker fix for legs that cross another strategy's position).
 Update this file whenever the plan changes.
+
+- Dec 11 auditor: D's SPY dip order was rejected (its long 685 put = B's short 685 put; one Alpaca account nets
+  contracts). Fixed: the trader's contract picker skips an expiration whose legs cross another strategy's position
+  and tries the next-closest one (10-18 days). E's MSFT plan never placed (natural cost over $400 on $5 strikes).
 
 - Dec 10 evening research: BACKLOG #24 (C's EMA/VWAP QQQ 1-min option scalper reel) tested and FAILED
   (results/2026-12-10-scalper.md): the signal predicts nothing (QQQ 5-60 min later PF ~1.0 before costs); 0 of 24

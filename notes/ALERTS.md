@@ -4,7 +4,7 @@ Written by lab/checks.py after every trader run that finds a problem. The AI wat
 this file: it fixes bugs (and logs them in AUDIT_LOG.md), and asks C about anything else.
 Severity: high = money or rules at risk; medium = records wrong or a step failed; low = note.
 
-## 2026-12-11 12:22 PT | trader live | 2 problems (worst: high) | status: open
+## 2026-12-11 12:22 PT | trader live | 2 problems (worst: high) | status: SPY fixed (picker now skips an expiration whose legs cross another strategy's position), DIA noted (holiday strikes, rule) (auditor Dec 11, see AUDIT_LOG)
 
 - [high] wdip-SPY-20261211-open: order rejected (POST /v2/orders: HTTP 422 {"code":42210000,"message":"position intent mismatch, inferred: buy_to_close, specified: buy_to_open"})
 - [medium] D DIA: entry signal but no contracts picked (no 477 strike for 2026-12-24)

@@ -73,6 +73,17 @@ def spread_prices(legs, quotes):
     return mid, nat
 
 
+def leg_clash(legs, held):
+    """'' if no opening leg crosses the account's position in that contract, else why (Alpaca would reject it)."""
+    for l in legs:
+        q = held.get(l["symbol"], 0)
+        if l["side"] == "buy" and q < 0:
+            return f"the account is short {l['symbol']} (another strategy), so buying it would close that leg"
+        if l["side"] == "sell" and q > 0:
+            return f"the account is long {l['symbol']} (another strategy), so selling it would close that leg"
+    return ""
+
+
 def step_price(step, mid, nat):
     return round2({"mid": mid, "halfway": (mid + nat) / 2, "natural": nat}[step])
 
@@ -348,13 +359,40 @@ class Run:
         # Closest to TARGET_DTE first. A brand-new weekly can list only a few strikes (Dec 7: IWM Dec 21 had
         # 260 and 267-270, so 267/262 failed): then try the next-closest expiration instead of skipping the trade.
         # The first choice is unchanged, so C and CW still share the short put whenever the first choice works.
+        # All strategies share ONE Alpaca account, which nets each contract. A leg that would buy a contract the
+        # account is short (or sell one it is long) is read by Alpaca as a CLOSE and the order is rejected
+        # (Dec 11: D's SPY Dec 23 690/685 needed to buy the 685 put that B is short: HTTP 422 "position intent
+        # mismatch"). Such an expiration is skipped like a missing strike, so the next-closest one is tried.
+        held = self.option_nets()
         misses = []
         for exp_ in sorted(exps, key=lambda e: (abs((e - self.today).days - C.TARGET_DTE), e)):
             try:
-                return self._pick_in_expiration(snaps, exp_, typ, price, W)
+                spec = self._pick_in_expiration(snaps, exp_, typ, price, W)
             except Skip as e:
                 misses.append(str(e))
+                continue
+            clash = leg_clash(spec["legs"], held)
+            if clash:
+                misses.append(f"{spec['label']}: {clash}")
+                continue
+            return spec
         raise Skip("; ".join(misses))
+
+    def option_nets(self):
+        """{option symbol: signed contracts} the paper account holds right now (+ long, - short)."""
+        try:
+            rows = self.b.positions() or []
+        except BrokerError as e:
+            self.problem("low", "positions not readable; legs not checked against other strategies", str(e))
+            return {}
+        nets = {}
+        for p in rows:
+            sym = p.get("symbol") or ""
+            if not parse_occ(sym):
+                continue
+            q = abs(float(p.get("qty") or 0))
+            nets[sym] = -q if (p.get("side") == "short" or float(p.get("qty") or 0) < 0) else q
+        return nets
 
     def _pick_in_expiration(self, snaps, exp_, typ, price, W):
         dte = (exp_ - self.today).days

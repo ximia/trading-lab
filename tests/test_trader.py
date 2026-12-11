@@ -443,6 +443,35 @@ def test_missing_long_strike_falls_back_to_next_expiration():
     assert [p for p in probs if p["severity"] in ("high", "medium")] == []
 
 
+def test_leg_against_another_strategys_position_moves_to_next_expiration():
+    """Dec 11: D's SPY Dec 23 690/685 had to BUY the 685 put that B was short. Alpaca nets contracts per account,
+    so it read the buy as a close and rejected the order (position intent mismatch). Try the next expiration."""
+    first = dip_market()
+    run(first)
+    d1 = next(s for s in spread_book(first.orders(after=None))["open"] if s["tag"] == "wdip")
+    exp1 = d1["expiration"]
+    long_sym = next(l["symbol"] for l in d1["legs"] if l["net"] > 0)
+    with open(ledger.PATH, "w", newline="") as f:              # fresh ledger for the second account
+        csv.writer(f).writerow(ledger.COLUMNS)
+    fake = dip_market()
+    fake.extra_positions = {long_sym: -1}                     # another strategy is short D's long put
+    r = trader.Run(fake, "live", sleep=fake.sleep, now=fake.now)
+    assert r.run()
+    got = {s["tag"]: s for s in spread_book(fake.orders(after=None))["open"]}
+    assert "wdip" in got and got["wdip"]["expiration"] != exp1 and got["wdip"]["width"] == 5
+    assert C.MIN_DTE <= (got["wdip"]["expiration"] - TODAY).days <= C.MAX_DTE
+    assert got["cwps"]["expiration"] == exp1                  # CW buys $10 lower: no clash, first choice kept
+    assert not [p for p in r.problems if "rejected" in p["what"] or "no contracts" in p["what"]]
+
+
+def test_leg_clash_both_directions():
+    legs = [{"symbol": "SPY261223P00690000", "side": "sell"}, {"symbol": "SPY261223P00685000", "side": "buy"}]
+    assert trader.leg_clash(legs, {}) == ""
+    assert trader.leg_clash(legs, {"SPY261223P00690000": -1, "SPY261223P00685000": 1}) == ""   # same side: fine
+    assert "short SPY261223P00685000" in trader.leg_clash(legs, {"SPY261223P00685000": -1})
+    assert "long SPY261223P00690000" in trader.leg_clash(legs, {"SPY261223P00690000": 2})
+
+
 def test_breakout_check_at_the_open_with_no_bars_does_not_crash():
     fake = breakout_market(minutes_to_close=390)          # 9:30 ET: no bars yet (crashed on Dec 7)
     fake.intraday["SPY"] = []

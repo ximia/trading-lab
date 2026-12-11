@@ -146,6 +146,15 @@ class FakeAlpaca:
     def submit_mleg(self, client_order_id, legs, limit_price, qty=1):
         assert self.paper_checked, "order before paper check"
         self.calls.append(("submit", client_order_id, round(limit_price, 2)))
+        # Like Alpaca: one net position per contract, so an "open" leg against the opposite position is rejected
+        # (Dec 11: HTTP 422 position intent mismatch, inferred: buy_to_close, specified: buy_to_open).
+        nets = {p["symbol"]: float(p["qty"]) * (-1 if p["side"] == "short" else 1) for p in self.positions()}
+        for l in legs:
+            q = nets.get(l["symbol"], 0)
+            if l["position_intent"].endswith("_to_open") and ((l["side"] == "buy" and q < 0) or
+                                                              (l["side"] == "sell" and q > 0)):
+                raise BrokerError(f"POST /v2/orders: HTTP 422 position intent mismatch, inferred: "
+                                  f"{l['side']}_to_close, specified: {l['position_intent']}")
         return dict(self._new(client_order_id, legs, limit_price, qty))
 
     def replace(self, order_id, limit_price, client_order_id):

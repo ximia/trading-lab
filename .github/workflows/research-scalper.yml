@@ -1,0 +1,47 @@
+name: Research - scalper backtest (manual)
+# BACKLOG #24 (lab/scalper.py): QQQ 1-minute EMA/VWAP option scalper backtest. Research only: it reads Alpaca
+# market data (no account or order calls) and commits only the results files. Raw minute bars stay in the
+# Actions cache (.cache/scalper), never in this public repo. No schedule: runs by hand or when lab/scalper.py changes.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "lab/scalper.py"
+      - ".github/workflows/research-scalper.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-scalper
+  cancel-in-progress: true
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: .cache/scalper
+          key: scalper-v1-${{ github.run_id }}
+          restore-keys: scalper-v1-
+      - name: Backtest (read-only market data)
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python -m lab.scalper run --out results/2026-12-10-scalper
+      - name: Save the results
+        if: always()
+        run: .github/save-to-repo.sh "research: #24 scalper backtest results" results

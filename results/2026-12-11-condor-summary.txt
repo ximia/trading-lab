@@ -1,0 +1,45 @@
+versions tried: 48 (x 2 tickers x 3 cost levels)
+SPY: 707 days 2024-02-20 .. 2026-12-11; calm days: vix20 562, orng 536, noevent 620
+QQQ: 707 days 2024-02-20 .. 2026-12-11; calm days: vix20 562, orng 274, noevent 620
+QQQ no-filter versions: trades 7430, no price 1042, no credit 12, no stock bar 0
+SPY no-filter versions: trades 7255, no price 1196, no credit 33, no stock bar 0
+picked on older SPY (doubled cost): 1200 d0.5% w5 orng: n 168, win 0.81, PF 1.397, avg $8.32, total $1398.06, max DD $-530.6, avg credit $42.55
+  unseen SPY none: n 220, win 0.932, PF 1.93, avg $11.01, total $2422.5, max DD $-646.0, worst $-392.0
+  unseen SPY real: n 220, win 0.882, PF 1.535, avg $6.61, total $1453.38, max DD $-681.43, worst $-401.23
+  unseen SPY doubled: n 220, win 0.759, PF 1.166, avg $2.2, total $484.25, max DD $-751.11, worst $-410.46
+  nearby versions profitable on unseen SPY (doubled): 1 of 7
+    1000 d0.5% w5 orng: n 265, PF 1.261, total $1637.67
+    1200 d0.5% w2 orng: n 269, PF 0.744, total $-625.47
+    1200 d0.5% w5 noevent: n 268, PF 0.813, total $-1205.55
+    1200 d0.5% w5 none: n 306, PF 0.824, total $-1418.96
+    1200 d0.5% w5 vix20: n 239, PF 0.858, total $-650.59
+    1200 d0.75% w5 orng: n 194, PF 0.758, total $-366.56
+    1200 d1% w5 orng: n 150, PF 0.659, total $-273.14
+  QQQ check older (doubled): n 96, PF 1.085, avg $2.55, total $245.14
+  QQQ check unseen (doubled): n 90, PF 1.63, avg $11.22, total $1009.58
+VERDICT: FAIL
+picked version by half-year (SPY, doubled cost):
+              n  win_rate     pf    avg   total   worst
+  half                                                 
+  2024-H1  48.0     0.750  0.922  -1.78  -85.56 -431.20
+  2024-H2  63.0     0.825  1.807  14.29  900.00 -520.40
+  2025-H1  57.0     0.842  1.448  10.24  583.62 -493.68
+  2025-H2  71.0     0.761  1.481   5.12  363.70 -399.28
+  2026-H1  68.0     0.868  0.953  -1.00  -68.28 -410.46
+  2026-H2  81.0     0.667  1.265   2.33  188.83 -363.26
+worst 5 trades:
+         day  price  settle  k_sp  k_sc  credit  pnl_doubled
+  2024-12-18 605.76  586.30   602   609    0.41      -520.40
+  2025-05-21 591.73  582.96   588   595    0.27      -493.68
+  2024-05-31 519.69  527.35   517   523    0.21      -431.20
+  2024-04-15 512.32  504.50   509   515    0.49      -418.50
+  2026-06-17 750.63  741.02   746   755    1.06      -410.46
+unseen SPY doubled: 11 of 48 versions profitable; best PF 1.582 (seen after the fact, not a pick)
+older SPY doubled: 12 of 48 versions profitable
+stay-inside rate (SPY, no filter, $5 wing; older / unseen):
+  1000 d0.5% w5 none: 0.683 / 0.776; avg credit $83.47 / $65.44
+  1000 d0.75% w5 none: 0.821 / 0.875; avg credit $50.47 / $37.07
+  1000 d1% w5 none: 0.885 / 0.928; avg credit $39.2 / $25.16
+  1200 d0.5% w5 none: 0.781 / 0.853; avg credit $60.71 / $40.09
+  1200 d0.75% w5 none: 0.887 / 0.91; avg credit $37.17 / $21.79
+  1200 d1% w5 none: 0.902 / 0.942; avg credit $27.93 / $13.96

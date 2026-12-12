@@ -27,6 +27,7 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 | `runs/` | One report per trader run (`YYYY-MM-DD-trader.md`) |
 | `data/` | Price snapshots (daily 10y: SPY, QQQ, IWM, DIA, VIX; SPY and QQQ hourly 2y; SPY 15-min 60d; `data/old/`: SPY, QQQ, IWM daily 2006-2016 for out-of-period checks) |
 | `lab/weekly_robust.py` | Weekly review robustness checks (doubled costs, other tickers, 2007-2016) |
+| `lab/weekly_dec12.py` | Weekly review Dec 12 checks: C2 on 5 new sector ETFs, C2/C at $0.09 a leg, CW neighbors ($7/$8/0.40 delta), #8 overnight on 10 sector ETFs |
 | `results/` | Study outputs and write-ups, one file per research round |
 | `ledger/trades.csv` | Every paper trade: Alpaca paper fills, Webull paper trades, rule-only forward test |
 | `notes/` | HANDOFF (status + next step), JOURNAL, BACKLOG, AUDIT_LOG, ALERTS (script self-check problems) |

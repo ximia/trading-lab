@@ -2,6 +2,29 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-12 (weekly review, Sat 10:13 PT)
+- results/2026-12-12-weekly-review.md. Scoreboard since Dec 4 (marks at Friday's closing quote mids, after fees):
+  B $4,880.31 (-2.39%, 2 closed, 0 wins), C $5,000, C2 $5,000, CW $10,000 (no trades: SPY/QQQ/IWM/DIA/XLK/XLI under
+  their 200-day; C2's XLV signal unfilled), D $4,585.24 (-8.30%: dip 0/2 -$188, breakout 1/5 -$146.28 PF 0.44, IBS 2
+  open -$77.13), E $4,983.32 (-0.33%, QQQ put debit open). Total $34,448.86 (-$551.14, -1.57%). 9 closed trades: far
+  too few to judge anything.
+- Fills: 12 spread fills cost $154 vs first-try mid; 4 closed round trips avg $26.75 = the backtests' "paper" cost
+  level (4x "real"). B probation: 2 of 10 trades, $49 per round trip, PF 0: failing both tests so far, too early.
+- Robustness (lab/weekly_dec12.py): CW CONFIRMED ($7, $8, $10, 0.40-delta $10 all PF > 2.3 at doubled cost with the
+  cautious fill-in, 1.19-2.29 harsh; edge concentrated in 2026). C2 ON WATCH: $0.09/leg PF 1.18 (1.47 with TP), 2026
+  with TP 1.01; same rules on XLY/XLP/XLU/XLB/XLC: only 18 of 131 signals priceable (thin options). #8 overnight
+  REJECTED: 10 sector ETFs median PF 1.09 at doubled cost (4/10 clear 1.1), 2020-22 index ETFs 1.03-1.10.
+- IBS: SPY skipped 4/5 days for the breakout, but the 2-open cap was full on 3 of them; cost at most 1 entry.
+- Clock: every weekday job ran Dec 7-11; no missed day. Timer audit items closed. 85 tests pass.
+- Data: XLK/XLV/XLI daily and SPY 1h appended through Dec 11, SPY 15m replaced (60 days); new data/c2 XLY, XLP, XLU,
+  XLB, XLC daily 2016-2026; data/options/weekly_1212_put_bars.csv (17,769 bars).
+- BACKLOG: #8 rejected, #16 confirmed, #15 on watch, new #25 thin-strike guard (priority 1), #23 to priority 3.
+- Proposals to C (nothing changed): keep C2 (with a retire test) and CW; test/adopt a thin-strike guard (#25); drop
+  the D overnight idea.
+- Next: Mon Dec 14 IBS 5-day exits; Tue Dec 15 B exits (B's 3rd and 4th closed trades); watch the first live use of
+  the exit retries and the leg-clash fallback; Dec 24/31 holiday strike gaps. Evening research: #25 on saved bars
+  (needs no C OK to test), or #18 if C OKs it.
+
 ## 2026-12-11 (evening research, 4:45 PT)
 - Market: S&P 500 +0.28% to 7,066.17 (week -3.2%, 9.6% off its Oct 6 record, ~29 pts above the 10% correction
   line), Nasdaq +1.09%, Dow -0.31%, Russell -0.26%; VIX 23.25 (from 26.23), 10-yr ~4.88%, WTI -6% to ~$77.

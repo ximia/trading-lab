@@ -1,7 +1,17 @@
 # Handoff: where the lab stands and what's next
 
-Last updated: 2026-12-11 evening research (BACKLOG #10 condors FAIL; E fit check; E picker guard).
+Last updated: 2026-12-12 weekly review (CW confirmed, C2 on watch, #8 rejected, new #25 thin-strike guard).
 Update this file whenever the plan changes.
+
+- Dec 12 weekly review (results/2026-12-12-weekly-review.md): total -$551 (-1.57%) on $35,000 of virtual bankrolls,
+  9 closed trades (too few). D -8.3% ($4,585; floor $4,000), B -2.4% (probation: 2 of 10 trades, $49/round trip, PF 0),
+  E -0.3%, C/C2/CW flat (no signals under the 200-day). Live round trips cost ~$27 vs mid = paper-cost level.
+  Verdicts: CW keep (neighbors pass), C2 keep on watch (retire test: most of first ~10 signals unfilled or fills >
+  ~$0.09/leg), #8 overnight rejected. Proposals waiting on C: (1) keep C2/CW as is, (2) thin-strike guard BACKLOG #25
+  (rule change, C approves; evening research can test it on saved bars first), (3) drop D overnight (#23).
+  Clock: every weekday job ran Dec 7-11. Housekeeping still open: timer-test.yml (fires on Saturdays; delete once C
+  agrees), research-scalper.yml and research-condor.yml (manual, can be deleted now), 3 stuck "queued" clock runs
+  from Dec 7 (cancel at GitHub). No rules, jobs or strategies changed.
 
 - Dec 11 evening research: BACKLOG #10 (0DTE iron condors on calm days) tested and FAILED
   (results/2026-12-11-condor.md): picked version unseen PF 1.17 at doubled cost but 1 of 7 nearby versions

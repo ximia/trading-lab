@@ -1,7 +1,15 @@
 # Handoff: where the lab stands and what's next
 
-Last updated: 2026-12-11 auditor (trader picker fix for legs that cross another strategy's position).
+Last updated: 2026-12-11 evening research (BACKLOG #10 condors FAIL; E fit check; E picker guard).
 Update this file whenever the plan changes.
+
+- Dec 11 evening research: BACKLOG #10 (0DTE iron condors on calm days) tested and FAILED
+  (results/2026-12-11-condor.md): picked version unseen PF 1.17 at doubled cost but 1 of 7 nearby versions
+  profitable; the premium is real before costs but costs eat it. New manual Actions job research-condor.yml
+  (read-only, no schedule): delete with research-scalper.yml after the weekly review. E plan Mon Dec 14: no new
+  idea; keeps QQQ put debit (-5%). E can only buy NVDA, GOOGL, SPY, QQQ, IWM under its natural-cost rule (AAPL,
+  MSFT, AMZN, TSLA, META cost more than their width): BACKLOG #22 now asks C to pick a fix. E picker now refuses
+  a spread whose natural cost is at or above its width. Next evening idea: #18 if C OKs it, else #9 or #12.
 
 - Dec 11 auditor: D's SPY dip order was rejected (its long 685 put = B's short 685 put; one Alpaca account nets
   contracts). Fixed: the trader's contract picker skips an expiration whose legs cross another strategy's position

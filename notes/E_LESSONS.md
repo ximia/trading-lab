@@ -5,6 +5,30 @@ and one lesson for the next plan. Read this before writing plans/E.json.
 
 (No closed E trades yet. E started Monday, Dec 7, 2026.)
 
+## 2026-12-11 (process note: no trade closed; the MSFT plan never placed)
+- MSFT put debit (plan for Fri Dec 11, $400): never placed. All three tries said no spread fit: MSFT's $5-strike
+  quotes are $2-3 wide a leg, so even the narrowest 460/455 cost $5.86 at natural, more than its $5 width.
+  MSFT closed 439.91 (-0.4%, new low 435.70): the thesis was right, the structure could not be bought.
+- Lesson: check the executor can actually buy the spread BEFORE planning a name. Friday's closing quotes, Jan 29
+  2027 calls, narrowest spread near 0.60 delta (natural cost / width):
+  | Fits E's executor | Does not fit (natural cost over the $5 width) |
+  | --- | --- |
+  | NVDA 125/130 $332 / $500, GOOGL 265/270 $392 / $500, SPY ~$465 for $6 wide, QQQ ~$488 for $7, IWM ~$459 for $8 | AAPL $541, MSFT $587, AMZN $597, TSLA $740, META $974 (legs $2-7 wide) |
+  Closing quotes are wider than daytime ones, but MSFT failed at 10:10, 14:10 and 15:10 ET too. Until the shape
+  changes (BACKLOG #22), plan only SPY, QQQ, IWM, NVDA, GOOGL. Fixed tonight: the executor now refuses a spread
+  whose natural cost is at or above its width (it could never make money at that price).
+- QQQ Jan 22 2027 669/663 put debit (paid 3.51): closing mid 3.35 (669 37.09/37.65, 663 33.66/34.39) = -5%.
+  QQQ +1.26% to 640.57 (inside day, chips +4.2% on Broadcom), still under its 20-day 651.37, 50-day 688.70 and
+  200-day 686.11; lower highs 701/696/676/675; 677 invalidation 5.7% away. Keep.
+- No new idea for Mon Dec 14. The one chart where news, trend and level agree is META (JPMorgan top 2027 pick,
+  +5.85% to 687.34 closing at its high, back above all three averages, broke its 648 Nov high), but META can't be
+  bought by the executor ($974 natural for a $5 spread) and it is stretched (RSI(2) 92, +9.9% in 5 days). The bear
+  names that fit sit on support after rebound candles: NVDA made a new low 123.88 then closed 127.53 (72% of
+  range); GOOGL new low 262.07 then closed 268.85 (89%). Oracle reports Mon after the close (the AI-funding story),
+  PPI Tue, retail sales Wed, Micron Thu, quad witching Fri Dec 18.
+- Pattern: 6 plans so far (Dec 7-14), 1 trade opened (QQQ), 2 plans that could not be bought (QQQ $1 over the
+  cap, MSFT structure), 3 "no trade" nights (incl. tonight). Weekly review: is E too picky, or is the executor the bottleneck?
+
 ## 2026-12-10 (process note: no trade closed; CPI day, S&P -2.9%)
 - Open QQQ Jan 22 2027 669/663 put debit (paid 3.51): closing quote mid ~4.19 (669 put 44.30/45.07, 663 put
   40.03/40.96) = +19%, about +$68. QQQ fell 3.2% to 632.60 (close at 4% of the day's range), now $31 under the 663

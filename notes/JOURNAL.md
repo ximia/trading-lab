@@ -2,6 +2,37 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-11 (evening research, 4:45 PT)
+- Market: S&P 500 +0.28% to 7,066.17 (week -3.2%, 9.6% off its Oct 6 record, ~29 pts above the 10% correction
+  line), Nasdaq +1.09%, Dow -0.31%, Russell -0.26%; VIX 23.25 (from 26.23), 10-yr ~4.88%, WTI -6% to ~$77.
+  Why: chip rebound (SOX +4.2%, Broadcom +8.7% on its AI chip outlook, MU +6.6%); oil slide sank energy and the Dow;
+  META +5.9% (JPMorgan top 2027 pick). SPY 705.29 still 4.1% under its 200-day, QQQ 6.6%, IWM 6.0%: no trend change.
+  Mon Dec 14: no US data, Oracle after the close. Tue PPI, Wed retail sales, Thu BoE/ECB + Micron/Nike, Fri BoJ +
+  quad witching (third Friday, Dec 18).
+- E: holds QQQ Jan 22 2027 669/663 put debit, closing mid 3.35 vs 3.51 paid (-5%), thesis intact (under all three
+  averages, 677 invalidation 5.7% away): keep, close_ids empty. No closed E trade. Plan for Mon Dec 14: NO new idea
+  (plans/E.json empty). META is the only chart where news, trend and level agree, but the executor can't buy it
+  ($974 natural for a $5 spread) and it is stretched (RSI(2) 92); the bear names that fit sit on support after
+  rebound candles (NVDA, GOOGL new lows then closes at 72% / 89% of the range). Fit check of the universe (Jan 29
+  calls, closing quotes): only NVDA, GOOGL, SPY, QQQ, IWM can be bought; AAPL, MSFT, AMZN, TSLA, META cost more than
+  their width at natural (that is why MSFT never placed). E_LESSONS note; BACKLOG #22 updated for C.
+- Fixed (AUDIT_LOG): E's picker could accept a debit spread costing its width or more at natural (can't make money);
+  now requires natural < width. New test fails on the old code; 85 pass, GitHub Tests green.
+  Caught before push: a probe of mine overwrote plans/E.json with a test NVDA plan; replaced with the real plan.
+- D: virtual $4,665.72. Dip 2 closed (-$188), IWM Dec 24 257/252 open (mid 0.96 vs 0.95 credit, ~flat); breakout
+  5 trades, 1 win, -$146.28, PF 0.44; IBS 0 closed, QQQ 3 (~-$6) and IWM 9 (~-$71) at Friday's close, max-hold exit
+  Mon Dec 14. Nothing working yet, nothing broken (SPY clash fixed by the auditor); every part under 15 trades, so
+  no bench and no rule proposal.
+- Tested BACKLOG #10, 0DTE iron condors on calm days: FAIL (results/2026-12-11-condor.md; lab/condor.py + manual
+  Actions job research-condor.yml, read-only data; 707 days of SPY/QQQ 1-min stock and option bars). 48 versions.
+  Picked on older (12:00, 0.5% away, $5 wings, opening range < 0.5%): unseen SPY doubled PF 1.17 (+$2.20 a trade,
+  220 trades), QQQ 1.63, but nearby 1 of 7 profitable. Before costs all 48 versions profit on unseen (median PF ~1.5)
+  but $4-8 of costs per condor eat it ($2 wings 0 of 24 at doubled). No calm filter helped consistently. Also added
+  Dec 7-11 VIX bars (Yahoo via Apify) and the Dec 9 FOMC / Dec 10 CPI dates to data/.
+- Next session: Monday is IBS max-hold exit day (QQQ, IWM) and B's SPY/QQQ spreads exit Tue Dec 15; watch E's QQQ
+  vs its 20-day (651) after Oracle. Next backlog idea: #18 if C OKs it, else #9 (low hopes) or #12. The
+  research-scalper and research-condor jobs can be deleted after the weekly review.
+
 ## 2026-12-11 (auditor, 1:47 PT)
 - Closes (Yahoo = Alpaca): SPY 705.29, QQQ 640.57, IWM 263.25, DIA 490.21, XLK 156.07, XLV 179.46, XLI 163.53.
   Signals at the close = the trader's calls. No classic trade anywhere (IWM/DIA under their 200-day), so C, C2, CW

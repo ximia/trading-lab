@@ -266,10 +266,12 @@ class Research:
                 mid, nat = spread_prices(legs, {chain[k_long][0]: chain[k_long][2], chain[k_short][0]: chain[k_short][2]})
             except Skip:
                 continue
-            if 0 < nat * 100 <= cap:
+            # a debit spread is worth at most its width: paying that much or more at natural can't make money
+            # (Dec 11 audit: wide single-stock quotes made $5 spreads cost $5.41-9.74 at natural)
+            if 0 < nat * 100 <= cap and nat < abs(k_short - k_long):
                 label = f"{exp_:%b %d %Y} {k_long:g}/{k_short:g} {typ}s"
                 return {"legs": legs, "dte": dte, "label": label}
-        raise Skip(f"no {typ} debit spread on {exp_} costs under ${cap:.0f}")
+        raise Skip(f"no {typ} debit spread on {exp_} costs under ${cap:.0f} (and under its width) at natural")
 
 
 def main(argv=None):

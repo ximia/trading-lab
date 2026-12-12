@@ -1,0 +1,48 @@
+name: Research - 0DTE condor backtest (manual)
+# BACKLOG #10 (lab/condor.py): SPY/QQQ 0DTE iron condors on calm days. Research only: it reads Alpaca
+# market data (no account or order calls) and commits only the results files. Raw minute bars stay in the
+# Actions cache (.cache/condor), never in this public repo. No schedule: runs by hand or when lab/condor.py changes.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "lab/condor.py"
+      - ".github/workflows/research-condor.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-condor
+  cancel-in-progress: true
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: .cache/condor
+          key: condor-v1-${{ github.run_id }}
+          restore-keys: condor-v1-
+      - name: Backtest (read-only market data)
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python -m lab.condor run --out results/2026-12-11-condor
+      - name: Save the results
+        if: always()
+        run: |
+          .github/save-to-repo.sh "research - BACKLOG 10 condor backtest results" results

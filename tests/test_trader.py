@@ -667,6 +667,21 @@ def test_research_skips_idea_already_past_its_invalidation():
     assert not submits(fake) and any("thesis already wrong" in l for l in r.log)
 
 
+def test_research_never_pays_the_width_or_more_at_natural():
+    # wide quotes ($1.00 a side): the old picker bought 178/181 calls at $3.57 natural for a $3-wide spread
+    fake = research_market(PLAN_NVDA)
+    fake.half_spread = 1.0
+    r = e_run(fake)
+    assert not submits(fake) and any("under its width" in l for l in r.log)
+    fake2 = research_market(PLAN_NVDA)                    # normal quotes still trade
+    fake2.half_spread = 0.3
+    e_run(fake2)
+    assert len([c for c in submits(fake2) if c[1].startswith("res")]) >= 1
+    legs = fake2.orders(after=None)[0]["legs"]
+    width = abs(int(legs[0]["symbol"][-8:]) - int(legs[1]["symbol"][-8:])) / 1000
+    assert fake2._natural([{"symbol": l["symbol"], "side": l["side"]} for l in legs]) < width
+
+
 def test_research_waits_for_its_plan_day_and_dry_run():
     plan = dict(PLAN_NVDA, for_date="2026-12-15")
     fake = research_market(plan)

@@ -2,6 +2,23 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-14 (auditor, 1:51 PT)
+- Closes (Yahoo): SPY 697.43, QQQ 631.80, IWM 260.92, DIA 485.31, XLK 153.19, XLV 178.40, XLI 162.15; everything
+  closed at its low. Trader's signal calls = recomputed RSI(2) at its live prices. No classic trade anywhere
+  (all under their 200-day except XLV, still in C2's Dec 10 rule trade), so C, C2, CW correctly did nothing.
+- D: breakout short 15 SPY -$10.99; IBS max-hold sells QQQ -$20.41, IWM -$82.17; D $4,552.15. B (exit Tue) and
+  D's IWM spread (exit Wed) held; E holds QQQ. No A orders, no open orders, positions match. Ledger = Alpaca fills.
+- Medium, FIXED: after selling QQQ and IWM, the trader skipped a DIA IBS buy (0.17) as "2 positions already open"
+  while 0 were open (the cap counted the shares it had just sold). Code fixed, new self-check for it, 2 new tests,
+  87 pass. Ledger text "sell 3.0 QQQ" -> "sell 3 QQQ" (and IWM); no price or P/L change.
+- Low: (1) the IBS research re-enters on an exit day when IBS is still under 0.2, the trader doesn't: 10-year check
+  says it barely matters (PF within +-0.08); C's call. (2) D's QQQ dip signal appeared only at the close (31.8 at the
+  run, 25.1 at the bell): rule path now counts it, no trade this week. (3) E's QQQ spread shows +62% on lopsided
+  after-hours quotes (model ~+25%): Tuesday's 10:10 ET check may take profit on an inflated mid and then sell near
+  natural. Proposal: take-profit closes get a price floor (C2 too).
+- Next: Tue B exits SPY/QQQ (watch the exit retries), DIA/QQQ/IWM IBS buys if still under 0.2 (first use of the fix),
+  E's take-profit check at 10:10 ET.
+
 ## 2026-12-12 (weekly review, Sat 10:13 PT)
 - results/2026-12-12-weekly-review.md. Scoreboard since Dec 4 (marks at Friday's closing quote mids, after fees):
   B $4,880.31 (-2.39%, 2 closed, 0 wins), C $5,000, C2 $5,000, CW $10,000 (no trades: SPY/QQQ/IWM/DIA/XLK/XLI under

@@ -852,6 +852,42 @@ def test_ibs_sells_after_five_days_and_dry_run_places_nothing():
     assert act["result"].startswith("DRY RUN") and "5 trading days" in act["detail"]
 
 
+def test_ibs_sells_free_their_slots_for_a_new_buy_in_the_same_run():
+    # Dec 14 live: QQQ and IWM sold after 5 trading days, then DIA (IBS 0.17) was skipped as
+    # "2 IBS positions already open" because the cap still counted the two positions just sold.
+    fake = ibs_market({"SPY": 0.5, "QQQ": 0.10, "IWM": 0.14, "DIA": 0.17})
+    for t, q in (("QQQ", 3), ("IWM", 9)):
+        o = fake._stock_order(f"wibs-{t}-20261207-open", t, q, "buy", "market")
+        fake._fill_stock(o, fake.latest_price(t) * 1.01)
+        o.update(submitted_at="2026-12-07T20:20:00+00:00", filled_at="2026-12-07T20:20:01+00:00")
+        fake.orders_.append(o)
+        ledger.add_open({"opened": "2026-12-07", "strategy_tag": "wibs", "ticker": t, "structure": "shares (IBS dip)",
+                         "legs": f"buy {q} {t} @ 1.00", "qty": str(q), "entry_price": "1.00", "max_risk_usd": "2500",
+                         "account": "x", "order_ids": f"wibs-{t}-20261207-open"})
+    r, probs = run(fake)
+    mkt = [c for c in fake.calls if isinstance(c, tuple) and c[0] == "market"]
+    assert [(c[1], c[3]) for c in mkt if c[3] == "sell"] == [("QQQ", "sell"), ("IWM", "sell")]
+    assert [c[1] for c in mkt if c[3] == "buy"] == ["DIA"]      # the slots freed by the sells are used
+    rows = {x["ticker"]: x for x in ledger.read() if x["strategy_tag"] == "wibs"}
+    assert rows["QQQ"]["legs"].endswith(f"sell 3 QQQ @ {float(rows['QQQ']['exit_price']):.2f}")   # "3", not "3.0"
+    assert rows["DIA"]["closed"] == ""
+    assert [p for p in probs if p["severity"] in ("high", "medium")] == []
+
+
+def test_self_check_flags_an_ibs_cap_skip_with_free_slots():
+    fake = ibs_market({})
+    fake.assert_paper()
+    skip = {"strategy": "D", "ticker": "DIA", "what": "IBS dip 0.17", "result": "skipped: 2 IBS positions already open"}
+    probs = checks.run_checks(fake, fake.orders(C.ORDERS_SINCE), {}, TODAY, [TODAY], "live", actions=[skip])
+    assert any(p["severity"] == "medium" and p["what"].startswith("D IBS DIA: buy skipped") for p in probs)
+    hold_ibs_spy(fake)                                   # 1 open: still a free slot
+    o = fake._stock_order("wibs-QQQ-20261211-open", "QQQ", 3, "buy", "market")
+    fake._fill_stock(o, 600.0)
+    fake.orders_.append(o)                               # 2 open: the skip was right
+    probs = checks.run_checks(fake, fake.orders(C.ORDERS_SINCE), {}, TODAY, [TODAY], "live", actions=[skip])
+    assert not any(p["what"].startswith("D IBS DIA: buy skipped") for p in probs)
+
+
 def test_ibs_waits_for_start_date(monkeypatch):
     monkeypatch.setitem(C.WILD, "ibs_start", "2026-12-15")
     fake = ibs_market({"SPY": 0.05})

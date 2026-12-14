@@ -627,8 +627,8 @@ class Run:
                            if e_day < pd.Timestamp(c["date"]).date() <= self.today)
                 why = (f"IBS {ibs:.2f} > {W['ibs_high']}" if ibs > W["ibs_high"]
                        else f"held {days} trading days" if days >= W["ibs_max_days"] else "")
-                if why:
-                    self.ibs_trade(t, q, "sell", price, why, entry[0] if entry else None)
+                if why and self.ibs_trade(t, q, "sell", price, why, entry[0] if entry else None):
+                    held.pop(t)                    # a sold position no longer counts toward the 2-open cap
                 continue
             if not started or ibs >= W["ibs_low"]:
                 continue
@@ -700,10 +700,10 @@ class Run:
             en = float(entry["filled_avg_price"]) if entry else None
             pnl = round((fill - en) * qty, 2) if en else None
             fallback = {"opened": (entry or {}).get("filled_at", "")[:10], "strategy_tag": tag, "ticker": t,
-                        "qty": str(qty), "entry_price": f"{en:.2f}" if en else "", "account": acct,
+                        "qty": f"{qty:g}", "entry_price": f"{en:.2f}" if en else "", "account": acct,
                         "order_ids": (entry or {}).get("client_order_id", ""), "structure": "shares (IBS dip)"}
             ledger.record_close(tag, t, (entry or {}).get("client_order_id", ""), str(self.today), f"{fill:.2f}", pnl,
-                                cid, f"sell {qty} {t} @ {fill:.2f}", f"closed: {why}", fallback, path=path)
+                                cid, f"sell {qty:g} {t} @ {fill:.2f}", f"closed: {why}", fallback, path=path)
             self.act("D", t, label, why, f"{fill:.2f}", "", "filled" + (f"; P/L ${pnl:,.2f}" if pnl is not None else ""))
         return True
 

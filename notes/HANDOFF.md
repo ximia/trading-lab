@@ -3,6 +3,10 @@
 Last updated: 2026-12-12 weekly review (CW confirmed, C2 on watch, #8 rejected, new #25 thin-strike guard).
 Update this file whenever the plan changes.
 
+- Dec 14 auditor: fixed D's IBS cap counting shares the same run had just sold (DIA buy wrongly skipped after the
+  QQQ/IWM 5-day exits); new self-check. Waiting on C (low): IBS exit-day re-entry like the research (barely matters),
+  and a price floor for take-profit closes (E's QQQ spread mid looks inflated after the bell; C2 uses the same trigger).
+
 - Dec 12 weekly review (results/2026-12-12-weekly-review.md): total -$551 (-1.57%) on $35,000 of virtual bankrolls,
   9 closed trades (too few). D -8.3% ($4,585; floor $4,000), B -2.4% (probation: 2 of 10 trades, $49/round trip, PF 0),
   E -0.3%, C/C2/CW flat (no signals under the 200-day). Live round trips cost ~$27 vs mid = paper-cost level.

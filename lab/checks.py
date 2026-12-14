@@ -154,6 +154,18 @@ def run_checks(broker, orders, signals, today, trading_days, mode, actions=(), l
                         not any(x["tag"] in tags and x["ticker"] == t for x in book["open"]):
                     out.append(_p("medium", f"{s['key']} {t}: entry signal but no trade and no reason logged"))
 
+    # 5b. D IBS: a buy skipped for the open cap while the account holds fewer IBS positions (Dec 14 audit)
+    if live:
+        W = C.WILD
+        ibs_open = sum(1 for q in leg_nets([o for o in orders
+                                            if tag_of(o.get("client_order_id")) == W["ibs_tag"]]).values() if q)
+        for a in actions:
+            if a.get("strategy") == "D" and "IBS positions already open" in str(a.get("result")) and \
+                    ibs_open < W["ibs_max_open"]:
+                out.append(_p("medium", f"D IBS {a['ticker']}: buy skipped for the {W['ibs_max_open']}-open cap "
+                                        f"but only {ibs_open} IBS position(s) are open after the run",
+                              a.get("what", "")))
+
     # 6. ledger vs Alpaca fills
     rows = [r for r in ledger.read(ledger_path) if r.get("strategy_tag") in C.SPREAD_TAGS]
     start = pd.Timestamp(C.START).date()

@@ -5,6 +5,24 @@ and one lesson for the next plan. Read this before writing plans/E.json.
 
 (No closed E trades yet. E started Monday, Dec 7, 2026.)
 
+## 2026-12-14 (process note: no trade closed; S&P -1.2%, back in a correction)
+- QQQ Jan 22 2027 669/663 put debit (paid 3.51): QQQ -1.37% to 631.80, bear engulfing, closed at 0% of the range,
+  under its 20-day 648.96, 50-day 686.34 and 200-day 686.23; 677 invalidation 7.2% away. Thesis intact: keep.
+  After-bell quotes 669 41.35/44.30, 663 36.48/37.83: mid 5.67 (+62%) but natural only 3.52 (break-even); one
+  common volatility prices it ~4.2-4.5 (+20-27%, auditor). Tuesday's 10:10 ET check may fire the +50% take-profit
+  on that lopsided mid and then walk the close down toward natural. That is an executor question (price floor for
+  take-profit closes), waiting on C; nothing in E.json can stop it short of closing the trade.
+- No new idea for Tue Dec 15. Only the bear side lines up (Fed hiking, banks and chips fading, everything under its
+  200-day), and E already holds that bet through QQQ. The cleanest single-stock bear, NVDA (new 52-week low 123.54,
+  closed 123.62 at 1% of the range; 10-Q showed ineffective controls, export probes, class actions), cannot be bought
+  in a useful shape: implied vol ~60%, so the executor's Jan 29 spread is 135/130 puts at ~3.89 natural ($389) on $5
+  wide = max gain $111 (29%); the +50% take-profit (5.84) is above the width, so it can never fire. Risk $389 to make
+  $111 needs a ~78% hit rate. Micron reports Thursday (chip catalyst). SPY, IWM and GOOGL bear spreads would sell
+  into RSI(2) 8.0 / 4.8 / 1.5, only 1.5% / 1.8% / 1.7% above support (686.75 / 256.32 / 262.07).
+- Lesson: in high implied vol the 0.60/0.30 picker turns a good bear idea into an in-the-money $5 spread with a
+  capped, small gain. Before planning a name, price the spread the executor will really pick and check that the
+  +50% exit fits under the width (cost under ~2/3 of the width). Same shape problem as BACKLOG #22.
+
 ## 2026-12-11 (process note: no trade closed; the MSFT plan never placed)
 - MSFT put debit (plan for Fri Dec 11, $400): never placed. All three tries said no spread fit: MSFT's $5-strike
   quotes are $2-3 wide a leg, so even the narrowest 460/455 cost $5.86 at natural, more than its $5 width.

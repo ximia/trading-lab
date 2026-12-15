@@ -1,7 +1,16 @@
 # Handoff: where the lab stands and what's next
 
-Last updated: 2026-12-12 weekly review (CW confirmed, C2 on watch, #8 rejected, new #25 thin-strike guard).
+Last updated: 2026-12-14 evening research (#25 thin-strike guard failed; no E idea for Dec 15). Before that: 2026-12-12 weekly review (CW confirmed, C2 on watch, #8 rejected, new #25 thin-strike guard).
 Update this file whenever the plan changes.
+
+- Dec 14 evening research: BACKLOG #25 thin-strike guard tested and FAILED (results/2026-12-14-strike-guard.md):
+  all 6 versions lose on the trades they add in 2024-25 (doubled-cost PF 0.61-0.82); keep skipping signals whose
+  strikes can't be traded. C2's ETFs had no trade at the model strike on 48% of signals (supports C2's retire test).
+  New manual job research-guard.yml (read-only data; delete with research-scalper/condor after the weekly review).
+  E plan Tue Dec 15: no new idea (only the bear side lines up and E already holds it via QQQ; NVDA's 60% implied vol
+  makes the executor's spread a capped $389-to-make-$111 bet). E keeps QQQ: watch Tuesday's 10:10 ET take-profit on
+  the inflated mid (auditor proposal, C). D $4,552 (-9%), every part negative on 10 closed trades; floor $4,000 is
+  $552 away. Next evening idea: #18 if C OKs it, else #12 (MES futures) or #9.
 
 - Dec 14 auditor: fixed D's IBS cap counting shares the same run had just sold (DIA buy wrongly skipped after the
   QQQ/IWM 5-day exits); new self-check. Waiting on C (low): IBS exit-day re-entry like the research (barely matters),

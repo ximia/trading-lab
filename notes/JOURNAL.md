@@ -2,6 +2,34 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-14 (evening research, 4:45 PT)
+- Market: S&P 500 -1.2% to 6,984.58 (back in a correction, 10.7% under its Oct 6 record), Nasdaq -1.2% to 23,308.75,
+  Dow -1.0% to 48,499.55, Russell -0.97% to 2,620.58; VIX 24.61 (+1.36), 10-yr 4.86%. A ~1% morning gain faded to the
+  lows: banks on more-hikes worries (Fed hiked last week; Musalem: more to come; JPM -2.9%), AI chips gave up gains
+  (Broadcom +4.4% -> -0.8%, Micron +6.6% -> -2.3%). Oracle beat after the bell (+3-4% late). SPY 697.43, QQQ 631.80,
+  IWM 260.92 closed at 0-1% of the day's range, SPY/QQQ bear engulfing; all still 5-8% under their 200-day (no trend
+  change). Tue Dec 15: PPI + Empire State (Anthropic lock-up ends); Wed retail sales; Thu Micron; Fri quad witching.
+- E: keeps QQQ Jan 22 669/663 put debit (thesis intact; 677 invalidation 7.2% away). Mid 5.67 (+62%) is inflated by
+  a 2.95-wide quote on the 669 leg (natural 3.52 = break-even): Tuesday's 10:10 ET check may fire the take-profit on
+  it and walk the close toward natural (auditor's proposal: price floor, C decides). NO new idea for Tue Dec 15
+  (plans/E.json empty): only the bear side lines up and E already holds it; NVDA (new 52-week low 123.54, closed at
+  1% of range, 10-Q control/export problems) would be Jan 29 135/130 puts at ~$389 natural for at most $111 (IV ~60%,
+  +50% exit above the width, impossible); SPY/IWM/GOOGL sit 1.5-1.8% above support with RSI(2) 8.0/4.8/1.5.
+  E_LESSONS note added (no E trade closed).
+- D ($4,552.15, -9.0%; floor $4,000 is $552 away, ~7 days at the -$75/day pace so far): dip 0/2 -$188, breakout
+  1/6 -$157 (PF 0.42), IBS 0/2 -$103; open IWM Dec 24 257/252 spread ~-$28. No part is working yet, but 10 closed
+  trades say nothing (bench rule needs 15 per part). Nothing broken besides the IBS cap bug the auditor fixed today.
+  No new rule proposal.
+- Research: BACKLOG #25 thin-strike guard FAILED (results/2026-12-14-strike-guard.md; lab/strike_guard.py; 16,503
+  daily option bars fetched by the new read-only job research-guard.yml into data/options/guard_put_bars.csv).
+  828 signals 2024-26; the model pair had no trade on 10% of B/C/D signals, 48% of C2's, 76% on 5 extra sector ETFs.
+  6 versions ($1/$2/$3 away x tie lower/higher): every one loses on the trades it adds in 2024-25 (doubled-cost PF
+  0.61-0.82, 42-80 trades); 2026 0.87-2.12 (noise; best all-years 1.08 on 117). Moving a strike $1 by itself is
+  noise (87 pairs, flips by period). Keep skipping untradable pairs; supports C2's retire test. 87 tests pass.
+- Next: Tue watch E's 10:10 ET take-profit check, B's SPY/QQQ exits, first IBS buys after the cap fix. Next evening
+  idea: #18 (patient orders) if C OKs it, else #12 (MES futures) or #9. research-guard.yml joins the research jobs
+  to delete after the weekly review.
+
 ## 2026-12-14 (auditor, 1:51 PT)
 - Closes (Yahoo): SPY 697.43, QQQ 631.80, IWM 260.92, DIA 485.31, XLK 153.19, XLV 178.40, XLI 162.15; everything
   closed at its low. Trader's signal calls = recomputed RSI(2) at its live prices. No classic trade anywhere

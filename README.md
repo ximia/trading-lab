@@ -28,6 +28,7 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 | `data/` | Price snapshots (daily 10y: SPY, QQQ, IWM, DIA, VIX; SPY and QQQ hourly 2y; SPY 15-min 60d; `data/old/`: SPY, QQQ, IWM daily 2006-2016 for out-of-period checks) |
 | `lab/weekly_robust.py` | Weekly review robustness checks (doubled costs, other tickers, 2007-2016) |
 | `lab/weekly_dec12.py` | Weekly review Dec 12 checks: C2 on 5 new sector ETFs, C2/C at $0.09 a leg, CW neighbors ($7/$8/0.40 delta), #8 overnight on 10 sector ETFs |
+| `lab/strike_guard.py` | BACKLOG #25 thin-strike guard study (failed): nearest tradable strike within $1-3 vs skipping, real option bars (`data/options/guard_put_bars.csv`) |
 | `results/` | Study outputs and write-ups, one file per research round |
 | `ledger/trades.csv` | Every paper trade: Alpaca paper fills, Webull paper trades, rule-only forward test |
 | `notes/` | HANDOFF (status + next step), JOURNAL, BACKLOG, AUDIT_LOG, ALERTS (script self-check problems) |
@@ -81,6 +82,7 @@ Keys live only in repo secrets: `ALPACA_API_KEY`, `ALPACA_SECRET_KEY` (paper), o
 | Clock (outside timer) | every 5 min, 5:00 AM-3:55 PM weekdays | Started by cron-job.org because GitHub's own timer rarely fires here. `lab/clock.py` reads the cron lines above and starts whatever is due (skips anything already started for that slot) |
 | Research - scalper backtest | by hand (or when `lab/scalper.py` changes) | BACKLOG #24 study on 1-minute QQQ + option bars; read-only data, commits only `results/2026-12-10-scalper*` (temporary) |
 | Research - 0DTE condor backtest | by hand (or when `lab/condor.py` changes) | BACKLOG #10 study on 1-minute SPY/QQQ + 0DTE option bars; read-only data, commits only `results/` (temporary) |
+| Research - thin-strike guard | by hand (or when `lab/strike_guard.py` changes) | BACKLOG #25 study: fetches daily option bars for neighbor strikes (read-only data), commits `data/options/guard_put_bars.csv` and `results/2026-12-14-strike-guard*` (temporary) |
 | Check connection | on demand | Confirms the keys reach a PAPER account; tests data and phone alerts |
 | Tests | every push | Offline tests with a simulated Alpaca account |
 

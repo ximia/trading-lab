@@ -53,9 +53,14 @@ def indicators(d):
 
 
 def with_live_price(d, price, today):
-    """Append today's live price as a provisional bar (replacing any partial bar for today)."""
+    """Append today's live price as a provisional bar (replacing any partial bar for today).
+
+    adjclose is measured against the newest bar in the file, so a live price newer than the file is
+    already on that scale (factor 1.0), even on an ex-dividend day when every older close was lowered.
+    Replaying an old day: use that day's own factor (dividends that went ex after it)."""
+    rest = d[d.day >= today]
+    factor = float(rest.adjclose.iloc[0] / rest.close.iloc[0]) if len(rest) else 1.0
     d = d[d.day < today].copy()
-    factor = d.adjclose.iloc[-1] / d.close.iloc[-1]          # 1.0 unless a dividend went ex since
     row = {"ts": pd.Timestamp(today).tz_localize("America/New_York"), "day": today,
            "open": price, "high": price, "low": price, "close": price, "adjclose": price * factor}
     return pd.concat([d, pd.DataFrame([row])], ignore_index=True)

@@ -77,7 +77,11 @@ def build(b, repo="."):
         except BrokerError as e:
             lines.append(f"{t}: data error ({str(e)[:60]})")
             continue
-        y = bars.iloc[-1]
+        try:                                             # quoted prices: bars above are dividend-adjusted
+            raw = b.daily_bars(t, days=15, adjustment="split")
+            y = raw[raw.day < today].iloc[-1]
+        except (BrokerError, IndexError):
+            y = bars.iloc[-1]
         lines.append(f"{t} close {y.close:.2f}  H {y.high:.2f}  L {y.low:.2f}  last {now:.2f}")
         d = indicators(bars).iloc[-1]
         sigs[t] = (bars, d, triggers(bars, today))

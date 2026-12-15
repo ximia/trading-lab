@@ -1,7 +1,12 @@
 # Handoff: where the lab stands and what's next
 
-Last updated: 2026-12-14 evening research (#25 thin-strike guard failed; no E idea for Dec 15). Before that: 2026-12-12 weekly review (CW confirmed, C2 on watch, #8 rejected, new #25 thin-strike guard).
+Last updated: 2026-12-15 auditor (ex-dividend fix in lab.rsi2). Before that: 2026-12-14 evening research (#25 thin-strike guard failed; no E idea for Dec 15). Before that: 2026-12-12 weekly review (CW confirmed, C2 on watch, #8 rejected, new #25 thin-strike guard).
 Update this file whenever the plan changes.
+
+- Dec 15 auditor: all clean. Fixed `lab.rsi2 state` on ex-dividend days (it lowered the live price by the dividend
+  again; the GitHub trader was never affected) and the morning numbers' close on those days. If the data source has
+  not applied the dividend yet, the command still reads low: on ex-dividend days the trader's report wins. The exit
+  retries worked live (B SPY filled on the 3rd extra try), so the 12:38 backup can be turned off when C wants.
 
 - Dec 14 evening research: BACKLOG #25 thin-strike guard tested and FAILED (results/2026-12-14-strike-guard.md):
   all 6 versions lose on the trades they add in 2024-25 (doubled-cost PF 0.61-0.82); keep skipping signals whose

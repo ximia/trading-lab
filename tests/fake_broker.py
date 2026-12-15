@@ -44,6 +44,7 @@ class FakeAlpaca:
         self.orders_ = []
         self.extra_positions = {}
         self.intraday = {}
+        self.ex_dividend_today = {}                      # {symbol: dollars}
         self.calls = []
         self.paper_checked = False
 
@@ -75,8 +76,11 @@ class FakeAlpaca:
         return out
 
     # data
-    def daily_bars(self, symbol, days=600):
+    def daily_bars(self, symbol, days=600, adjustment="all"):
         closes = self.closes[symbol]
+        if adjustment == "all" and symbol in self.ex_dividend_today:      # history lowered, like Alpaca
+            f = 1 - self.ex_dividend_today[symbol] / closes[-1]
+            closes = [c * f for c in closes]
         days_ = business_days(self.today - timedelta(days=1), len(closes))
         rows = [{"t": f"{d}T05:00:00Z", "o": c, "h": c, "l": c, "c": c, "v": 1000} for d, c in zip(days_, closes)]
         return bars_to_frame(rows, symbol)

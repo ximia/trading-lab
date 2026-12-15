@@ -2,6 +2,18 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-15 (auditor, 1:51 PT)
+- All trades, fills, ledger rows, positions and jobs check out; nothing for C to decide. Closes: SPY 688.57,
+  QQQ 626.53, IWM 256.57, DIA 477.56, XLK 152.00, XLV 175.89, XLI 159.19.
+- B closed both spreads on time (-$9, -$83): 4 closed, 0 wins, -$227, $4,773. D: breakout +$16.80, IBS bought
+  3 QQQ + 9 IWM, D $4,568.95 closed P/L (open IWM spread about -$69 at the closing mid). C, C2, CW: no signals.
+- E's QQQ spread: no take-profit today; the lopsided quotes from Monday are gone (mid 5.00 = +42%, exit at 5.27).
+- Low, FIXED: `lab.rsi2 state` counted a dividend as a price drop on ex-dividend days (IWM today: RSI 2.23 vs the
+  right 2.73). The GitHub trader was right and no decision changed. Morning numbers now show the real close on those
+  days too. 3 new tests, 90 pass.
+- Next: Wed Dec 16 D's IWM spread exits (257/252). Ex-dividend days are coming (last December: SPY Dec 19, DIA Dec 19,
+  QQQ Dec 22): on those days trust the trader's report over a Yahoo-based recompute.
+
 ## 2026-12-15 (close check backup, 12:38 PT)
 - Nothing to place. The 12:20 script trader had already closed both B spreads on their exit day: QQQ 613/608 at 1.21
   debit (-$9), SPY 685/680 at 1.75 debit (-$83). Alpaca fills, positions and ledger agree. B flat: 4 closed, 0 wins,

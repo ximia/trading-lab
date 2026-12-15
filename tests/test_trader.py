@@ -328,6 +328,17 @@ def test_morning_message_builds(monkeypatch):
     assert title.startswith("Morning numbers") and "Open lab spreads" in text and "bps SPY" in text
 
 
+def test_morning_message_shows_quoted_closes_on_an_ex_dividend_day(monkeypatch):
+    from lab import morning
+    from lab.morning import build
+    monkeypatch.setattr(morning, "fetch_vix", lambda: 17.5)
+    fake = dip_market()
+    fake.closes["IWM"] = fake.closes["IWM"][:-1] + [260.92]
+    fake.ex_dividend_today["IWM"] = 1.05
+    _, text = build(fake)
+    assert "IWM close 260.92" in text                # what C sees on a chart, not the adjusted 259.87
+
+
 # ---------------------------------------------------------------------- data refresh
 NIGHT = __import__("pandas").Timestamp("2026-12-04 23:00", tz="UTC")
 

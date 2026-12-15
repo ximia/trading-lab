@@ -2,6 +2,17 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-15 (close check backup, 12:38 PT)
+- Nothing to place. The 12:20 script trader had already closed both B spreads on their exit day: QQQ 613/608 at 1.21
+  debit (-$9), SPY 685/680 at 1.75 debit (-$83). Alpaca fills, positions and ledger agree. B flat: 4 closed, 0 wins,
+  -$227, virtual $4,773. C flat, $5,000. No A or orb orders.
+- Live 12:38 PT: SPY 692.01 RSI(2) 4.58, QQQ 631.05 RSI(2) 23.32, IWM 257.39 RSI(2) 2.07. All three under their 200-day,
+  so no classic entry; loose SPY and QQQ are under 25 but there is no same-day re-entry on an exit day.
+- First live use of the Dec 9 exit retries: the SPY close sat unfilled at natural 1.60, and the third extra try
+  (id lps-SPY-20261215-close-r5) filled at 1.75. That was the condition in HANDOFF (Dec 9) for keeping this 12:38
+  backup on; turning it off is C's call.
+- Next: B can take a new loose signal from tomorrow's close.
+
 ## 2026-12-14 (evening research, 4:45 PT)
 - Market: S&P 500 -1.2% to 6,984.58 (back in a correction, 10.7% under its Oct 6 record), Nasdaq -1.2% to 23,308.75,
   Dow -1.0% to 48,499.55, Russell -0.97% to 2,620.58; VIX 24.61 (+1.36), 10-yr 4.86%. A ~1% morning gain faded to the

@@ -1,0 +1,45 @@
+name: Research - E spread shape (manual)
+# BACKLOG #22 (lab/e_shape.py): which debit-spread shape should strategy E buy with its $400-500 budget?
+# Research only: reads Alpaca stock and option bars (no account or order calls) and commits compact daily
+# volatility curves (data/options/shape_curves.csv.gz) plus the results files. No schedule: runs by hand or when
+# this workflow file changes. Temporary: delete with the other research-*.yml jobs after the weekly review.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/research-shape.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-shape
+  cancel-in-progress: true
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Fetch option and stock bars, fit the daily curves (read-only market data)
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python -u -m lab.e_shape fetch data/options/shape_curves.csv.gz
+      - name: Score
+        run: python -m lab.e_shape score data/options/shape_curves.csv.gz results/2026-12-15-e-shape
+      - name: Save the curves and results
+        if: always()
+        run: |
+          .github/save-to-repo.sh "research - BACKLOG 22 E spread shape curves and results" data/options/shape_curves.csv.gz results

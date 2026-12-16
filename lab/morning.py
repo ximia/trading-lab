@@ -150,7 +150,18 @@ def build(b, repo="."):
     return f"Morning numbers {today:%a %b %d}", "\n".join(lines)
 
 
+def late_timer(event, now):
+    """True for a run GitHub's own timer started at the wrong time of day (it fires hours late: Dec 16 it ran at
+    10:37 PM and 1:47 PM PT). Those numbers are old or labelled with the wrong day. The outside clock and manual
+    runs (workflow_dispatch) always go through."""
+    t = now.tz_convert(NY)
+    return event == "schedule" and not (8 * 60 <= t.hour * 60 + t.minute < 9 * 60 + 30)
+
+
 def main():
+    if late_timer(os.environ.get("GITHUB_EVENT_NAME", ""), pd.Timestamp.now(tz="UTC")):
+        print("GitHub's late timer, not the morning: no morning numbers.")
+        return 0
     b = Alpaca()
     b.assert_paper()
     title, text = build(b)

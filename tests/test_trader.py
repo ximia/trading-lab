@@ -316,6 +316,16 @@ def test_morning_trigger_prices_match_the_signal_rules():
     assert r_hi["price_used"] > r_hi["sma5"]
 
 
+def test_morning_skips_githubs_late_timer_only():
+    from lab.morning import late_timer
+    ts = lambda x: pd.Timestamp(x, tz="UTC")
+    assert late_timer("schedule", ts("2026-12-16 06:37"))                # 1:37 AM ET
+    assert late_timer("schedule", ts("2026-12-16 21:47"))                # 4:47 PM ET, after the close
+    assert not late_timer("schedule", ts("2026-12-16 13:20"))            # on time, winter (8:20 AM ET)
+    assert not late_timer("schedule", ts("2026-07-15 13:20"))            # on time, summer (9:20 AM ET)
+    assert not late_timer("workflow_dispatch", ts("2026-12-16 21:47"))   # outside clock or by hand: always
+
+
 def test_morning_message_builds(monkeypatch):
     from lab import morning
     from lab.morning import build

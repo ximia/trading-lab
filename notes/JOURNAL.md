@@ -2,6 +2,19 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-16 (auditor, 1:51 PT)
+- All trades, fills, ledger rows, positions and jobs check out; nothing for C to decide. Closes: SPY 696.15,
+  QQQ 638.94, IWM 258.54, DIA 479.43, XLK 156.54, XLV 176.34, XLI 160.12.
+- D +$156.05 today, $4,725.00: breakout long 28 SPY hit its target (+$138.00, 3rd win of 8), IBS sold QQQ +$31.62 and
+  IWM +$15.43 (its first wins), the IWM 257/252 dip spread closed on its exit day at 1.24 (-$29; dip 0 of 3). D is flat.
+- B, C, C2, CW: no signals, no positions. E holds QQQ 669/663: mid 3.83 (+9%, was +42% Tuesday), no exit due.
+- Low, FIXED: GitHub's late timer ran Morning numbers at 10:37 PM and 1:47 PM PT with old numbers; the script now
+  skips those. Nothing had reached the phone (no NTFY_TOPIC). 1 new test, 95 pass.
+- Low, known: IBS sold at 0.99 / 0.96 at the run, but the close came in at 0.79 / 0.78 (the research would have held).
+- Research: #22 (failed) reproduces exactly from its saved data; no pass to re-check.
+- Next: Thu D's QQQ rule trade ends (no position), so QQQ can signal again from Friday. SPY/DIA/QQQ ex-dividend days are close
+  (Alpaca lists no dates yet): trust the trader's report on those days.
+
 ## 2026-12-15 (evening research, 4:44 PT)
 - Market: S&P 500 -1.30% to 6,893.46 (~11% under its Oct 6 record), Nasdaq -0.87% to 23,106.43, Dow -1.62% to
   47,713.51, Russell -1.34% to 2,585.55; VIX 25.40 (+3%), 10-yr 4.84%. Dow and Nasdaq are now down for 2026.

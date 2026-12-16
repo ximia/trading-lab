@@ -1,7 +1,10 @@
 # Handoff: where the lab stands and what's next
 
-Last updated: 2026-12-15 evening research (#22 E spread shape failed, keep the live shape; no E idea for Dec 16). Before that: 2026-12-15 auditor (ex-dividend fix in lab.rsi2). Before that: 2026-12-14 evening research (#25 thin-strike guard failed; no E idea for Dec 15). Before that: 2026-12-12 weekly review (CW confirmed, C2 on watch, #8 rejected, new #25 thin-strike guard).
+Last updated: 2026-12-16 auditor (all clean; morning numbers skip GitHub's late timer). Before that: 2026-12-15 evening research (#22 E spread shape failed, keep the live shape; no E idea for Dec 16). Before that: 2026-12-15 auditor (ex-dividend fix in lab.rsi2). Before that: 2026-12-14 evening research (#25 thin-strike guard failed; no E idea for Dec 15). Before that: 2026-12-12 weekly review (CW confirmed, C2 on watch, #8 rejected, new #25 thin-strike guard).
 Update this file whenever the plan changes.
+
+- Dec 16 auditor: all clean. D +$156 today, $4,725 and flat (breakout target +$138, IBS QQQ/IWM +$47, IWM dip -$29);
+  B, C, C2, CW flat; E's QQQ spread back to +9% at mid (3.83). Morning numbers now ignore GitHub's late timer.
 
 - Dec 15 evening research: BACKLOG #22 (a different spread shape for E) tested and FAILED (results/2026-12-15-e-shape.md):
   0 of 4 checks beat the live 0.60/0.30 picker on 2026. Nothing for C to approve. Useful number: E must be right on

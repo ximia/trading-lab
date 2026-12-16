@@ -2,6 +2,30 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-15 (evening research, 4:44 PT)
+- Market: S&P 500 -1.30% to 6,893.46 (~11% under its Oct 6 record), Nasdaq -0.87% to 23,106.43, Dow -1.62% to
+  47,713.51, Russell -1.34% to 2,585.55; VIX 25.40 (+3%), 10-yr 4.84%. Dow and Nasdaq are now down for 2026.
+  Why: core PPI +0.4% vs +0.2% expected (headline -0.1%), so a January Fed hike is priced ~80%; NVDA -3.6% to a 52-week
+  low 119.22 (Reuters: some China chips halted); AI-financing worries again, Oracle's +9.9% did not spread. Volatility
+  up a little, no trend change: SPY 6.1%, QQQ 8.6%, IWM 7.8% under their 200-day, all closed at 1-3% of the range.
+  Wed Dec 16: retail sales 8:30 ET (forecast 0.0%), industrial production 9:15, flash PMIs 9:45, Fed's Bowman 9:00;
+  Lennar after the close. Thu: Micron + Nike after the close, BoE/ECB. Fri: BoJ, quarterly options expiration.
+  None of E's 7 stocks report before late January.
+- E: NO new idea for Wed Dec 16 (plans/E.json empty), keeps QQQ Jan 22 669/663 put debit: mid 5.00 vs 3.51 paid (+42%),
+  natural 4.20 (+20%), thesis intact (677 invalidation 8.1% away), close_ids empty. News and trend are bearish but
+  the levels are not: SPY, IWM and GOOGL sit 0.2-0.5% above their November or 52-week lows at RSI(2) 3.6 / 2.1 / 0.7, and after
+  closes like that (2007-2026) SPY was lower 20 days later only 28% of the time, IWM 35%. No E trade closed today.
+- D ($4,568.95 closed P/L, -8.6%; ~$4,479 with open trades at the closing marks): dip 0/2 -$188 (IWM 257/252 open,
+  ~-$69, exits Wed), breakout 2/7 -$140 (PF 0.48, today +$16.80), IBS 0/2 -$103 (3 QQQ ~-$13, 9 IWM ~-$9 open).
+  No part is working yet; 11 closed trades, none near the 15 per part needed to judge. Nothing broken, no proposal.
+- Research: #18 needs C's OK and #21 needs more live trades, so BACKLOG #22 was next. E spread shape: FAIL
+  (results/2026-12-15-e-shape.md; lab/e_shape.py; 4 new tests; read-only job research-shape.yml). 10 versions, same
+  weekly entries for each, 140 weeks, real option trades turned into one volatility curve a day. 0.50 delta won on
+  2024-25 (PF 0.96 vs live 0.91 at doubled cost) and lost on unseen 2026 (0.83 vs 0.99); 0 of 4 checks beat the live
+  shape. Break-even hit rate at live fill costs: 57% (live shape) to 60%. Keep the shape. 94 tests pass.
+- Next: Wed watch E's +50% exit (mid 5.27) and D's IWM spread exit. Next evening idea: #18 if C OKs it, else #12 or #9.
+  A long Actions fetch (95 min) ate most of tonight: next time fetch fewer tickers or split it in two.
+
 ## 2026-12-15 (auditor, 1:51 PT)
 - All trades, fills, ledger rows, positions and jobs check out; nothing for C to decide. Closes: SPY 688.57,
   QQQ 626.53, IWM 256.57, DIA 477.56, XLK 152.00, XLV 175.89, XLI 159.19.

@@ -38,6 +38,7 @@ import json
 import math
 import os
 import sys
+import time
 from datetime import date, timedelta
 from statistics import NormalDist
 
@@ -183,8 +184,10 @@ def parse(sym):
 
 
 # ---------------------------------------------------------------------------------------------- fetch
-def fetch(out_csv):
-    """One row per ticker x entry week x day: stock price of the last hour, the fitted curve, traded strikes."""
+def fetch(out_csv, budget_min=95):
+    """One row per ticker x entry week x day: stock price of the last hour, the fitted curve, traded strikes.
+    Saves as it goes; run it again to continue where a stopped run left off."""
+    t0 = time.time()
     from lab.scalper import Fetcher
     f = Fetcher()
     spot = {}
@@ -205,6 +208,13 @@ def fetch(out_csv):
     vix = load_csv("data/vix_daily.csv").set_index("day").close
     tdays = set(d["SPY"].index)
     rows, log = [], []
+    if os.path.exists(out_csv):
+        rows = pd.read_csv(out_csv, keep_default_na=False, na_values=[""]).to_dict("records")
+    done = {str(x["entry"]) for x in rows}
+
+    def save():
+        os.makedirs(os.path.dirname(out_csv) or ".", exist_ok=True)
+        pd.DataFrame(rows).to_csv(out_csv, index=False)
 
     def grab(todo):
         """todo: [(ticker, entry, expiration, symbols)] of one week -> {symbol: {day: (vw, volume)}}, {symbol: days}"""
@@ -228,6 +238,11 @@ def fetch(out_csv):
         return last, seen
 
     for wk in weeks(tdays):
+        if str(wk) in done:
+            continue
+        if time.time() - t0 > budget_min * 60:
+            print(f"time budget used at {wk}: run again to continue", flush=True)
+            break
         pending = {t: 0 for t in TICKERS}
         while pending:
             todo = []
@@ -263,8 +278,8 @@ def fetch(out_csv):
                                      calls=listed["C"] if day == wk else "", puts=listed["P"] if day == wk else ""))
             pending = again
         print(f"{wk}: {len(rows)} curve rows, {f.calls} requests", flush=True)
-    os.makedirs(os.path.dirname(out_csv) or ".", exist_ok=True)
-    pd.DataFrame(rows).to_csv(out_csv, index=False)
+        save()
+    save()
     print(f"saved {len(rows)} rows to {out_csv}; not priced: {len(log)} {log[:12]}")
 
 
@@ -414,6 +429,28 @@ def tables(df):
     return out
 
 
+def paired(df):
+    """Same entries, every shape that fits: average P/L (doubled cost) minus the live shape's, with a 95% range from
+    re-drawing whole weeks (trades in one week move together). Added after the design, as a noise check only."""
+    rng, rows = np.random.default_rng(22), []
+    for grp in ("main", "stocks"):
+        for per in ("2024-25", "2026", "all"):
+            g = df[(df.group == grp) & (df.cap == 500) & (df.status == "ok")]
+            g = g if per == "all" else g[g.period == per]
+            w = g.pivot_table(index=["entry", "ticker", "kind"], columns="long_delta", values="pnl_doubled").dropna()
+            if not len(w):
+                continue
+            for ld in LONGS[1:]:
+                diff = (w[ld] - w[0.60]).groupby("entry")
+                tot, n = diff.sum().to_numpy(), diff.count().to_numpy()
+                i = rng.integers(0, len(n), (4000, len(n)))
+                boot = tot[i].sum(1) / n[i].sum(1)
+                rows.append(dict(group=grp, period=per, long_delta=ld, n=len(w), live_avg=round(w[0.60].mean(), 1),
+                                 avg=round(w[ld].mean(), 1), diff=round((w[ld] - w[0.60]).mean(), 1),
+                                 lo=round(np.percentile(boot, 2.5), 1), hi=round(np.percentile(boot, 97.5), 1)))
+    return pd.DataFrame(rows)
+
+
 def verdict(res):
     """The decision rule from the docstring, on the main tickers at doubled cost."""
     m = res[(res.group == "main") & (res.proxy == "pooled")].set_index(["period", "cap", "long_delta"])
@@ -436,6 +473,7 @@ def verdict(res):
 def score(curves, out):
     df = trades(curves)
     t = tables(df)
+    t["paired"] = paired(df)
     v = verdict(t["results"])
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     df.to_csv(out + "-trades.csv.gz", index=False)

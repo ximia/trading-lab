@@ -1,7 +1,16 @@
 # Handoff: where the lab stands and what's next
 
-Last updated: 2026-12-15 auditor (ex-dividend fix in lab.rsi2). Before that: 2026-12-14 evening research (#25 thin-strike guard failed; no E idea for Dec 15). Before that: 2026-12-12 weekly review (CW confirmed, C2 on watch, #8 rejected, new #25 thin-strike guard).
+Last updated: 2026-12-15 evening research (#22 E spread shape failed, keep the live shape; no E idea for Dec 16). Before that: 2026-12-15 auditor (ex-dividend fix in lab.rsi2). Before that: 2026-12-14 evening research (#25 thin-strike guard failed; no E idea for Dec 15). Before that: 2026-12-12 weekly review (CW confirmed, C2 on watch, #8 rejected, new #25 thin-strike guard).
 Update this file whenever the plan changes.
+
+- Dec 15 evening research: BACKLOG #22 (a different spread shape for E) tested and FAILED (results/2026-12-15-e-shape.md):
+  0 of 4 checks beat the live 0.60/0.30 picker on 2026. Nothing for C to approve. Useful number: E must be right on
+  direction ~57% of the time at live fill costs to break even, whatever the shape. New manual job research-shape.yml
+  (read-only data, took ~95 min; delete with the other research-*.yml jobs after the weekly review; its fetch can now be
+  stopped and continued, tested offline only). E plan Wed Dec 16: no new idea, keeps QQQ (+42% mid, +20% natural; exits
+  at mid 5.27). If the market bounces toward its 20-day average and stalls, IWM is the name that fits E's cap best.
+  D $4,569 closed P/L, about $4,479 with open trades marked; floor $4,000. Wed: D's IWM 257/252 spread exits.
+  Next evening idea: #18 if C OKs it, else #12 (MES futures) or #9.
 
 - Dec 15 auditor: all clean. Fixed `lab.rsi2 state` on ex-dividend days (it lowered the live price by the dividend
   again; the GitHub trader was never affected) and the morning numbers' close on those days. If the data source has

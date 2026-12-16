@@ -1,0 +1,46 @@
+{
+ "best_on_build": 0.5,
+ "build_pf": {
+  "0.6": 0.91,
+  "0.55": 0.92,
+  "0.5": 0.96,
+  "0.45": 0.92,
+  "0.4": 0.93
+ },
+ "live_2026": {
+  "pf": 0.99,
+  "avg": -1.0
+ },
+ "checks_2026": {
+  "0.50/$500": {
+   "pf": 0.83,
+   "live_pf": 0.99,
+   "avg": -23.9,
+   "live_avg": -1.0,
+   "beats": false
+  },
+  "0.45/$500": {
+   "pf": 0.95,
+   "live_pf": 0.99,
+   "avg": -6.6,
+   "live_avg": -1.0,
+   "beats": false
+  },
+  "0.55/$500": {
+   "pf": 0.92,
+   "live_pf": 0.99,
+   "avg": -10.2,
+   "live_avg": -1.0,
+   "beats": false
+  },
+  "0.50/$400": {
+   "pf": 0.84,
+   "live_pf": 1.0,
+   "avg": -17.2,
+   "live_avg": 0.4,
+   "beats": false
+  }
+ },
+ "better_than_live_on_build": true,
+ "recommend": false
+}

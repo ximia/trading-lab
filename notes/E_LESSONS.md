@@ -5,6 +5,24 @@ and one lesson for the next plan. Read this before writing plans/E.json.
 
 (No closed E trades yet. E started Monday, Dec 7, 2026.)
 
+## 2026-12-15 (process note: no trade closed; S&P -1.3%, Dow and Nasdaq now down for 2026)
+- QQQ Jan 22 2027 669/663 put debit (paid 3.51): QQQ -0.83% to 626.53, closed at 1% of the range, under its 20-day
+  647.20, 50-day 683.75 and 200-day 685.50; 677 invalidation 8.1% away. Thesis intact: keep. Closing quotes
+  669 46.60/47.40, 663 41.60/42.40: mid 5.00 (+42%), natural 4.20 (+20%). The +50% exit needs a mid of 5.27; that is
+  $27 more, on a spread that can never be worth more than 6.00. Monday's lopsided +62% did not trigger a false exit.
+- No new idea for Wed Dec 16. News and trend point down (hot core PPI +0.4% vs 0.2%, January hike odds ~80%, NVDA
+  halting some China chips), but the levels say "late": SPY 688.57 is 0.3% above its Nov 20 low (686.75), IWM 256.57
+  is 0.5% above its (255.28), GOOGL 262.57 sits on its 52-week low (262.07), RSI(2) 3.6 / 2.1 / 0.7. Checked on
+  2007-2026 data: after closes 3%+ under the 200-day with RSI(2) under 5, SPY was LOWER 20 days later only 28% of the
+  time (68 cases, avg +3.5%) and IWM 35% (104 cases, avg +2.3%). Cases bunch up in 2008, 2011, 2020 and 2022, so it
+  is context, not a rule, but it argues against opening a new 45-day bear trade at the low. No bull idea either: the
+  trend and the news are both against it. Retail sales come out at 8:30 ET, before E's ~10:10 ET entry.
+- Executor fit at tonight's closing quotes (Jan 29 puts, $500 cap, natural): IWM 263/252 $470 on $11 (43% of the
+  width: a healthy shape), NVDA 125/120 $290 on $5 (58%), GOOGL 270/265 $460 on $5 (92%: useless).
+- Lesson: the bear plan to want was the one E already has, opened Dec 8 near 650. After a 5% drop in 5 days, a second bear
+  trade is a worse price for the same bet. If the market bounces toward the 20-day averages (SPY ~720, IWM ~268) and
+  stalls there, IWM is the cleanest name to plan: it fits the cap with a good shape.
+
 ## 2026-12-14 (process note: no trade closed; S&P -1.2%, back in a correction)
 - QQQ Jan 22 2027 669/663 put debit (paid 3.51): QQQ -1.37% to 631.80, bear engulfing, closed at 0% of the range,
   under its 20-day 648.96, 50-day 686.34 and 200-day 686.23; 677 invalidation 7.2% away. Thesis intact: keep.

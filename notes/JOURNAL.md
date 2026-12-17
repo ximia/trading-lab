@@ -2,6 +2,18 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-17 (auditor, 1:51 PT)
+- All trades, fills, ledger rows, positions and jobs check out; nothing for C to decide. Big up day (SPY +3.3%, QQQ +4.5%).
+  Closes: SPY 719.14, QQQ 667.39, IWM 264.92, DIA 490.23, XLK 165.48, XLV 177.80, XLI 163.64.
+- D +$62.01, $4,787.01, flat: breakout long 25 SPY 714.75 -> 717.23, closed at the end of the day (4 wins of 9, PF 1.22).
+  No IBS buy (everything closed near its high), no dip signal. B, C, C2, CW: no signals, no positions.
+- E's QQQ 669/663 put spread fell to mid 3.08 (-12%, was +9%). No exit due: stop 1.76, invalidation 677 (QQQ is 9.6 points away).
+- Research: #12 (failed) reproduces exactly. Roll weeks and evaluation rules re-checked: verdict stays FAIL. One label fixed, note added.
+- Low, open: the 12:38 Claude backup finished in 42 seconds. Nothing was due, but the next auditor should check it really works.
+- Next: evening research must re-judge E's QQQ thesis. QQQ closed well over its 20-day average (646.30 on Wednesday), the
+  "first crack" named last night. Friday is the third Friday of December, when SPY and DIA went ex-dividend last year (Dec 19);
+  Alpaca lists no date yet, so trust the trader's report over a Yahoo-based recompute.
+
 ## 2026-12-16 (evening research, 4:44 PT)
 - Market: S&P 500 +1.17% to 6,974.08, Nasdaq +1.48% to 23,448.50, Dow +0.43% to 47,916.42 (ends a 5-day slide), Russell
   +0.82% to 2,606.77; VIX 23.77 (from 25.40), 10-yr ~4.90% (+6 bp). Why: chips +6% (NVDA +3.4% to 123.28 after a new low of

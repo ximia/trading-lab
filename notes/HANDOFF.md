@@ -1,7 +1,12 @@
 # Handoff: where the lab stands and what's next
 
-Last updated: 2026-12-16 evening research (#12 futures failed for the prop account; no E idea for Dec 17). Before that: 2026-12-16 auditor (all clean; morning numbers skip GitHub's late timer). Before that: 2026-12-15 evening research (#22 E spread shape failed, keep the live shape; no E idea for Dec 16). Before that: 2026-12-15 auditor (ex-dividend fix in lab.rsi2). Before that: 2026-12-14 evening research (#25 thin-strike guard failed; no E idea for Dec 15). Before that: 2026-12-12 weekly review (CW confirmed, C2 on watch, #8 rejected, new #25 thin-strike guard).
+Last updated: 2026-12-17 auditor (all clean; E's QQQ thesis needs a fresh look tonight). Before that: 2026-12-16 evening research (#12 futures failed for the prop account; no E idea for Dec 17). Before that: 2026-12-16 auditor (all clean; morning numbers skip GitHub's late timer). Before that: 2026-12-15 evening research (#22 E spread shape failed, keep the live shape; no E idea for Dec 16). Before that: 2026-12-15 auditor (ex-dividend fix in lab.rsi2). Before that: 2026-12-14 evening research (#25 thin-strike guard failed; no E idea for Dec 15). Before that: 2026-12-12 weekly review (CW confirmed, C2 on watch, #8 rejected, new #25 thin-strike guard).
 Update this file whenever the plan changes.
+
+- Dec 17 auditor: all clean. Big up day (QQQ +4.5% to 667.39). D +$62, $4,787 and flat; B, C, C2, CW flat. E's QQQ put spread is at
+  mid 3.08 (-12%), QQQ closed over its 20-day average (the "first crack") and 1.4% under the 677 invalidation: evening research
+  decides whether the thesis still holds. #12 futures re-checked: FAIL stands (replayed in random order: 28% pass vs 26% for
+  always long). Open question: the 12:38 backup ran only 42 seconds today, so check it before relying on it.
 
 - Dec 16 evening research: BACKLOG #12 (micro futures for C's prop account) tested and FAILED for that account
   (results/2026-12-16-futures.md): it must be flat by 4:45 PM ET, the lab's winners need to hold for days, and the legal

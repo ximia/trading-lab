@@ -2,6 +2,32 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-16 (evening research, 4:44 PT)
+- Market: S&P 500 +1.17% to 6,974.08, Nasdaq +1.48% to 23,448.50, Dow +0.43% to 47,916.42 (ends a 5-day slide), Russell
+  +0.82% to 2,606.77; VIX 23.77 (from 25.40), 10-yr ~4.90% (+6 bp). Why: chips +6% (NVDA +3.4% to 123.28 after a new low of
+  118.25, AMD +9.3%, Micron +7.9%) on China's readout that the US will export more chips (no US decision seen) and an
+  Apple-Micron supply deal (~$8.5B); retail sales flat as expected. A bounce, no trend change: SPY 5.3%, QQQ 6.9%,
+  IWM 7.7% under their 200-day averages.
+  Thu Dec 17: BoE 7:00 and ECB 8:15 ET (hikes expected), jobless claims (195K), Philly Fed (11.8) and housing starts 8:30,
+  Lutnick's chip-export hearing 9:00, Micron (options priced 9-14%) and Nike after the close. Fri: BoJ, triple witching.
+  None of E's 7 stocks report this week.
+- E: NO new idea for Thu Dec 17 (plans/E.json empty), keeps QQQ Jan 22 669/663 put debit: mid 3.83 vs 3.51 paid (+9%), thesis intact
+  (under all three averages, 677 invalidation 6.0% away; a close over the 20-day 646.30 would be the first crack).
+  Why none: news turned up for a day while the trend is down, and nothing bounced to resistance. No E trade closed.
+- D ($4,725.00, -5.5%; flat): breakout 3/8 -$2 (PF 0.99, today +$138), IBS 2/4 -$56 (PF 0.46, today +$47), dip 0/3 -$217.
+  Best day so far; breakout and IBS were the parts that worked, dip is the drag. 15 closed trades in total, no part has 15.
+  Nothing broken, no proposal.
+- Research: #18 needs C's OK and #21 more live trades, so BACKLOG #12 (futures for C's prop account): FAIL for the prop account
+  (results/2026-12-16-futures.md; lab/futures.py; 5 new tests, 100 pass). 10 versions on ES/NQ/RTY/YM daily bars 2007-2026. The
+  account must be flat by 4:45 PM ET. Picked on 2007-16: IBS dip, 6 PM reopen to next 4 PM close: unseen median PF 1.18
+  at doubled cost, but no better than random days on 3 of 4 markets, ~1.03 without Monday sessions (shaky Yahoo opens),
+  and it passes the evaluation replay 21% of the time with 1 MES vs 24% for luck. Multi-day IBS passes (PF 1.50, 36/36
+  nearby) but it is #5 again and not allowed there.
+- Auditor: two things to re-check in #12: the roll-week exclusion (in_roll) and the evaluation replay rules.
+- Next: Thu E's QQQ spread into Micron; Fri possible QQQ dip signal again. Next evening idea: #18 if C OKs it, else #9 (opening range
+  + VWAP/volume, the last same-day idea; also the only kind that fits the prop account). Needs minute bars: keep the
+  Actions job small.
+
 ## 2026-12-16 (auditor, 1:51 PT)
 - All trades, fills, ledger rows, positions and jobs check out; nothing for C to decide. Closes: SPY 696.15,
   QQQ 638.94, IWM 258.54, DIA 479.43, XLK 156.54, XLV 176.34, XLI 160.12.

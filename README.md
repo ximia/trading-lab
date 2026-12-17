@@ -30,6 +30,7 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 | `lab/weekly_dec12.py` | Weekly review Dec 12 checks: C2 on 5 new sector ETFs, C2/C at $0.09 a leg, CW neighbors ($7/$8/0.40 delta), #8 overnight on 10 sector ETFs |
 | `lab/strike_guard.py` | BACKLOG #25 thin-strike guard study (failed): nearest tradable strike within $1-3 vs skipping, real option bars (`data/options/guard_put_bars.csv`) |
 | `lab/e_shape.py` | BACKLOG #22 study: which debit-spread shape E should buy with its $400-500 cap (long delta 0.60 live vs 0.55-0.40), real option trades turned into one volatility curve a day (`data/options/shape_curves.csv.gz`) |
+| `lab/futures.py` | BACKLOG #12 study: the winners as micro futures (MES, MNQ, M2K, MYM), prop-legal 6 PM to 4 PM sessions vs multi-day, and a LucidFlex 25K evaluation replay (`data/futures/`: ES, NQ, RTY, YM daily bars from Yahoo, not refreshed nightly) |
 | `results/` | Study outputs and write-ups, one file per research round |
 | `ledger/trades.csv` | Every paper trade: Alpaca paper fills, Webull paper trades, rule-only forward test |
 | `notes/` | HANDOFF (status + next step), JOURNAL, BACKLOG, AUDIT_LOG, ALERTS (script self-check problems) |

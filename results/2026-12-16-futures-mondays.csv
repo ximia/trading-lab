@@ -1,0 +1,22 @@
+period,market,rule,style,sessions,n,win_pct,avg_pct,total_pct,pf,worst_dd_pct
+"2007-2016 (older, build)",ES,ibs,first,all,291,57,0.198,71.5,1.48,-10.7
+"2007-2016 (older, build)",ES,ibs,first,no Mondays,248,56,0.206,60.9,1.48,-10.4
+"2007-2016 (older, build)",ES,ibs,first,Mondays,43,58,0.153,6.6,1.46,-3.4
+"2007-2016 (older, build)",NQ,ibs,first,all,290,55,0.109,32.7,1.24,-19.4
+"2007-2016 (older, build)",NQ,ibs,first,no Mondays,239,52,0.093,21.2,1.19,-19.4
+"2007-2016 (older, build)",NQ,ibs,first,Mondays,51,67,0.183,9.5,1.62,-3.0
+"2007-2016 (older, build)",YM,ibs,first,all,296,57,0.179,63.5,1.47,-8.3
+"2007-2016 (older, build)",YM,ibs,first,no Mondays,250,58,0.179,51.2,1.45,-7.7
+"2007-2016 (older, build)",YM,ibs,first,Mondays,46,57,0.177,8.1,1.59,-3.6
+"2017-2026 (newer, unseen)",ES,ibs,first,all,280,56,0.091,26.1,1.23,-9.1
+"2017-2026 (newer, unseen)",ES,ibs,first,no Mondays,238,55,0.04,7.8,1.09,-8.8
+"2017-2026 (newer, unseen)",ES,ibs,first,Mondays,42,64,0.378,17.0,3.28,-1.6
+"2017-2026 (newer, unseen)",NQ,ibs,first,all,293,56,0.253,101.0,1.53,-11.6
+"2017-2026 (newer, unseen)",NQ,ibs,first,no Mondays,241,54,0.195,54.4,1.4,-14.6
+"2017-2026 (newer, unseen)",NQ,ibs,first,Mondays,52,65,0.524,30.2,2.27,-4.9
+"2017-2026 (newer, unseen)",RTY,ibs,first,all,294,50,0.032,5.9,1.06,-12.5
+"2017-2026 (newer, unseen)",RTY,ibs,first,no Mondays,249,49,-0.009,-5.3,0.98,-14.3
+"2017-2026 (newer, unseen)",RTY,ibs,first,Mondays,45,56,0.259,11.9,1.67,-6.2
+"2017-2026 (newer, unseen)",YM,ibs,first,all,302,56,0.047,12.1,1.13,-20.3
+"2017-2026 (newer, unseen)",YM,ibs,first,no Mondays,255,54,-0.009,-4.8,0.98,-20.1
+"2017-2026 (newer, unseen)",YM,ibs,first,Mondays,47,64,0.353,17.8,2.98,-3.1

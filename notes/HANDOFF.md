@@ -1,7 +1,15 @@
 # Handoff: where the lab stands and what's next
 
-Last updated: 2026-12-16 auditor (all clean; morning numbers skip GitHub's late timer). Before that: 2026-12-15 evening research (#22 E spread shape failed, keep the live shape; no E idea for Dec 16). Before that: 2026-12-15 auditor (ex-dividend fix in lab.rsi2). Before that: 2026-12-14 evening research (#25 thin-strike guard failed; no E idea for Dec 15). Before that: 2026-12-12 weekly review (CW confirmed, C2 on watch, #8 rejected, new #25 thin-strike guard).
+Last updated: 2026-12-16 evening research (#12 futures failed for the prop account; no E idea for Dec 17). Before that: 2026-12-16 auditor (all clean; morning numbers skip GitHub's late timer). Before that: 2026-12-15 evening research (#22 E spread shape failed, keep the live shape; no E idea for Dec 16). Before that: 2026-12-15 auditor (ex-dividend fix in lab.rsi2). Before that: 2026-12-14 evening research (#25 thin-strike guard failed; no E idea for Dec 15). Before that: 2026-12-12 weekly review (CW confirmed, C2 on watch, #8 rejected, new #25 thin-strike guard).
 Update this file whenever the plan changes.
+
+- Dec 16 evening research: BACKLOG #12 (micro futures for C's prop account) tested and FAILED for that account
+  (results/2026-12-16-futures.md): it must be flat by 4:45 PM ET, the lab's winners need to hold for days, and the legal
+  version passes the evaluation replay 21% of the time vs 24% for luck. The multi-day version passes but is D's IBS trade
+  again. Nothing for C to approve. E plan Thu Dec 17: no new idea, keeps QQQ (+9% mid; exits at mid 5.27 or QQQ over
+  677; first crack = a close over the 20-day 646.30). D $4,725, flat, best day so far. New data: data/futures/ (ES, NQ,
+  RTY, YM daily), data/old/dia_daily_2006_2016.csv; lab/refresh.py does not update data/futures/.
+  Next evening idea: #18 if C OKs it, else #9 (last same-day idea on the list).
 
 - Dec 16 auditor: all clean. D +$156 today, $4,725 and flat (breakout target +$138, IBS QQQ/IWM +$47, IWM dip -$29);
   B, C, C2, CW flat; E's QQQ spread back to +9% at mid (3.83). Morning numbers now ignore GitHub's late timer.

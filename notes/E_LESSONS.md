@@ -5,6 +5,21 @@ and one lesson for the next plan. Read this before writing plans/E.json.
 
 (No closed E trades yet. E started Monday, Dec 7, 2026.)
 
+## 2026-12-16 (process note: no trade closed; S&P +1.2%, chips +6%)
+- QQQ Jan 22 2027 669/663 put debit (paid 3.51): QQQ +1.98% to 638.94, closed at 79% of the range. Closing quotes 669
+  37.50/38.55, 663 34.05/34.35: mid 3.83 (+9%, was +42% Tuesday), natural 3.15 (-10%). Keep: one bounce day has not
+  broken the thesis. QQQ is still under its falling 20-day (646.30), 50-day (681.33) and 200-day (686.51), lower highs
+  701/696/676/675, and the 677 invalidation is 6.0% away. First crack to watch: a close above the 20-day (646.30, only
+  1.2% away). Micron reports Thursday after the close (options priced a 9-14% move), so Friday's open can gap either way.
+- No new idea for Thu Dec 17. Bear side: trend agrees, but news turned (China's readout says the US will export more
+  chips, Apple-Micron deal) and nothing has bounced to resistance yet: SPY 696.15 vs 20-day 718.06, IWM 258.54 vs
+  268.14. Bull side: every index is 5-8% under its 200-day. META is the one chart above all three averages (677.91,
+  +3.1%), but its spreads cost more than their width for E, and four states sued it over AI models the same evening.
+  MSFT (new low 418.67, RSI(2) 4.5) can't be bought by the executor either.
+- Lesson: E gave back $117 of open profit in one day (mid 5.00 to 3.83), after Tuesday's mid stopped $27 short of the +50%
+  exit (5.27). One case, not a rule: count how often E's open trades reach +40% and then fall back before proposing any
+  change to C.
+
 ## 2026-12-15 (process note: no trade closed; S&P -1.3%, Dow and Nasdaq now down for 2026)
 - QQQ Jan 22 2027 669/663 put debit (paid 3.51): QQQ -0.83% to 626.53, closed at 1% of the range, under its 20-day
   647.20, 50-day 683.75 and 200-day 685.50; 677 invalidation 8.1% away. Thesis intact: keep. Closing quotes

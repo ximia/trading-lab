@@ -1,0 +1,49 @@
+name: Research - opening range breakout (manual)
+# BACKLOG #9 (lab/orb_vwap.py): SPY/QQQ opening range breakout with VWAP and volume filters, 5-minute bars
+# 2016-2026. Research only: reads Alpaca market data (no account or order calls) and commits only the results
+# files. Raw bars stay in the Actions cache (.cache/orb), never in this public repo. No schedule: runs by hand
+# or when lab/orb_vwap.py changes. Temporary: delete with the other research-*.yml jobs after the weekly review.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "lab/orb_vwap.py"
+      - ".github/workflows/research-orb.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-orb
+  cancel-in-progress: true
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: .cache/orb
+          key: orb-v1-${{ github.run_id }}
+          restore-keys: orb-v1-
+      - name: Backtest (read-only market data)
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python -m lab.orb_vwap run --out results/2026-12-17-orb-vwap
+      - name: Save the results
+        if: always()
+        run: |
+          .github/save-to-repo.sh "research - BACKLOG 9 opening range breakout results" results

@@ -278,7 +278,10 @@ class Fetcher:
         return self.api._data(path, params=params)
 
     def stock_minutes(self, symbol, start, end):
-        params = {"symbols": symbol, "timeframe": "1Min", "start": start, "end": end, "feed": "sip",
+        return self.stock_bars(symbol, start, end, "1Min")
+
+    def stock_bars(self, symbol, start, end, timeframe):
+        params = {"symbols": symbol, "timeframe": timeframe, "start": start, "end": end, "feed": "sip",
                   "adjustment": "raw", "limit": 10000}
         rows = []
         while True:

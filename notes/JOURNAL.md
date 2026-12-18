@@ -2,6 +2,20 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-18 (auditor, 1:51 PT)
+- All trades, fills, ledger rows, positions and jobs check out; nothing for C to decide. SPY +1.1%, QQQ +1.6% (closed at
+  its high, 677.90). Closes: SPY 727.39, QQQ 677.90, IWM 266.81, DIA 495.34, XLK 168.27, XLV 178.04, XLI 165.98.
+- E closed its QQQ 669/663 put spread at 10:16 ET for 2.40 (paid 3.51) = -$111. Good call by the research: QQQ then
+  closed over the 677 invalidation and the spread ended the day at mid 1.90, so waiting would have cost $50-75 more.
+- D +$5.58, $4,792.59, flat: breakout long 18 SPY 726.49 -> 726.80 at the end of the day (5 wins of 10, PF 1.24).
+  No IBS buy (nothing under 0.2), no dip signal. B, C, C2, CW: no signals, no positions. Account holds nothing.
+- SPY and DIA went ex-dividend today. The trader's numbers are right; the Yahoo-based check reads a little off until
+  Yahoo applies the dividend (no decision was close).
+- Low, open: GitHub's runners lost their network for two clock ticks (20:00, 20:05 UTC), so D Wild's 3:00 PM ET check
+  never ran. No effect (stop and target were working at Alpaca).
+- Next: Monday's evening research writes E's QQQ lesson (-$111). The 12:38 Claude backup again took under a minute
+  with nothing due; it has still not been tested on a B or C signal day.
+
 ## 2026-12-17 (evening research, 4:45 PT)
 - Market: S&P 500 +3.19% to 7,196.60 (2nd-best day of 2026), Nasdaq +4.14% to 24,420.18, Dow +2.21% (+1,057) to 48,973.79,
   Russell +2.34% to 2,667.86; VIX 20.38 (-14%), 10-yr ~4.97% (+8 bp). Why: chip/AI rebound (chip index +8.65%, NVDA +11.75%

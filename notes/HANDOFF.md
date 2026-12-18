@@ -1,7 +1,12 @@
 # Handoff: where the lab stands and what's next
 
-Last updated: 2026-12-17 evening research (E closes QQQ Friday; #9 opening range breakout failed; no E idea for Dec 18). Before that: 2026-12-17 auditor (all clean; E's QQQ thesis needs a fresh look tonight). Before that: 2026-12-16 evening research (#12 futures failed for the prop account; no E idea for Dec 17). Before that: 2026-12-16 auditor (all clean; morning numbers skip GitHub's late timer). Before that: 2026-12-15 evening research (#22 E spread shape failed, keep the live shape; no E idea for Dec 16). Before that: 2026-12-15 auditor (ex-dividend fix in lab.rsi2). Before that: 2026-12-14 evening research (#25 thin-strike guard failed; no E idea for Dec 15). Before that: 2026-12-12 weekly review (CW confirmed, C2 on watch, #8 rejected, new #25 thin-strike guard).
+Last updated: 2026-12-18 auditor (all clean; E closed QQQ for -$111; account flat). Before that: 2026-12-17 evening research (E closes QQQ Friday; #9 opening range breakout failed; no E idea for Dec 18). Before that: 2026-12-17 auditor (all clean; E's QQQ thesis needs a fresh look tonight). Before that: 2026-12-16 evening research (#12 futures failed for the prop account; no E idea for Dec 17). Before that: 2026-12-16 auditor (all clean; morning numbers skip GitHub's late timer). Before that: 2026-12-15 evening research (#22 E spread shape failed, keep the live shape; no E idea for Dec 16). Before that: 2026-12-15 auditor (ex-dividend fix in lab.rsi2). Before that: 2026-12-14 evening research (#25 thin-strike guard failed; no E idea for Dec 15). Before that: 2026-12-12 weekly review (CW confirmed, C2 on watch, #8 rejected, new #25 thin-strike guard).
 Update this file whenever the plan changes.
+
+- Dec 18 auditor: all clean. E closed QQQ 669/663 at 2.40 (paid 3.51) = -$111, E $4,889; QQQ then closed over the
+  677 invalidation (spread mid 1.90 at the bell), so the close helped. D +$5.58 (breakout), $4,792.59, flat. B, C, C2,
+  CW flat; the account holds nothing over the weekend. SPY/DIA ex-dividend today: trust the trader's numbers until
+  Yahoo adjusts. Low: GitHub network blip skipped D Wild's 3:00 PM ET check (no effect).
 
 - Dec 17 evening research: E asks to CLOSE its QQQ 669/663 put spread at Friday's first E check (plans/E.json close_ids;
   mid 3.08 = -12%, natural 2.65): QQQ +4.5% through its 20-day on a chip rally, 677 invalidation 1.4% away. No new E idea

@@ -1,7 +1,16 @@
 # Handoff: where the lab stands and what's next
 
-Last updated: 2026-12-17 auditor (all clean; E's QQQ thesis needs a fresh look tonight). Before that: 2026-12-16 evening research (#12 futures failed for the prop account; no E idea for Dec 17). Before that: 2026-12-16 auditor (all clean; morning numbers skip GitHub's late timer). Before that: 2026-12-15 evening research (#22 E spread shape failed, keep the live shape; no E idea for Dec 16). Before that: 2026-12-15 auditor (ex-dividend fix in lab.rsi2). Before that: 2026-12-14 evening research (#25 thin-strike guard failed; no E idea for Dec 15). Before that: 2026-12-12 weekly review (CW confirmed, C2 on watch, #8 rejected, new #25 thin-strike guard).
+Last updated: 2026-12-17 evening research (E closes QQQ Friday; #9 opening range breakout failed; no E idea for Dec 18). Before that: 2026-12-17 auditor (all clean; E's QQQ thesis needs a fresh look tonight). Before that: 2026-12-16 evening research (#12 futures failed for the prop account; no E idea for Dec 17). Before that: 2026-12-16 auditor (all clean; morning numbers skip GitHub's late timer). Before that: 2026-12-15 evening research (#22 E spread shape failed, keep the live shape; no E idea for Dec 16). Before that: 2026-12-15 auditor (ex-dividend fix in lab.rsi2). Before that: 2026-12-14 evening research (#25 thin-strike guard failed; no E idea for Dec 15). Before that: 2026-12-12 weekly review (CW confirmed, C2 on watch, #8 rejected, new #25 thin-strike guard).
 Update this file whenever the plan changes.
+
+- Dec 17 evening research: E asks to CLOSE its QQQ 669/663 put spread at Friday's first E check (plans/E.json close_ids;
+  mid 3.08 = -12%, natural 2.65): QQQ +4.5% through its 20-day on a chip rally, 677 invalidation 1.4% away. No new E idea
+  for Fri Dec 18 (BoJ, quarterly expiration). Monday's session writes the closed-trade lesson with the real P/L.
+  BACKLOG #9 (opening range breakout + VWAP/volume filters) FAILED (results/2026-12-17-orb-vwap.md): 0 of 24 versions
+  profitable on 2016-21 at doubled cost, pick unseen PF 0.99, nearby 3 of 6. No same-day edge for the prop account.
+  New manual job research-orb.yml (read-only; delete with the other research-*.yml jobs after the weekly review).
+  D $4,787.01 flat (breakout 4/9 +$60 working, IBS 2/4 -$56, dip 0/3 -$217). Backlog nearly empty: #18 waits on C,
+  #21 on more live trades; the weekly review should add ideas.
 
 - Dec 17 auditor: all clean. Big up day (QQQ +4.5% to 667.39). D +$62, $4,787 and flat; B, C, C2, CW flat. E's QQQ put spread is at
   mid 3.08 (-12%), QQQ closed over its 20-day average (the "first crack") and 1.4% under the 677 invalidation: evening research

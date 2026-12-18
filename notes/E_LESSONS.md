@@ -5,6 +5,25 @@ and one lesson for the next plan. Read this before writing plans/E.json.
 
 (No closed E trades yet. E started Monday, Dec 7, 2026.)
 
+## 2026-12-17 (process note: no trade closed yet; S&P +3.2%, Nasdaq +4.1%; E asks to close QQQ on Friday)
+- QQQ Jan 22 2027 669/663 put debit (paid 3.51): QQQ +4.45% to 667.39 (gap up 1.8%, closed at 98% of the range), now
+  3.2% ABOVE its 20-day (646.70), the "first crack" named Dec 16; still under the 50-day 679.53 and 200-day 686.00, and
+  the lower highs 676.49 / 675.47 hold (high 667.68). Closing quotes 669 21.25/21.70, 663 18.20/18.60: mid 3.08 (-12%),
+  natural 2.65 (-25%). The 677 invalidation is 1.4% away.
+- Decision: close (close_ids in plans/E.json for Fri Dec 18). The thesis rested on momentum: under a falling 20-day,
+  gap-downs, a chip selloff. All three flipped in one day (chip index +8.65%, NVDA +11.75% after Lutnick's export
+  testimony, VIX -14% to 20.38). What is left (under the 50/200-day, lower highs) is not a bear case by itself. The
+  hard exit is also close: on 2006-2026 QQQ data, from closes under the 200-day QQQ traded 1.4%+ higher within 15
+  days 87% of the time (935 days; 88% after days like today, 17 cases), so the 677 exit (a Black-Scholes estimate puts
+  the spread near 2.65 there, about -$86 at mid, more at natural) was the likely end anyway. Against closing: Micron
+  fell ~5-6% after hours despite a record quarter, QQQ traded ~663.5 after hours, the BoJ is expected to hike tonight,
+  and Friday is quarterly expiration: a down Friday would help the spread. The executor closes at its first check
+  Friday (mid, then halfway, then natural).
+- Lesson: name a trade's pillars when opening it (trend, momentum, catalyst, level) and close when most of them break,
+  not only at the hard price. The Dec 16 "first crack" line worked as the early warning. An invalidation 5% away at
+  entry was only 1.4% away 7 trading days later: with QQQ's ~2.7% daily range, a 45-day spread needs more room or a
+  plan for what to do when price comes back to it.
+
 ## 2026-12-16 (process note: no trade closed; S&P +1.2%, chips +6%)
 - QQQ Jan 22 2027 669/663 put debit (paid 3.51): QQQ +1.98% to 638.94, closed at 79% of the range. Closing quotes 669
   37.50/38.55, 663 34.05/34.35: mid 3.83 (+9%, was +42% Tuesday), natural 3.15 (-10%). Keep: one bounce day has not

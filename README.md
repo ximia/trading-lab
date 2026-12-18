@@ -31,6 +31,7 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 | `lab/strike_guard.py` | BACKLOG #25 thin-strike guard study (failed): nearest tradable strike within $1-3 vs skipping, real option bars (`data/options/guard_put_bars.csv`) |
 | `lab/e_shape.py` | BACKLOG #22 study: which debit-spread shape E should buy with its $400-500 cap (long delta 0.60 live vs 0.55-0.40), real option trades turned into one volatility curve a day (`data/options/shape_curves.csv.gz`) |
 | `lab/futures.py` | BACKLOG #12 study: the winners as micro futures (MES, MNQ, M2K, MYM), prop-legal 6 PM to 4 PM sessions vs multi-day, and a LucidFlex 25K evaluation replay (`data/futures/`: ES, NQ, RTY, YM daily bars from Yahoo, not refreshed nightly) |
+| `lab/orb_vwap.py` | BACKLOG #9 study (failed): SPY/QQQ opening range breakout with VWAP and volume filters on 5-minute bars 2016-2026 (run by `research-orb.yml`) |
 | `results/` | Study outputs and write-ups, one file per research round |
 | `ledger/trades.csv` | Every paper trade: Alpaca paper fills, Webull paper trades, rule-only forward test |
 | `notes/` | HANDOFF (status + next step), JOURNAL, BACKLOG, AUDIT_LOG, ALERTS (script self-check problems) |
@@ -86,6 +87,7 @@ Keys live only in repo secrets: `ALPACA_API_KEY`, `ALPACA_SECRET_KEY` (paper), o
 | Research - 0DTE condor backtest | by hand (or when `lab/condor.py` changes) | BACKLOG #10 study on 1-minute SPY/QQQ + 0DTE option bars; read-only data, commits only `results/` (temporary) |
 | Research - thin-strike guard | by hand (or when `lab/strike_guard.py` changes) | BACKLOG #25 study: fetches daily option bars for neighbor strikes (read-only data), commits `data/options/guard_put_bars.csv` and `results/2026-12-14-strike-guard*` (temporary) |
 | Research - E spread shape | by hand (or when the workflow file changes) | BACKLOG #22 study: reads option and stock bars (read-only data), commits `data/options/shape_curves.csv.gz` and `results/2026-12-15-e-shape*` (temporary) |
+| Research - opening range breakout | by hand (or when `lab/orb_vwap.py` changes) | BACKLOG #9 study on 5-minute SPY/QQQ bars; read-only data, commits only `results/2026-12-17-orb-vwap*` (temporary) |
 | Check connection | on demand | Confirms the keys reach a PAPER account; tests data and phone alerts |
 | Tests | every push | Offline tests with a simulated Alpaca account |
 

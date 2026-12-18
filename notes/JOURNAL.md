@@ -2,6 +2,34 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-17 (evening research, 4:45 PT)
+- Market: S&P 500 +3.19% to 7,196.60 (2nd-best day of 2026), Nasdaq +4.14% to 24,420.18, Dow +2.21% (+1,057) to 48,973.79,
+  Russell +2.34% to 2,667.86; VIX 20.38 (-14%), 10-yr ~4.97% (+8 bp). Why: chip/AI rebound (chip index +8.65%, NVDA +11.75%
+  to 137.77 after Lutnick's export-control testimony, AMD +11.6%), jobless claims 181K vs 195K; ECB hiked, BoE held; Philly
+  Fed 2.3 vs 10 and housing starts 1.19M vs 1.25M were soft. After hours Micron -5-6% despite a record $63.6B quarter;
+  QQQ ~663.5. A bounce into resistance, no trend change yet: SPY at its 20-day (717.51), 2.0% under its 200-day; QQQ 3.2%
+  over its 20-day, 2.7% under its 200-day; IWM still under its 20-day. RSI(2) 84-92 on all three.
+  Fri Dec 18: BoJ (hike to 1.5% expected), quarterly options expiration + S&P/Nasdaq-100 rebalance at the close, Fed's
+  Bowman on a panel; no US data, none of E's stocks report.
+- E: CLOSE QQQ Jan 22 669/663 put debit (plans/E.json close_ids res-QQQ-20261208-open; no new idea for Fri). Mid 3.08 vs
+  3.51 paid (-12%), natural 2.65. Its momentum pillars (falling 20-day, gap-downs, chip selloff) all flipped today and the
+  677 invalidation is 1.4% away (QQQ traded 1.4%+ higher within 15 days in 87% of under-200-day closes since 2006).
+  No new idea: news turned up while the 50/200-day trend is down, triple witching + BoJ. Process note in E_LESSONS.
+- D ($4,787.01, -4.3%, flat): breakout 4/9 +$59.54 (PF 1.22; +$62 today, 3 good days in a row), IBS 2/4 -$55.53 (PF 0.46),
+  dip 0/3 -$217.00. Breakout is the part working; dip is the drag. 16 closed trades, no part has 15. Nothing broken,
+  no proposal (tonight's #9 test says to expect about break-even from breakouts over many trades).
+- Research: BACKLOG #9 (opening range breakout + VWAP/volume filters) FAILED (results/2026-12-17-orb-vwap.md; lab/orb_vwap.py;
+  9 new tests, 109 pass; read-only job research-orb.yml, ~6 min). 24 versions on SPY 5-min bars 2016-26: all 24 lose on
+  2016-21 at doubled cost (before costs best PF 1.012). Picked 15-min range + VWAP, hold to close: unseen PF 0.99 doubled,
+  nearby 3 of 6 profitable. Before costs 2022-26 shows +4 bp a trade on every version, exactly the doubled cost.
+  No same-day edge left on the list for C's prop account.
+- Slip: adding a 5-minute fetch to lab/scalper.py re-ran the old research-scalper job (it runs when that file changes);
+  it re-wrote the Dec 10 scalper results with 5 more days (verdict unchanged, unseen PF 0.777 vs 0.77). Restored the
+  Dec 10 files; AUDIT_LOG note.
+- Next: Fri E's QQQ close fills at the first E check; add its lesson (P/L) Monday. Watch for a SPY/IWM stall at the
+  200-day (733.66 / 278.20) or 50-day as a fresh bear setup; IWM fits E's cap best. Next evening idea: #18 if C OKs it;
+  otherwise #21 needs more live B/D trades, so the backlog is nearly empty: the weekly review should add ideas.
+
 ## 2026-12-17 (auditor, 1:51 PT)
 - All trades, fills, ledger rows, positions and jobs check out; nothing for C to decide. Big up day (SPY +3.3%, QQQ +4.5%).
   Closes: SPY 719.14, QQQ 667.39, IWM 264.92, DIA 490.23, XLK 165.48, XLV 177.80, XLI 163.64.

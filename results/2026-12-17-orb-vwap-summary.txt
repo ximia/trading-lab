@@ -1,0 +1,57 @@
+BACKLOG #9 opening range breakout + VWAP/volume filters. Versions tried: 24 on SPY (x 3 cost levels), the pick also on QQQ. Older 2016-01-04 .. 2021-12-31, unseen 2022-01-01 .. 2026-12-17.
+Picked on older SPY (best PF at doubled cost, 200+ trades): or15 vwap eod
+
+SPY or15 vwap eod:
+                     n   win     pf  avg_bp  total_pct  worst_dd_pct  per_trade_usd
+  period cost                                                                      
+  older  none     1465  39.7  1.012    0.23       3.33        -30.84           0.45
+  unseen none     1230  41.7  1.186    3.84      47.20        -10.80           7.67
+  older  real     1465  38.3  0.914   -1.77     -25.97        -38.19          -3.55
+  unseen real     1230  41.0  1.084    1.84      22.60        -12.56           3.67
+  older  doubled  1465  37.3  0.828   -3.77     -55.27        -60.11          -7.55
+  unseen doubled  1230  40.7  0.993   -0.16      -2.00        -20.20          -0.33
+
+Nearby versions (one setting changed), SPY unseen doubled cost: 3 of 6 profitable
+        version    n    pf  avg_bp  total_pct
+   or5 vwap eod 1243 0.909   -1.98     -24.64
+  or15 none eod 1233 0.977   -0.53      -6.51
+   or15 vwap 2r 1230 0.956   -0.98     -12.05
+   or15 vol eod  826 1.043    0.98       8.06
+  or15 both eod  773 1.072    1.64      12.66
+  or30 vwap eod 1171 1.005    0.11       1.27
+
+VERDICT: FAIL (unseen PF 0.993 at doubled cost, 3/6 nearby profitable)
+
+SPY or15 vwap eod long vs short (doubled cost):
+  older long: {'n': 761, 'win': np.float64(43.4), 'pf': np.float64(0.96), 'avg_bp': np.float64(-0.75), 'total_pct': np.float64(-5.71), 'worst_dd_pct': np.float64(-17.07), 'per_trade_usd': np.float64(-1.5)}
+  older short: {'n': 704, 'win': np.float64(30.8), 'pf': np.float64(0.724), 'avg_bp': np.float64(-7.04), 'total_pct': np.float64(-49.56), 'worst_dd_pct': np.float64(-52.81), 'per_trade_usd': np.float64(-14.08)}
+  unseen long: {'n': 636, 'win': np.float64(41.7), 'pf': np.float64(0.927), 'avg_bp': np.float64(-1.64), 'total_pct': np.float64(-10.43), 'worst_dd_pct': np.float64(-15.52), 'per_trade_usd': np.float64(-3.28)}
+  unseen short: {'n': 594, 'win': np.float64(39.7), 'pf': np.float64(1.061), 'avg_bp': np.float64(1.42), 'total_pct': np.float64(8.43), 'worst_dd_pct': np.float64(-10.88), 'per_trade_usd': np.float64(2.84)}
+
+SPY or15 vwap eod by year (doubled cost):
+  2016: {'n': 245, 'win': np.float64(35.5), 'pf': np.float64(0.785), 'avg_bp': np.float64(-4.34), 'total_pct': np.float64(-10.64), 'worst_dd_pct': np.float64(-15.35), 'per_trade_usd': np.float64(-8.68)}
+  2017: {'n': 240, 'win': np.float64(34.2), 'pf': np.float64(0.637), 'avg_bp': np.float64(-4.62), 'total_pct': np.float64(-11.08), 'worst_dd_pct': np.float64(-12.36), 'per_trade_usd': np.float64(-9.24)}
+  2018: {'n': 248, 'win': np.float64(35.5), 'pf': np.float64(0.974), 'avg_bp': np.float64(-0.65), 'total_pct': np.float64(-1.61), 'worst_dd_pct': np.float64(-9.5), 'per_trade_usd': np.float64(-1.29)}
+  2019: {'n': 245, 'win': np.float64(39.2), 'pf': np.float64(0.846), 'avg_bp': np.float64(-2.65), 'total_pct': np.float64(-6.5), 'worst_dd_pct': np.float64(-12.07), 'per_trade_usd': np.float64(-5.31)}
+  2020: {'n': 244, 'win': np.float64(36.9), 'pf': np.float64(0.758), 'avg_bp': np.float64(-9.18), 'total_pct': np.float64(-22.39), 'worst_dd_pct': np.float64(-27.52), 'per_trade_usd': np.float64(-18.35)}
+  2021: {'n': 243, 'win': np.float64(42.8), 'pf': np.float64(0.933), 'avg_bp': np.float64(-1.26), 'total_pct': np.float64(-3.05), 'worst_dd_pct': np.float64(-8.23), 'per_trade_usd': np.float64(-2.51)}
+  2022: {'n': 249, 'win': np.float64(43.8), 'pf': np.float64(1.111), 'avg_bp': np.float64(3.88), 'total_pct': np.float64(9.67), 'worst_dd_pct': np.float64(-12.07), 'per_trade_usd': np.float64(7.77)}
+  2023: {'n': 245, 'win': np.float64(41.6), 'pf': np.float64(0.99), 'avg_bp': np.float64(-0.21), 'total_pct': np.float64(-0.5), 'worst_dd_pct': np.float64(-7.96), 'per_trade_usd': np.float64(-0.41)}
+  2024: {'n': 248, 'win': np.float64(35.9), 'pf': np.float64(0.805), 'avg_bp': np.float64(-3.63), 'total_pct': np.float64(-9.0), 'worst_dd_pct': np.float64(-11.41), 'per_trade_usd': np.float64(-7.26)}
+  2025: {'n': 248, 'win': np.float64(40.7), 'pf': np.float64(1.053), 'avg_bp': np.float64(1.04), 'total_pct': np.float64(2.57), 'worst_dd_pct': np.float64(-10.48), 'per_trade_usd': np.float64(2.07)}
+  2026: {'n': 240, 'win': np.float64(41.7), 'pf': np.float64(0.905), 'avg_bp': np.float64(-1.98), 'total_pct': np.float64(-4.74), 'worst_dd_pct': np.float64(-13.73), 'per_trade_usd': np.float64(-3.95)}
+
+SPY or15 vwap eod exits: stop 1369, close 1326
+
+QQQ or15 vwap eod (same version):
+  older real: {'n': 1456, 'win': np.float64(42.0), 'pf': np.float64(0.916), 'avg_bp': np.float64(-2.35), 'total_pct': np.float64(-34.24), 'worst_dd_pct': np.float64(-50.53), 'per_trade_usd': np.float64(-4.7)}
+  older doubled: {'n': 1456, 'win': np.float64(41.0), 'pf': np.float64(0.85), 'avg_bp': np.float64(-4.35), 'total_pct': np.float64(-63.36), 'worst_dd_pct': np.float64(-75.73), 'per_trade_usd': np.float64(-8.7)}
+  unseen real: {'n': 1227, 'win': np.float64(44.2), 'pf': np.float64(1.096), 'avg_bp': np.float64(2.92), 'total_pct': np.float64(35.86), 'worst_dd_pct': np.float64(-23.07), 'per_trade_usd': np.float64(5.84)}
+  unseen doubled: {'n': 1227, 'win': np.float64(43.4), 'pf': np.float64(1.029), 'avg_bp': np.float64(0.92), 'total_pct': np.float64(11.32), 'worst_dd_pct': np.float64(-30.61), 'per_trade_usd': np.float64(1.84)}
+
+Futures cost check (1 micro, doubled round-trip cost, unseen):
+  MES: {'n': 1230, 'win': np.float64(41.0), 'pf': np.float64(1.052), 'avg_bp': np.float64(1.14), 'total_pct': np.float64(14.08), 'worst_dd_pct': np.float64(-12.7), 'per_trade_usd': np.float64(2.29)}
+  MNQ: {'n': 1227, 'win': np.float64(44.2), 'pf': np.float64(1.106), 'avg_bp': np.float64(3.22), 'total_pct': np.float64(39.5), 'worst_dd_pct': np.float64(-21.49), 'per_trade_usd': np.float64(6.44)}
+
+All 24 versions, doubled cost: older 0 profitable, unseen 12 profitable; best unseen PF 1.072 (seen after the fact, not a pick)
+Before costs, unseen: 24 of 24 profitable, median avg trade 3.965 bp (real cost = 2 bp a round trip, doubled 4 bp)

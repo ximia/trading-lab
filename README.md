@@ -32,6 +32,7 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 | `lab/e_shape.py` | BACKLOG #22 study: which debit-spread shape E should buy with its $400-500 cap (long delta 0.60 live vs 0.55-0.40), real option trades turned into one volatility curve a day (`data/options/shape_curves.csv.gz`) |
 | `lab/futures.py` | BACKLOG #12 study: the winners as micro futures (MES, MNQ, M2K, MYM), prop-legal 6 PM to 4 PM sessions vs multi-day, and a LucidFlex 25K evaluation replay (`data/futures/`: ES, NQ, RTY, YM daily bars from Yahoo, not refreshed nightly) |
 | `lab/orb_vwap.py` | BACKLOG #9 study (failed): SPY/QQQ opening range breakout with VWAP and volume filters on 5-minute bars 2016-2026 (run by `research-orb.yml`) |
+| `lab/d_dip_tickers.py` | BACKLOG #13 study (failed): D's dip spreads on fewer tickers (15 sets picked on 2024-25, checked on 2026, nearby RSI/hold settings, shares 2006-16), real option bars (`data/options/ddip_put_bars.csv`) |
 | `results/` | Study outputs and write-ups, one file per research round |
 | `ledger/trades.csv` | Every paper trade: Alpaca paper fills, Webull paper trades, rule-only forward test |
 | `notes/` | HANDOFF (status + next step), JOURNAL, BACKLOG, AUDIT_LOG, ALERTS (script self-check problems) |

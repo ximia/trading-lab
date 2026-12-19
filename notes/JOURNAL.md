@@ -2,6 +2,37 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-18 (evening research, 4:45 PT)
+- Market: S&P 500 +1.5% to 7,301.33 (best 3-day run since April 2025; week +3.3%), Nasdaq +1.9% to 24,888.18 (week +5.5%),
+  Dow +1.2% to 49,574.63, Russell +0.7% to 2,687.17; VIX 17.39 (-14.7%), 10-yr 4.98%. Why: strong earnings (Oracle, Jabil,
+  Carnival +6.5%, Darden +6%), chips held Thursday's jump (NVDA +2.5% after +11.8%), BoJ hiked to 1.50% as expected,
+  Michigan inflation expectations eased; Micron -6.2% (NAND demand warning) and Nike -6.6% lagged.
+  Levels: SPY 727.39 sits 0.6% under its 200-day (731.55) and under its 50-day (739.63); QQQ 677.90 = its 50-day (678.13),
+  1.2% under its 200-day; IWM 266.81 at its 20-day, 4.1% under its 200-day. RSI(2) 88-97 on all ten E names.
+  Next week (holiday): Mon no US data; Tue consumer confidence 10:00 ET; Wed 8:30 PCE (core 3.3% y/y, 0.2% m/m expected),
+  Q3 GDP final, durables, claims; Thu Dec 24 closes 1 PM ET; Fri closed. A Jan 27 Fed hike is priced ~80%.
+  For the bots: a SPY close over 731.55 would let C/CW signal on SPY again (still needs RSI(2) < 10); VIX 17 means
+  thinner credits. Dec 24: D's breakout has one in-window check before the 1 PM close (17:45 UTC, 15 min left).
+- E: NO trade for Mon Dec 21 (plans/E.json empty, close_ids empty; E holds nothing). News turned up (3-day rally, VIX 17)
+  but the 50/200-day trend is still down and SPY/QQQ closed right at those lines with RSI(2) 92-95: a 45-day call spread
+  here chases, a put spread fights the news and the holiday week. History: after rallies like this (SPY 0-3% under its
+  200-day and under its 50-day, +3% in 3 days, RSI(2) > 90; 2006-2026, de-clustered) SPY was higher 20 days later 2 of
+  4 times, QQQ 3 of 5: a coin flip, and E needs ~57%. Watch: bear = SPY fails at 731-740 and closes back under its
+  20-day (~716) -> IWM put debit (fits the cap); bull = SPY closes over its 200-day and a pullback holds it -> SPY/QQQ call debit.
+  First closed E trade's lesson written (QQQ -$111): use close_ids to bank a winner when the research's own evidence
+  turns ("too late to open" applied to the open +42% trade on Dec 15 too).
+- D ($4,792.59, -4.1%, flat): breakout 10 trades, 5 wins, +$65.12 (PF 1.24) = the part that works; IBS 4 / 2 wins / -$55.53
+  (PF 0.46); dip 3 / 0 wins / -$217 = the drag. 17 closed trades, no part has 15 yet. Nothing broken, no proposal.
+- Research: BACKLOG #13 (D's dip on SPY+QQQ only) FAILED (results/2026-12-18-d-dip-tickers.md; lab/d_dip_tickers.py;
+  4 new tests, 113 pass; 9,240 new option bars in data/options/ddip_put_bars.csv). 23 versions. Ticker set picked on
+  Feb 2024-Dec 2025 at doubled cost = QQQ alone (PF 1.12): unseen 2026 PF 1.63 on 24 trades, but only 3 of 8 nearby
+  settings profitable; SPY+QQQ: build 1.01, unseen 1.38, nearby 1 of 8. 2026 was good for 13 of 15 sets (all four 1.30),
+  so trimming tickers adds little; shares 2006-16 are profitable on all four tickers. Keep D's dip as is.
+- Data: data/vix_daily.csv was stuck at Dec 11 (Yahoo blocks GitHub; no VIX fallback): appended Dec 14-18 by hand.
+  optreal doesn't cap a spread's exit at its width (11 of 2,703 trades); the new study does. Both in AUDIT_LOG (low).
+- Next: Mon nothing for E's executor. Tomorrow's weekly review: the backlog has no testable idea left (#18 waits on C,
+  #21 on more live B/D trades), so it should add ideas. Auditor Dec 24: check D's breakout flattens at 17:45 UTC.
+
 ## 2026-12-18 (auditor, 1:51 PT)
 - All trades, fills, ledger rows, positions and jobs check out; nothing for C to decide. SPY +1.1%, QQQ +1.6% (closed at
   its high, 677.90). Closes: SPY 727.39, QQQ 677.90, IWM 266.81, DIA 495.34, XLK 168.27, XLV 178.04, XLI 165.98.

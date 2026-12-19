@@ -3,7 +3,24 @@
 Written by the evening research session after each E trade closes: what the thesis was, what happened,
 and one lesson for the next plan. Read this before writing plans/E.json.
 
-(No closed E trades yet. E started Monday, Dec 7, 2026.)
+(Closed E trades: 1, total -$111. E started Monday, Dec 7, 2026.)
+
+## 2026-12-18 (CLOSED: QQQ Jan 22 2027 669/663 put debit, -$111)
+- Thesis (opened Dec 8 at 3.51 = $351, QQQ 644.16): under a falling 20-day (659.17), the 50-day (696.29) and the
+  200-day (684.52); lower highs 726/701/696/676/675; gap-downs Dec 4 and 7; chip selloff (NVDA 10-Q delay), 10-yr 5.00%,
+  Fed hike due Dec 9. Proved wrong by a close over 677.
+- What happened: right for 5 trading days. QQQ fell to 626.53 (Dec 15) and the spread reached mid 5.00 (+42%; natural
+  4.20 = +20%), $27 short of the +50% exit (5.27). Then a bear-market rally: QQQ +8.2% in three days (626.53 -> 677.90 on
+  Dec 18) on the chip rebound (export-control testimony, NVDA +11.75% on Dec 17) and strong earnings. The Dec 17
+  research listed it in close_ids (its pillars broke); the executor sold it at 10:16 ET Dec 18 for 2.40 (limit walked
+  2.90 -> 2.40, i.e. natural). QQQ then closed at 677.90, over the invalidation, with the spread at mid 1.90: the early
+  close saved about $50 vs waiting for the hard exit.
+- P/L: -$111 (-32% of the debit). E $4,889.
+- Lesson: when the research's own evidence turns against an open trade, use close_ids to bank it, not only to skip a
+  new trade. On Dec 15 the research found SPY and IWM sitting on their November lows at RSI(2) 2-4 ("after closes like
+  that SPY was lower 20 days later only 28% of the time") and used it to skip a second bear trade, while keeping this
+  one at +42% mid (+20% natural, about +$69). Three days later it was -32%. Plan habit (not a rule change): if the
+  reason that says "too late to open" also fits a trade that is up 30%+, list that trade in close_ids.
 
 ## 2026-12-17 (process note: no trade closed yet; S&P +3.2%, Nasdaq +4.1%; E asks to close QQQ on Friday)
 - QQQ Jan 22 2027 669/663 put debit (paid 3.51): QQQ +4.45% to 667.39 (gap up 1.8%, closed at 98% of the range), now

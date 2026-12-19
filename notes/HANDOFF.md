@@ -1,7 +1,16 @@
 # Handoff: where the lab stands and what's next
 
-Last updated: 2026-12-18 auditor (all clean; E closed QQQ for -$111; account flat). Before that: 2026-12-17 evening research (E closes QQQ Friday; #9 opening range breakout failed; no E idea for Dec 18). Before that: 2026-12-17 auditor (all clean; E's QQQ thesis needs a fresh look tonight). Before that: 2026-12-16 evening research (#12 futures failed for the prop account; no E idea for Dec 17). Before that: 2026-12-16 auditor (all clean; morning numbers skip GitHub's late timer). Before that: 2026-12-15 evening research (#22 E spread shape failed, keep the live shape; no E idea for Dec 16). Before that: 2026-12-15 auditor (ex-dividend fix in lab.rsi2). Before that: 2026-12-14 evening research (#25 thin-strike guard failed; no E idea for Dec 15). Before that: 2026-12-12 weekly review (CW confirmed, C2 on watch, #8 rejected, new #25 thin-strike guard).
+Last updated: 2026-12-18 evening research (#13 D dip on SPY+QQQ failed; no E idea for Mon Dec 21; E's first lesson). Before that: 2026-12-18 auditor (all clean; E closed QQQ for -$111; account flat). Before that: 2026-12-17 evening research (E closes QQQ Friday; #9 opening range breakout failed; no E idea for Dec 18). Before that: 2026-12-17 auditor (all clean; E's QQQ thesis needs a fresh look tonight). Before that: 2026-12-16 evening research (#12 futures failed for the prop account; no E idea for Dec 17). Before that: 2026-12-16 auditor (all clean; morning numbers skip GitHub's late timer). Before that: 2026-12-15 evening research (#22 E spread shape failed, keep the live shape; no E idea for Dec 16). Before that: 2026-12-15 auditor (ex-dividend fix in lab.rsi2). Before that: 2026-12-14 evening research (#25 thin-strike guard failed; no E idea for Dec 15). Before that: 2026-12-12 weekly review (CW confirmed, C2 on watch, #8 rejected, new #25 thin-strike guard).
 Update this file whenever the plan changes.
+
+- Dec 18 evening research: no E idea for Mon Dec 21 (plans/E.json empty; E holds nothing). SPY 727.39 is 0.6% under its
+  200-day (731.55), QQQ at its 50-day, RSI(2) ~90+ everywhere after a 3-day rally: news and trend disagree. Watch a SPY
+  stall at 731-740 + close under its 20-day (~716) for an IWM put debit, or a SPY close over its 200-day that holds for a
+  call debit; a SPY close over 731.55 also re-opens C/CW signals on SPY. E_LESSONS has the first closed-trade lesson.
+  BACKLOG #13 (D dip on SPY+QQQ only) FAILED (results/2026-12-18-d-dip-tickers.md): QQQ-only pick passes unseen 2026
+  (PF 1.63, 24 trades) but 3 of 8 nearby settings; SPY+QQQ 1 of 8. Keep all four. data/vix_daily.csv topped up to Dec 18
+  by hand (refresh can't fetch VIX). Holiday week: PCE Wed 8:30 ET; Thu Dec 24 closes 1 PM ET (D's breakout gets one
+  flatten check, 17:45 UTC: auditor should confirm it flattened). Backlog has no testable idea left: weekly review adds.
 
 - Dec 18 auditor: all clean. E closed QQQ 669/663 at 2.40 (paid 3.51) = -$111, E $4,889; QQQ then closed over the
   677 invalidation (spread mid 1.90 at the bell), so the close helped. D +$5.58 (breakout), $4,792.59, flat. B, C, C2,

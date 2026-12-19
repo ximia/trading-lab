@@ -2,6 +2,25 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-19 (weekly review, Sat 10:13 PT)
+- results/2026-12-19-weekly-review.md. Scoreboard since Dec 4 (account flat, after fees): B $4,772.13 (-4.56%, 4 closed,
+  0 wins), C $5,000, C2 $5,000, CW $10,000 (no signals: everything under its 200-day except XLV), D $4,788.16 (-4.24%:
+  dip 0/3 -$217, breakout 5/10 +$65.12 PF 1.24, IBS 2/4 -$55.53), E $4,888.70 (-2.23%, QQQ -$111). Total $34,448.99
+  (-$551.01, -1.57%; +$0.13 on the week). 22 closed trades: too few. Cash = ledger - $5.82 fees, exact; ledger = Alpaca.
+- Fills: 16 spread fills $258 vs first mid; 8 round trips avg $32.25 (B $40, D dip $5, E $83) = paper cost level.
+- C2 (lab/weekly_dec19.py): priced at 3:30 PM ET (live timing) PF 1.50 doubled / 1.19 at $0.09 / 0.92 paper (close
+  1.76 / 1.39 / 1.06 on the same 75); 2026 1.14 doubled. 49 of 77 trades on C's days; C+CW+C2 worst month -$1,787 on
+  $20,000. Verdict keep on watch (retire test unchanged; expect it to trip at the lab's live fill costs).
+- CW: the 6 missing deep puts priced with a skew model (their neighbors never traded either): PF 3.28 doubled (2.84
+  with modeled exits), 2024-25 1.95-2.30, paper 2.23-2.54. Deep put: no trade on 7% of entry days. Verdict keep.
+- IBS: 4 closed, SPY skipped 8 of 10 days for the breakout (cost about 1 entry). B probation: cost test can no longer be
+  passed ($160 spent on 4 round trips) -> proposal: retire B. All 5 ideas this week failed: nothing to confirm.
+- Clock: every weekday job ran; 179/180 D Wild checks (Fri 20:00 UTC network blip). Data: XLK/XLV/XLI, SPY 1h appended,
+  SPY 15m replaced, VIX verified (= Yahoo). 113 tests pass.
+- BACKLOG: new #26 C/CW at 3:30 PM (1), #27 downtrend mode in shares (1), #28 B/D dips above the 200-day (2).
+- Next: holiday week (Thu Dec 24 closes 1 PM ET, Fri closed; Dec 24/31 expirations have scattered strikes). Evening
+  research: #26 (needs a read-only Actions fetch) or #27 (daily data only, fastest). C decides on retiring B.
+
 ## 2026-12-18 (evening research, 4:45 PT)
 - Market: S&P 500 +1.5% to 7,301.33 (best 3-day run since April 2025; week +3.3%), Nasdaq +1.9% to 24,888.18 (week +5.5%),
   Dow +1.2% to 49,574.63, Russell +0.7% to 2,687.17; VIX 17.39 (-14.7%), 10-yr 4.98%. Why: strong earnings (Oracle, Jabil,

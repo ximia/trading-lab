@@ -1,0 +1,4 @@
+leg,median_volume,pct_under_10,pct_no_trade
+short put (C and CW),791.0,0,0
+long put $5 lower (C),600.0,1,0
+long put $10 lower (CW),235.0,12,7

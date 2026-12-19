@@ -1,0 +1,13 @@
+item,value,table,set,trades_or_days,total,worst_dd,worst_month,worst_month_when
+C2 trades entered on a day C also entered,49 of 77,overlap,,,,,,
+Days with a C2 entry,62,overlap,,,,,,
+Days with a C entry,63,overlap,,,,,,
+C2 trades on C days: C2 lost,8,overlap,,,,,,
+...of which C also lost that day,4,overlap,,,,,,
+C2 losers NOT on a C day,10,overlap,,,,,,
+"Correlation of same-day P/L (C2 trade vs C's day), doubled cost",0.42,overlap,,,,,,
+,,drawdown,C alone ($5),58.0,1209.0,-810.0,-629.0,2025-03
+,,drawdown,C2 alone (TP 50%),65.0,1126.0,-312.0,-278.0,2025-03
+,,drawdown,C + C2,95.0,2335.0,-1076.0,-907.0,2025-03
+,,drawdown,"CW alone ($10, priced)",58.0,3713.0,-996.0,-880.0,2025-03
+,,drawdown,C + CW + C2 (live lineup),95.0,6048.0,-1953.0,-1787.0,2025-03

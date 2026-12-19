@@ -1,7 +1,20 @@
 # Handoff: where the lab stands and what's next
 
-Last updated: 2026-12-18 evening research (#13 D dip on SPY+QQQ failed; no E idea for Mon Dec 21; E's first lesson). Before that: 2026-12-18 auditor (all clean; E closed QQQ for -$111; account flat). Before that: 2026-12-17 evening research (E closes QQQ Friday; #9 opening range breakout failed; no E idea for Dec 18). Before that: 2026-12-17 auditor (all clean; E's QQQ thesis needs a fresh look tonight). Before that: 2026-12-16 evening research (#12 futures failed for the prop account; no E idea for Dec 17). Before that: 2026-12-16 auditor (all clean; morning numbers skip GitHub's late timer). Before that: 2026-12-15 evening research (#22 E spread shape failed, keep the live shape; no E idea for Dec 16). Before that: 2026-12-15 auditor (ex-dividend fix in lab.rsi2). Before that: 2026-12-14 evening research (#25 thin-strike guard failed; no E idea for Dec 15). Before that: 2026-12-12 weekly review (CW confirmed, C2 on watch, #8 rejected, new #25 thin-strike guard).
+Last updated: 2026-12-19 weekly review (B retire proposed; C2 keep on watch; CW keep; new backlog #26-28). Before that: 2026-12-18 evening research (#13 D dip on SPY+QQQ failed; no E idea for Mon Dec 21; E's first lesson). Before that: 2026-12-18 auditor (all clean; E closed QQQ for -$111; account flat). Before that: 2026-12-17 evening research (E closes QQQ Friday; #9 opening range breakout failed; no E idea for Dec 18). Before that: 2026-12-17 auditor (all clean; E's QQQ thesis needs a fresh look tonight). Before that: 2026-12-16 evening research (#12 futures failed for the prop account; no E idea for Dec 17). Before that: 2026-12-16 auditor (all clean; morning numbers skip GitHub's late timer). Before that: 2026-12-15 evening research (#22 E spread shape failed, keep the live shape; no E idea for Dec 16). Before that: 2026-12-15 auditor (ex-dividend fix in lab.rsi2). Before that: 2026-12-14 evening research (#25 thin-strike guard failed; no E idea for Dec 15). Before that: 2026-12-12 weekly review (CW confirmed, C2 on watch, #8 rejected, new #25 thin-strike guard).
 Update this file whenever the plan changes.
+
+- Dec 19 weekly review (results/2026-12-19-weekly-review.md): total -$551.01 (-1.57%) on $35,000, account flat,
+  22 closed trades (too few). B $4,772 (-4.6%), D $4,788 (-4.2%; breakout PF 1.24 is its only working part), E $4,889,
+  C/C2/CW untouched (no signals under the 200-day). Live round trips cost $32 vs mid on average (paper level).
+  Verdicts: CW keep (6 missing deep puts priced by a skew model: PF 3.28 doubled, 2024-25 1.95-2.30); C2 keep on watch
+  (at 3:30 PM prices PF 1.50 doubled but 0.92 at paper cost; 2026 1.14; 64% of trades on C's days); B probation cost
+  test can no longer be passed. Proposals waiting on C: (1) retire B, (2) keep CW, C2 on watch, (3) research costs and
+  timing first (#26, #27; #18 patient orders needs C's OK). Nothing changed in rules, jobs or strategies.
+  Housekeeping still waiting on C: timer-test.yml (fires ~20x a week), the 5 manual research-*.yml jobs (one re-ran on
+  push Dec 17), 3 stuck "queued" clock runs from Dec 7.
+  Next week (holiday): Thu Dec 24 closes 1 PM ET (D's breakout gets one flatten check 17:45 UTC; auditor confirms),
+  Fri Dec 25 closed. Dec 24/31 expirations list scattered strikes (the picker falls back to the next expiration).
+  Evening research next idea: #26 (C/CW at 3:30 PM, read-only Actions fetch) or #27 (downtrend mode, daily data only).
 
 - Dec 18 evening research: no E idea for Mon Dec 21 (plans/E.json empty; E holds nothing). SPY 727.39 is 0.6% under its
   200-day (731.55), QQQ at its 50-day, RSI(2) ~90+ everywhere after a 3-day rally: news and trend disagree. Watch a SPY

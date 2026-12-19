@@ -28,6 +28,7 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 | `data/` | Price snapshots (daily 10y: SPY, QQQ, IWM, DIA, VIX; SPY and QQQ hourly 2y; SPY 15-min 60d; `data/old/`: SPY, QQQ, IWM daily 2006-2016 for out-of-period checks) |
 | `lab/weekly_robust.py` | Weekly review robustness checks (doubled costs, other tickers, 2007-2016) |
 | `lab/weekly_dec12.py` | Weekly review Dec 12 checks: C2 on 5 new sector ETFs, C2/C at $0.09 a leg, CW neighbors ($7/$8/0.40 delta), #8 overnight on 10 sector ETFs |
+| `lab/weekly_dec19.py` | Weekly review Dec 19 checks: C2 priced at the last trade by 3:30 PM ET (30-min option bars), C2/C/CW overlap and combined drawdown, CW's 6 missing deep puts priced (neighbor strikes, else a Black-Scholes skew model) |
 | `lab/strike_guard.py` | BACKLOG #25 thin-strike guard study (failed): nearest tradable strike within $1-3 vs skipping, real option bars (`data/options/guard_put_bars.csv`) |
 | `lab/e_shape.py` | BACKLOG #22 study: which debit-spread shape E should buy with its $400-500 cap (long delta 0.60 live vs 0.55-0.40), real option trades turned into one volatility curve a day (`data/options/shape_curves.csv.gz`) |
 | `lab/futures.py` | BACKLOG #12 study: the winners as micro futures (MES, MNQ, M2K, MYM), prop-legal 6 PM to 4 PM sessions vs multi-day, and a LucidFlex 25K evaluation replay (`data/futures/`: ES, NQ, RTY, YM daily bars from Yahoo, not refreshed nightly) |

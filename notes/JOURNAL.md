@@ -2,6 +2,17 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-21 (auditor, 1:51 PT)
+- All clean, nothing for C to decide. No orders anywhere today: no signals (RSI(2) 85-96 on all 7 tickers, only XLV
+  above its 200-day), no D breakout (every hourly close stayed inside 728.71-733.45), no IBS under 0.2, no E plan.
+  Closes: SPY 731.48 (0.40 under its 200-day), QQQ 677.99, IWM 267.59, DIA 497.38, XLK 168.59, XLV 178.06, XLI 166.75.
+- QQQ, XLK, XLV, XLI went ex-dividend today: the trader's numbers are right (they match Yahoo once the dividend is taken out).
+- Account flat: cash = equity $99,426.77, ledger = Alpaca, all jobs ran (36/36 D Wild checks).
+- New low item: morning numbers have shown "VIX n/a" every day (same Yahoo block as data/vix_daily.csv); display only.
+- Extra check on the weekly review's C2 verdict: profitable on each of its 4 ETFs alone at 3:30 PM prices, but 2026 is
+  weak (PF 1.14 doubled, 0.87 at $0.09 a leg). "Keep on watch" stands.
+- Next: Thu Dec 24 auditor confirms D's breakout flattens at the 17:45 UTC check (1 PM ET close).
+
 ## 2026-12-19 (weekly review, Sat 10:13 PT)
 - results/2026-12-19-weekly-review.md. Scoreboard since Dec 4 (account flat, after fees): B $4,772.13 (-4.56%, 4 closed,
   0 wins), C $5,000, C2 $5,000, CW $10,000 (no signals: everything under its 200-day except XLV), D $4,788.16 (-4.24%:

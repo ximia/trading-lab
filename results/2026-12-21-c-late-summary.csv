@@ -1,0 +1,211 @@
+test,cost,strat,timing,n,win_pct,avg,total,pf,worst_dd,period,ticker
+C at the close (all 81),real,C,close,81,84,20.9,1695,2.39,-762,,
+C at the close (all 81),doubled,C,close,81,81,14.9,1209,1.93,-810,,
+C at the close (all 81),x3 ($0.09),C,close,81,80,8.9,723,1.52,-858,,
+C at the close (all 81),paper,C,close,81,74,2.9,237,1.16,-906,,
+C at the close (all 81),live ($0.16),C,close,81,69,-5.1,-411,0.76,-970,,
+C at the close (same 79 trades),real,C,close (same as 3:30 PM),79,84,20.3,1601,2.31,-762,,
+C at the close (same 79 trades),doubled,C,close (same as 3:30 PM),79,81,14.3,1127,1.87,-810,,
+C at the close (same 79 trades),x3 ($0.09),C,close (same as 3:30 PM),79,80,8.3,653,1.47,-858,,
+C at the close (same 79 trades),paper,C,close (same as 3:30 PM),79,73,2.3,179,1.12,-906,,
+C at the close (same 79 trades),live ($0.16),C,close (same as 3:30 PM),79,68,-5.7,-453,0.73,-991,,
+C at 3:30 PM,real,C,3:30 PM,79,86,26.6,2101,3.33,-541,,
+C at 3:30 PM,doubled,C,3:30 PM,79,80,20.6,1627,2.65,-589,,
+C at 3:30 PM,x3 ($0.09),C,3:30 PM,79,77,14.6,1153,2.06,-643,,
+C at 3:30 PM,paper,C,3:30 PM,79,73,8.6,679,1.56,-703,,
+C at 3:30 PM,live ($0.16),C,3:30 PM,79,71,0.6,47,1.03,-849,,
+"C at 3:30 PM, 2024-25",real,C,3:30 PM,50,86,21.6,1078,2.38,-541,2024-25,
+"C at 3:30 PM, 2024-25",doubled,C,3:30 PM,50,78,15.6,778,1.93,-589,2024-25,
+"C at 3:30 PM, 2024-25",x3 ($0.09),C,3:30 PM,50,74,9.6,478,1.53,-643,2024-25,
+"C at 3:30 PM, 2024-25",paper,C,3:30 PM,50,70,3.6,178,1.18,-703,2024-25,
+"C at 3:30 PM, 2024-25",live ($0.16),C,3:30 PM,50,66,-4.4,-222,0.8,-849,2024-25,
+"C at the close (same trades), 2024-25",real,C,close (same as 3:30 PM),50,82,15.4,769,1.76,-762,2024-25,
+"C at the close (same trades), 2024-25",doubled,C,close (same as 3:30 PM),50,80,9.4,469,1.44,-810,2024-25,
+"C at the close (same trades), 2024-25",x3 ($0.09),C,close (same as 3:30 PM),50,78,3.4,169,1.15,-858,2024-25,
+"C at the close (same trades), 2024-25",paper,C,close (same as 3:30 PM),50,72,-2.6,-131,0.89,-906,2024-25,
+"C at the close (same trades), 2024-25",live ($0.16),C,close (same as 3:30 PM),50,66,-10.6,-531,0.6,-991,2024-25,
+"C at 3:30 PM, 2026",real,C,3:30 PM,29,86,35.3,1023,9.32,-65,2026,
+"C at 3:30 PM, 2026",doubled,C,3:30 PM,29,83,29.3,849,6.78,-71,2026,
+"C at 3:30 PM, 2026",x3 ($0.09),C,3:30 PM,29,83,23.3,675,4.81,-77,2026,
+"C at 3:30 PM, 2026",paper,C,3:30 PM,29,79,17.3,501,3.37,-83,2026,
+"C at 3:30 PM, 2026",live ($0.16),C,3:30 PM,29,79,9.3,269,2.04,-91,2026,
+"C at the close (same trades), 2026",real,C,close (same as 3:30 PM),29,86,28.7,832,5.02,-112,2026,
+"C at the close (same trades), 2026",doubled,C,close (same as 3:30 PM),29,83,22.7,658,3.84,-118,2026,
+"C at the close (same trades), 2026",x3 ($0.09),C,close (same as 3:30 PM),29,83,16.7,484,2.85,-129,2026,
+"C at the close (same trades), 2026",paper,C,close (same as 3:30 PM),29,76,10.7,310,2.02,-147,2026,
+"C at the close (same trades), 2026",live ($0.16),C,close (same as 3:30 PM),29,72,2.7,78,1.22,-171,2026,
+"C at 3:30 PM, SPY",real,C,3:30 PM,29,79,28.8,834,4.42,-111,,SPY
+"C at 3:30 PM, SPY",doubled,C,3:30 PM,29,76,22.8,660,3.32,-117,,SPY
+"C at 3:30 PM, SPY",x3 ($0.09),C,3:30 PM,29,76,16.8,486,2.49,-123,,SPY
+"C at 3:30 PM, SPY",paper,C,3:30 PM,29,72,10.8,312,1.83,-129,,SPY
+"C at 3:30 PM, SPY",live ($0.16),C,3:30 PM,29,69,2.8,80,1.18,-164,,SPY
+"C at 3:30 PM, QQQ",real,C,3:30 PM,22,91,33.2,731,5.18,-166,,QQQ
+"C at 3:30 PM, QQQ",doubled,C,3:30 PM,22,77,27.2,599,4.1,-172,,QQQ
+"C at 3:30 PM, QQQ",x3 ($0.09),C,3:30 PM,22,73,21.2,467,3.09,-178,,QQQ
+"C at 3:30 PM, QQQ",paper,C,3:30 PM,22,64,15.2,335,2.25,-184,,QQQ
+"C at 3:30 PM, QQQ",live ($0.16),C,3:30 PM,22,64,7.2,159,1.48,-192,,QQQ
+"C at 3:30 PM, IWM",real,C,3:30 PM,28,89,19.1,536,2.11,-457,,IWM
+"C at 3:30 PM, IWM",doubled,C,3:30 PM,28,86,13.1,368,1.73,-481,,IWM
+"C at 3:30 PM, IWM",x3 ($0.09),C,3:30 PM,28,82,7.1,200,1.37,-505,,IWM
+"C at 3:30 PM, IWM",paper,C,3:30 PM,28,82,1.1,32,1.06,-537,,IWM
+"C at 3:30 PM, IWM",live ($0.16),C,3:30 PM,28,79,-6.9,-192,0.69,-585,,IWM
+C at the close (same 77 trades),real,C,close (same as 3:00 PM),77,84,21.6,1666,2.5,-762,,
+C at the close (same 77 trades),doubled,C,close (same as 3:00 PM),77,82,15.6,1204,2.02,-810,,
+C at the close (same 77 trades),x3 ($0.09),C,close (same as 3:00 PM),77,81,9.6,742,1.58,-858,,
+C at the close (same 77 trades),paper,C,close (same as 3:00 PM),77,74,3.6,280,1.2,-906,,
+C at the close (same 77 trades),live ($0.16),C,close (same as 3:00 PM),77,69,-4.4,-336,0.78,-991,,
+C at 3:00 PM,real,C,3:00 PM,77,86,23.1,1778,2.66,-703,,
+C at 3:00 PM,doubled,C,3:00 PM,77,81,17.1,1316,2.15,-751,,
+C at 3:00 PM,x3 ($0.09),C,3:00 PM,77,77,11.1,854,1.69,-799,,
+C at 3:00 PM,paper,C,3:00 PM,77,71,5.1,392,1.29,-848,,
+C at 3:00 PM,live ($0.16),C,3:00 PM,77,62,-2.9,-224,0.86,-993,,
+"C at 3:00 PM, 2024-25",real,C,3:00 PM,50,80,12.1,604,1.57,-703,2024-25,
+"C at 3:00 PM, 2024-25",doubled,C,3:00 PM,50,76,6.1,304,1.27,-751,2024-25,
+"C at 3:00 PM, 2024-25",x3 ($0.09),C,3:00 PM,50,70,0.1,4,1.0,-799,2024-25,
+"C at 3:00 PM, 2024-25",paper,C,3:00 PM,50,62,-5.9,-296,0.77,-848,2024-25,
+"C at 3:00 PM, 2024-25",live ($0.16),C,3:00 PM,50,56,-13.9,-696,0.52,-993,2024-25,
+"C at the close (same trades), 2024-25",real,C,close (same as 3:00 PM),50,82,15.0,750,1.74,-762,2024-25,
+"C at the close (same trades), 2024-25",doubled,C,close (same as 3:00 PM),50,80,9.0,450,1.42,-810,2024-25,
+"C at the close (same trades), 2024-25",x3 ($0.09),C,close (same as 3:00 PM),50,78,3.0,150,1.13,-858,2024-25,
+"C at the close (same trades), 2024-25",paper,C,close (same as 3:00 PM),50,72,-3.0,-150,0.88,-906,2024-25,
+"C at the close (same trades), 2024-25",live ($0.16),C,close (same as 3:00 PM),50,66,-11.0,-550,0.58,-991,2024-25,
+"C at 3:00 PM, 2026",real,C,3:00 PM,27,96,43.5,1174,79.27,-15,2026,
+"C at 3:00 PM, 2026",doubled,C,3:00 PM,27,89,37.5,1012,47.0,-21,2026,
+"C at 3:00 PM, 2026",x3 ($0.09),C,3:00 PM,27,89,31.5,850,22.25,-27,2026,
+"C at 3:00 PM, 2026",paper,C,3:00 PM,27,89,25.5,688,12.86,-33,2026,
+"C at 3:00 PM, 2026",live ($0.16),C,3:00 PM,27,74,17.5,472,6.3,-41,2026,
+"C at the close (same trades), 2026",real,C,close (same as 3:00 PM),27,89,33.9,916,10.64,-58,2026,
+"C at the close (same trades), 2026",doubled,C,close (same as 3:00 PM),27,85,27.9,754,7.61,-64,2026,
+"C at the close (same trades), 2026",x3 ($0.09),C,close (same as 3:00 PM),27,85,21.9,592,5.29,-70,2026,
+"C at the close (same trades), 2026",paper,C,close (same as 3:00 PM),27,78,15.9,430,3.47,-76,2026,
+"C at the close (same trades), 2026",live ($0.16),C,close (same as 3:00 PM),27,74,7.9,214,1.96,-84,2026,
+"C at 3:00 PM, SPY",real,C,3:00 PM,28,86,27.5,769,4.54,-139,,SPY
+"C at 3:00 PM, SPY",doubled,C,3:00 PM,28,86,21.5,601,3.49,-150,,SPY
+"C at 3:00 PM, SPY",x3 ($0.09),C,3:00 PM,28,79,15.5,433,2.58,-168,,SPY
+"C at 3:00 PM, SPY",paper,C,3:00 PM,28,68,9.5,265,1.85,-186,,SPY
+"C at 3:00 PM, SPY",live ($0.16),C,3:00 PM,28,57,1.5,41,1.1,-210,,SPY
+"C at 3:00 PM, QQQ",real,C,3:00 PM,21,90,28.4,597,2.72,-344,,QQQ
+"C at 3:00 PM, QQQ",doubled,C,3:00 PM,21,81,22.4,471,2.3,-350,,QQQ
+"C at 3:00 PM, QQQ",x3 ($0.09),C,3:00 PM,21,81,16.4,345,1.9,-356,,QQQ
+"C at 3:00 PM, QQQ",paper,C,3:00 PM,21,76,10.4,219,1.53,-362,,QQQ
+"C at 3:00 PM, QQQ",live ($0.16),C,3:00 PM,21,62,2.4,51,1.11,-370,,QQQ
+"C at 3:00 PM, IWM",real,C,3:00 PM,28,82,14.7,412,1.81,-504,,IWM
+"C at 3:00 PM, IWM",doubled,C,3:00 PM,28,75,8.7,244,1.45,-528,,IWM
+"C at 3:00 PM, IWM",x3 ($0.09),C,3:00 PM,28,71,2.7,76,1.13,-552,,IWM
+"C at 3:00 PM, IWM",paper,C,3:00 PM,28,71,-3.3,-92,0.85,-577,,IWM
+"C at 3:00 PM, IWM",live ($0.16),C,3:00 PM,28,68,-11.3,-316,0.55,-649,,IWM
+CW at the close (all 81),real,CW,close,81,88,51.8,4199,3.67,-978,,
+CW at the close (all 81),doubled,CW,close,81,88,45.8,3713,3.28,-996,,
+CW at the close (all 81),x3 ($0.09),CW,close,81,84,39.8,3227,2.9,-1034,,
+CW at the close (all 81),paper,CW,close,81,81,33.8,2741,2.54,-1082,,
+CW at the close (all 81),live ($0.16),CW,close,81,80,25.8,2093,2.1,-1146,,
+CW at the close (same 75 trades),real,CW,close (same as 3:30 PM),75,89,65.4,4905,7.97,-325,,
+CW at the close (same 75 trades),doubled,CW,close (same as 3:30 PM),75,89,59.4,4455,6.92,-331,,
+CW at the close (same 75 trades),x3 ($0.09),CW,close (same as 3:30 PM),75,87,53.4,4005,6.0,-337,,
+CW at the close (same 75 trades),paper,CW,close (same as 3:30 PM),75,85,47.4,3555,5.12,-343,,
+CW at the close (same 75 trades),live ($0.16),CW,close (same as 3:30 PM),75,84,39.4,2955,4.1,-351,,
+CW at 3:30 PM,real,CW,3:30 PM,75,87,56.0,4197,5.73,-318,,
+CW at 3:30 PM,doubled,CW,3:30 PM,75,85,50.0,3747,4.94,-324,,
+CW at 3:30 PM,x3 ($0.09),CW,3:30 PM,75,85,44.0,3297,4.25,-330,,
+CW at 3:30 PM,paper,CW,3:30 PM,75,83,38.0,2847,3.62,-336,,
+CW at 3:30 PM,live ($0.16),CW,3:30 PM,75,77,30.0,2247,2.87,-350,,
+"CW at 3:30 PM, 2024-25",real,CW,3:30 PM,47,89,51.9,2441,5.18,-318,2024-25,
+"CW at 3:30 PM, 2024-25",doubled,CW,3:30 PM,47,87,45.9,2159,4.5,-324,2024-25,
+"CW at 3:30 PM, 2024-25",x3 ($0.09),CW,3:30 PM,47,87,39.9,1877,3.88,-330,2024-25,
+"CW at 3:30 PM, 2024-25",paper,CW,3:30 PM,47,83,33.9,1595,3.3,-336,2024-25,
+"CW at 3:30 PM, 2024-25",live ($0.16),CW,3:30 PM,47,77,25.9,1219,2.59,-350,2024-25,
+"CW at the close (same trades), 2024-25",real,CW,close (same as 3:30 PM),47,91,59.9,2813,7.09,-325,2024-25,
+"CW at the close (same trades), 2024-25",doubled,CW,close (same as 3:30 PM),47,91,53.9,2531,6.21,-331,2024-25,
+"CW at the close (same trades), 2024-25",x3 ($0.09),CW,close (same as 3:30 PM),47,89,47.9,2249,5.4,-337,2024-25,
+"CW at the close (same trades), 2024-25",paper,CW,close (same as 3:30 PM),47,87,41.9,1967,4.62,-343,2024-25,
+"CW at the close (same trades), 2024-25",live ($0.16),CW,close (same as 3:30 PM),47,85,33.9,1591,3.69,-351,2024-25,
+"CW at 3:30 PM, 2026",real,CW,3:30 PM,28,82,62.7,1756,6.78,-158,2026,
+"CW at 3:30 PM, 2026",doubled,CW,3:30 PM,28,82,56.7,1588,5.75,-164,2026,
+"CW at 3:30 PM, 2026",x3 ($0.09),CW,3:30 PM,28,82,50.7,1420,4.9,-170,2026,
+"CW at 3:30 PM, 2026",paper,CW,3:30 PM,28,82,44.7,1252,4.18,-176,2026,
+"CW at 3:30 PM, 2026",live ($0.16),CW,3:30 PM,28,79,36.7,1028,3.36,-184,2026,
+"CW at the close (same trades), 2026",real,CW,close (same as 3:30 PM),28,86,74.7,2092,9.64,-178,2026,
+"CW at the close (same trades), 2026",doubled,CW,close (same as 3:30 PM),28,86,68.7,1924,8.23,-184,2026,
+"CW at the close (same trades), 2026",x3 ($0.09),CW,close (same as 3:30 PM),28,82,62.7,1756,7.06,-190,2026,
+"CW at the close (same trades), 2026",paper,CW,close (same as 3:30 PM),28,82,56.7,1588,5.96,-196,2026,
+"CW at the close (same trades), 2026",live ($0.16),CW,close (same as 3:30 PM),28,82,48.7,1364,4.79,-204,2026,
+"CW at 3:30 PM, SPY",real,CW,3:30 PM,27,78,50.0,1351,3.72,-189,,SPY
+"CW at 3:30 PM, SPY",doubled,CW,3:30 PM,27,78,44.0,1189,3.23,-195,,SPY
+"CW at 3:30 PM, SPY",x3 ($0.09),CW,3:30 PM,27,78,38.0,1027,2.81,-201,,SPY
+"CW at 3:30 PM, SPY",paper,CW,3:30 PM,27,78,32.0,865,2.43,-207,,SPY
+"CW at 3:30 PM, SPY",live ($0.16),CW,3:30 PM,27,78,24.0,649,2.0,-215,,SPY
+"CW at 3:30 PM, QQQ",real,CW,3:30 PM,21,86,68.5,1438,20.43,-33,,QQQ
+"CW at 3:30 PM, QQQ",doubled,CW,3:30 PM,21,86,62.5,1312,15.26,-39,,QQQ
+"CW at 3:30 PM, QQQ",x3 ($0.09),CW,3:30 PM,21,86,56.5,1186,11.78,-45,,QQQ
+"CW at 3:30 PM, QQQ",paper,CW,3:30 PM,21,81,50.5,1060,9.03,-51,,QQQ
+"CW at 3:30 PM, QQQ",live ($0.16),CW,3:30 PM,21,71,42.5,892,6.13,-59,,QQQ
+"CW at 3:30 PM, IWM",real,CW,3:30 PM,27,96,52.1,1408,5.43,-318,,IWM
+"CW at 3:30 PM, IWM",doubled,CW,3:30 PM,27,93,46.1,1246,4.82,-324,,IWM
+"CW at 3:30 PM, IWM",x3 ($0.09),CW,3:30 PM,27,93,40.1,1084,4.21,-330,,IWM
+"CW at 3:30 PM, IWM",paper,CW,3:30 PM,27,89,34.1,922,3.63,-336,,IWM
+"CW at 3:30 PM, IWM",live ($0.16),CW,3:30 PM,27,81,26.1,706,2.87,-344,,IWM
+CW at the close (same 75 trades),real,CW,close (same as 3:00 PM),75,89,65.4,4905,7.97,-325,,
+CW at the close (same 75 trades),doubled,CW,close (same as 3:00 PM),75,89,59.4,4455,6.92,-331,,
+CW at the close (same 75 trades),x3 ($0.09),CW,close (same as 3:00 PM),75,87,53.4,4005,6.0,-337,,
+CW at the close (same 75 trades),paper,CW,close (same as 3:00 PM),75,85,47.4,3555,5.12,-343,,
+CW at the close (same 75 trades),live ($0.16),CW,close (same as 3:00 PM),75,84,39.4,2955,4.1,-351,,
+CW at 3:00 PM,real,CW,3:00 PM,75,87,49.0,3675,4.65,-321,,
+CW at 3:00 PM,doubled,CW,3:00 PM,75,87,43.0,3225,4.03,-327,,
+CW at 3:00 PM,x3 ($0.09),CW,3:00 PM,75,84,37.0,2775,3.44,-333,,
+CW at 3:00 PM,paper,CW,3:00 PM,75,80,31.0,2325,2.92,-339,,
+CW at 3:00 PM,live ($0.16),CW,3:00 PM,75,75,23.0,1725,2.29,-347,,
+"CW at 3:00 PM, 2024-25",real,CW,3:00 PM,47,87,45.7,2148,4.25,-321,2024-25,
+"CW at 3:00 PM, 2024-25",doubled,CW,3:00 PM,47,87,39.7,1866,3.68,-327,2024-25,
+"CW at 3:00 PM, 2024-25",x3 ($0.09),CW,3:00 PM,47,83,33.7,1584,3.13,-333,2024-25,
+"CW at 3:00 PM, 2024-25",paper,CW,3:00 PM,47,79,27.7,1302,2.64,-339,2024-25,
+"CW at 3:00 PM, 2024-25",live ($0.16),CW,3:00 PM,47,72,19.7,926,2.05,-347,2024-25,
+"CW at the close (same trades), 2024-25",real,CW,close (same as 3:00 PM),47,91,59.9,2813,7.09,-325,2024-25,
+"CW at the close (same trades), 2024-25",doubled,CW,close (same as 3:00 PM),47,91,53.9,2531,6.21,-331,2024-25,
+"CW at the close (same trades), 2024-25",x3 ($0.09),CW,close (same as 3:00 PM),47,89,47.9,2249,5.4,-337,2024-25,
+"CW at the close (same trades), 2024-25",paper,CW,close (same as 3:00 PM),47,87,41.9,1967,4.62,-343,2024-25,
+"CW at the close (same trades), 2024-25",live ($0.16),CW,close (same as 3:00 PM),47,85,33.9,1591,3.69,-351,2024-25,
+"CW at 3:00 PM, 2026",real,CW,3:00 PM,28,86,54.5,1527,5.43,-292,2026,
+"CW at 3:00 PM, 2026",doubled,CW,3:00 PM,28,86,48.5,1359,4.68,-298,2026,
+"CW at 3:00 PM, 2026",x3 ($0.09),CW,3:00 PM,28,86,42.5,1191,4.03,-304,2026,
+"CW at 3:00 PM, 2026",paper,CW,3:00 PM,28,82,36.5,1023,3.45,-310,2026,
+"CW at 3:00 PM, 2026",live ($0.16),CW,3:00 PM,28,79,28.5,799,2.74,-318,2026,
+"CW at the close (same trades), 2026",real,CW,close (same as 3:00 PM),28,86,74.7,2092,9.64,-178,2026,
+"CW at the close (same trades), 2026",doubled,CW,close (same as 3:00 PM),28,86,68.7,1924,8.23,-184,2026,
+"CW at the close (same trades), 2026",x3 ($0.09),CW,close (same as 3:00 PM),28,82,62.7,1756,7.06,-190,2026,
+"CW at the close (same trades), 2026",paper,CW,close (same as 3:00 PM),28,82,56.7,1588,5.96,-196,2026,
+"CW at the close (same trades), 2026",live ($0.16),CW,close (same as 3:00 PM),28,82,48.7,1364,4.79,-204,2026,
+"CW at 3:00 PM, SPY",real,CW,3:00 PM,27,78,35.7,965,2.51,-292,,SPY
+"CW at 3:00 PM, SPY",doubled,CW,3:00 PM,27,78,29.7,803,2.19,-298,,SPY
+"CW at 3:00 PM, SPY",x3 ($0.09),CW,3:00 PM,27,78,23.7,641,1.9,-304,,SPY
+"CW at 3:00 PM, SPY",paper,CW,3:00 PM,27,70,17.7,479,1.64,-310,,SPY
+"CW at 3:00 PM, SPY",live ($0.16),CW,3:00 PM,27,70,9.7,263,1.32,-318,,SPY
+"CW at 3:00 PM, QQQ",real,CW,3:00 PM,21,90,67.9,1425,44.18,-21,,QQQ
+"CW at 3:00 PM, QQQ",doubled,CW,3:00 PM,21,90,61.9,1299,29.87,-27,,QQQ
+"CW at 3:00 PM, QQQ",x3 ($0.09),CW,3:00 PM,21,86,55.9,1173,19.92,-33,,QQQ
+"CW at 3:00 PM, QQQ",paper,CW,3:00 PM,21,81,49.9,1047,13.93,-39,,QQQ
+"CW at 3:00 PM, QQQ",live ($0.16),CW,3:00 PM,21,71,41.9,879,8.45,-50,,QQQ
+"CW at 3:00 PM, IWM",real,CW,3:00 PM,27,93,47.6,1285,4.84,-321,,IWM
+"CW at 3:00 PM, IWM",doubled,CW,3:00 PM,27,93,41.6,1123,4.24,-327,,IWM
+"CW at 3:00 PM, IWM",x3 ($0.09),CW,3:00 PM,27,89,35.6,961,3.64,-342,,IWM
+"CW at 3:00 PM, IWM",paper,CW,3:00 PM,27,89,29.6,799,3.09,-360,,IWM
+"CW at 3:00 PM, IWM",live ($0.16),CW,3:00 PM,27,81,21.6,583,2.43,-384,,IWM
+C at 3:30 PM (all 81: 2 at close/model),real,C,3:30 PM + rest at close,81,86,27.1,2195,3.43,-541,,
+C at 3:30 PM (all 81: 2 at close/model),doubled,C,3:30 PM + rest at close,81,80,21.1,1709,2.74,-589,,
+C at 3:30 PM (all 81: 2 at close/model),x3 ($0.09),C,3:30 PM + rest at close,81,78,15.1,1223,2.13,-637,,
+C at 3:30 PM (all 81: 2 at close/model),paper,C,3:30 PM + rest at close,81,74,9.1,737,1.61,-685,,
+C at 3:30 PM (all 81: 2 at close/model),live ($0.16),C,3:30 PM + rest at close,81,72,1.1,89,1.06,-823,,
+CW at 3:30 PM (all 81: 6 at close/model),real,CW,3:30 PM + rest at close,81,85,43.1,3491,2.99,-1057,,
+CW at 3:30 PM (all 81: 6 at close/model),doubled,CW,3:30 PM + rest at close,81,84,37.1,3005,2.64,-1075,,
+CW at 3:30 PM (all 81: 6 at close/model),x3 ($0.09),CW,3:30 PM + rest at close,81,83,31.1,2519,2.32,-1093,,
+CW at 3:30 PM (all 81: 6 at close/model),paper,CW,3:30 PM + rest at close,81,79,25.1,2033,2.01,-1111,,
+CW at 3:30 PM (all 81: 6 at close/model),live ($0.16),CW,3:30 PM + rest at close,81,74,17.1,1385,1.64,-1147,,
+C at 3:00 PM (all 81: 4 at close/model),real,C,3:00 PM + rest at close,81,85,22.3,1807,2.53,-703,,
+C at 3:00 PM (all 81: 4 at close/model),doubled,C,3:00 PM + rest at close,81,80,16.3,1321,2.05,-751,,
+C at 3:00 PM (all 81: 4 at close/model),x3 ($0.09),C,3:00 PM + rest at close,81,77,10.3,835,1.61,-799,,
+C at 3:00 PM (all 81: 4 at close/model),paper,C,3:00 PM + rest at close,81,72,4.3,349,1.23,-847,,
+C at 3:00 PM (all 81: 4 at close/model),live ($0.16),C,3:00 PM + rest at close,81,63,-3.7,-299,0.82,-967,,
+CW at 3:00 PM (all 81: 6 at close/model),real,CW,3:00 PM + rest at close,81,85,36.7,2969,2.58,-1093,,
+CW at 3:00 PM (all 81: 6 at close/model),doubled,CW,3:00 PM + rest at close,81,85,30.7,2483,2.28,-1111,,
+CW at 3:00 PM (all 81: 6 at close/model),x3 ($0.09),CW,3:00 PM + rest at close,81,81,24.7,1997,1.98,-1129,,
+CW at 3:00 PM (all 81: 6 at close/model),paper,CW,3:00 PM + rest at close,81,77,18.7,1511,1.71,-1147,,
+CW at 3:00 PM (all 81: 6 at close/model),live ($0.16),CW,3:00 PM + rest at close,81,72,10.7,863,1.38,-1171,,

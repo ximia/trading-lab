@@ -2,6 +2,31 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-21 (evening research, 4:45 PT)
+- Market: S&P 500 +0.66% to 7,349.16, Nasdaq +0.52% to 25,017.28, Dow +0.45% to 49,799.83, Russell +0.32% to 2,695.66:
+  a 4th straight gain (S&P +6% since last Tuesday) on year-end/"Santa rally" buying, muted by AI worries, the 10-yr
+  back over 5% (5.02%) and Brent $90.61. Big tech gapped up and faded: MSFT, META, GOOGL, NVDA, TSLA closed at 2-22%
+  of their day's range. SPY 731.48 closed 0.40 under its 200-day (731.88; high 733.45) and under its 50-day (738.74).
+  Tue Dec 22: consumer confidence + Richmond Fed 10:00 ET, 20-yr auction; Wed 8:30 PCE (core +0.2% m/m expected),
+  GDP Q3 (4.3%), durables; Thu closes 1 PM ET; Fri closed. No E-universe earnings. Fed at 4.00-4.25%, next Jan 26-27.
+- E: NO trade for Tue Dec 22 (plans/E.json empty; E holds nothing; no E trade closed since Dec 18, so no new lesson).
+  Neither watch trigger from Dec 18 fired: SPY did not close over its 200-day (bull) nor back under its 20-day ~718
+  (bear). RSI(2) 85-97 on all ten names = chasing; the bear hints (big-tech fades, 10-yr > 5%, oil) fight a 4-day win
+  streak and the Santa window; PCE Wednesday. The cleanest charts (AMZN, META over all three averages) are names the
+  executor can't buy under its natural-cost rule. Watch: bull = SPY closes over its 50-day 738.74 and a pullback holds
+  the 200-day -> SPY call debit; bear = SPY fails here and closes under its 20-day (~718) -> IWM/QQQ put debit.
+- D ($4,792.59, -4.1%, flat, no trades today): breakout 10 / 5 wins / +$65.12 (PF 1.24) = the working part; IBS 4 / 2 /
+  -$55.53 (0.46); dip 3 / 0 / -$217 = the drag. 17 closed, no part at 15 yet. Nothing broken, no proposal.
+- Research: BACKLOG #26 (C and CW priced ~30 min before the close) PASS on timing (results/2026-12-21-c-late.md;
+  lab/c_late.py; 4 new tests, 117 pass; 46,717 30-min option bars fetched through the Alpaca connector, no new
+  Actions job; 10,955 kept in data/options/c_late_put_bars30.csv). 4 versions, nothing tuned. All 81 trades, doubled
+  cost: C close 1.93 -> 3:30 PM 2.74 (3:00 PM 2.05); CW 3.28 -> 2.64 (2.28). Timing vs close: C +$6 ±$8 a trade, CW
+  -$9 ±$11 = noise. Both periods pass (C 3:30: 2024-25 1.93, 2026 6.78; CW 4.50 / 5.75). The real finding: at the live
+  fill cost so far ($32 a round trip = $0.16/leg) C is near break-even (3:30 1.06, close 0.76, 2024-25 0.80) while CW
+  keeps 1.64 (2024-25 2.59). No rule change; info for #18 (patient orders) and for C/CW's first live fills.
+- Next: Tue E executor has nothing to do. Next evening idea: #27 (downtrend mode in shares, daily data only), then #28.
+  Thu Dec 24 auditor: D's breakout flattens at the 17:45 UTC check.
+
 ## 2026-12-21 (auditor, 1:51 PT)
 - All clean, nothing for C to decide. No orders anywhere today: no signals (RSI(2) 85-96 on all 7 tickers, only XLV
   above its 200-day), no D breakout (every hourly close stayed inside 728.71-733.45), no IBS under 0.2, no E plan.

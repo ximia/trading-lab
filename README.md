@@ -34,6 +34,7 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 | `lab/futures.py` | BACKLOG #12 study: the winners as micro futures (MES, MNQ, M2K, MYM), prop-legal 6 PM to 4 PM sessions vs multi-day, and a LucidFlex 25K evaluation replay (`data/futures/`: ES, NQ, RTY, YM daily bars from Yahoo, not refreshed nightly) |
 | `lab/orb_vwap.py` | BACKLOG #9 study (failed): SPY/QQQ opening range breakout with VWAP and volume filters on 5-minute bars 2016-2026 (run by `research-orb.yml`) |
 | `lab/d_dip_tickers.py` | BACKLOG #13 study (failed): D's dip spreads on fewer tickers (15 sets picked on 2024-25, checked on 2026, nearby RSI/hold settings, shares 2006-16), real option bars (`data/options/ddip_put_bars.csv`) |
+| `lab/c_late.py` | BACKLOG #26 study (pass on timing): C's 81 trades and CW's $10 twin priced at the last trade by 3:30 / 3:00 PM ET (30-min option bars, `data/options/c_late_put_bars30.csv`) vs the close, 5 cost levels incl. the live $32 a round trip |
 | `results/` | Study outputs and write-ups, one file per research round |
 | `ledger/trades.csv` | Every paper trade: Alpaca paper fills, Webull paper trades, rule-only forward test |
 | `notes/` | HANDOFF (status + next step), JOURNAL, BACKLOG, AUDIT_LOG, ALERTS (script self-check problems) |

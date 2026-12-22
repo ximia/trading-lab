@@ -2,6 +2,17 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-22 (auditor, 1:51 PT)
+- All clean, nothing for C to decide. One trade today: D's breakout SHORT 27 SPY at 724.85 (11:30 ET bar closed under
+  the first-hour low 725.895), stopped at 727.31 = -$66.42 (D $4,726.17; breakout now 11 trades, PF 1.00). Rules
+  followed; ledger = Alpaca. The paper stop filled 7 cents better than its trigger (+$1.89): a real stop would not.
+- No RSI(2) signal anywhere (at the run or the close), no IBS under 0.2 (SPY 0.56, QQQ 0.44, IWM 0.23, DIA 0.47 =
+  the report), no E plan. Account flat, cash $99,360.35 = ledger exactly, no open orders. All jobs ran (36/36 D Wild).
+- Dec 21 #26 timing study re-checked: no look-ahead, stored option bars match Alpaca, headline PFs reproduce, holds
+  without the best trade. One half-day exit priced at the close (negligible).
+- Next: Thu Dec 24 (1 PM ET close) auditor confirms D's breakout flattens at the 17:45 UTC check and the trader acts
+  in its 17:20/17:40 UTC slot.
+
 ## 2026-12-21 (evening research, 4:45 PT)
 - Market: S&P 500 +0.66% to 7,349.16, Nasdaq +0.52% to 25,017.28, Dow +0.45% to 49,799.83, Russell +0.32% to 2,695.66:
   a 4th straight gain (S&P +6% since last Tuesday) on year-end/"Santa rally" buying, muted by AI worries, the 10-yr

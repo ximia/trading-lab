@@ -2,6 +2,38 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-22 (evening research, 4:45 PT)
+- Market: S&P 500 -0.42% to 7,318.07, Nasdaq -1.08% to 24,745.98, Dow -0.04% to 49,781.23, Russell -0.7% to 2,676.87
+  (ETF closes agree: SPY 728.70 -0.38%, QQQ 669.19 -1.30%, IWM 265.58 -0.75%): the 4-day win streak ended. Why: the House
+  passed a chip export-control bill 331-0 (to Trump's desk; China threatens to retaliate), chip index -4.6%; NVDA -4.6% to
+  134.93, also on S&P Global cutting its credit rating to AA- (governance, export-control probe); consumer confidence fell
+  much more than expected (figure not found; consensus ~101.5-101.8, prior 103.3); Brent +3.7% to $93.90 (tanker
+  attacks), 10-yr ~5.0%. SPY made a hammer (low 724.55, closed at 92% of range) still under its 200-day (732.17) and
+  50-day (737.81), over its 20-day (718.50). IWM closed back under all three averages (20-day 267.79).
+  Wed Dec 23 8:30 ET: Nov PCE (headline flat m/m expected, core +0.2%), income +0.3%, Q3 GDP final 4.3%, durables -0.5%;
+  10:00 new home sales (655K). Claims Thu 8:30. Thu closes 1 PM ET, Fri closed. No E-universe earnings.
+- E: NO trade for Wed Dec 23 (plans/E.json empty; E holds nothing; Alpaca flat, no open orders; no E trade closed since
+  Dec 18, so no new lesson). Neither watch trigger fired (bull: SPY close over its 50-day; bear: close under its 20-day).
+  The bear setups fight the base rates: late December 2006-2025, SPY was higher 20 trading days later in 70% of years
+  (IWM 60%); after a 5-day +2% bounce that stays under all three averages, IWM was higher 20 days later 62% of 77 times.
+  E needs ~57% right. NVDA's bear case lines up (news, falling averages, failed at 145.93 on Dec 21, gap down today) but
+  its daily range is 6.7%: an invalidation over 145.93 is only ~1.2 days of range away (Dec 17 lesson: give room), chip
+  headlines flip daily (Dec 17 +11.75%), and PCE lands before the executor's first check. AMZN/META are the strong charts
+  (over all averages) but RSI(2) 98 and the executor can't buy them. Watch: bull = SPY closes over 737.81 -> SPY call
+  debit; bear = SPY closes under 718.50 -> IWM put debit; NVDA bear only if it closes back into the Dec 17 gap (< 130.35).
+- D ($4,726.17, -5.5%, flat): breakout 11 / 5 wins / -$1.30 (PF 1.00; was 1.24 before today's -$66.42 stop on a narrow
+  0.4% first-hour range); IBS 4 / 2 / -$55.53 (0.46); dip 3 / 0 / -$217. No part at 15 trades yet. Nothing broken
+  (auditor: ledger = Alpaca). #27 below says IBS's downtrend half is its best half: keep as is.
+- Research: BACKLOG #27 (downtrend mode in shares) PASS, candidate only (results/2026-12-22-downtrend.md; lab/downtrend.py;
+  4 new tests, 121 pass; daily data only). 18 versions, picked on 2006-16 under the 200-day at doubled cost (0.02%).
+  IBS < 0.2 (7-day max): unseen 2017-26 median PF 2.31, 4/4 tickers, 8/8 nearby, 329 trades, ~$21 a $2,500 trade; D's
+  live IBS rule earns +0.81% a trade under the 200-day vs +0.16% above (PF 2.43 vs 1.37). RSI(2) < 15 (10-day max):
+  1.53, 4/4, 8/8, but 2017-21 only 1.12 and 1.33 without its best 5 trades. Shares only; options under the 200-day still
+  fail (#3). New proposal #29 (C decides after re-checks): a D share part that buys C's RSI(2) signal under the 200-day.
+- Next: Wed E executor has nothing to do. Thu Dec 24 (1 PM ET close): auditor confirms D's breakout flattens at the
+  17:45 UTC check. Saturday's review re-checks #27 (other tickers, 3:30 PM decision prices, overlap with IBS) before #29
+  goes to C. Next evening idea: #28 (B/D dip spreads only above the 200-day; saved trades, no new data).
+
 ## 2026-12-22 (auditor, 1:51 PT)
 - All clean, nothing for C to decide. One trade today: D's breakout SHORT 27 SPY at 724.85 (11:30 ET bar closed under
   the first-hour low 725.895), stopped at 727.31 = -$66.42 (D $4,726.17; breakout now 11 trades, PF 1.00). Rules

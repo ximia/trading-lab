@@ -104,3 +104,25 @@ Pooled unseen by year (IBS pick): 2018 PF 0.58 (30 trades), 2019 4.20, 2020 5.59
 - Options are still out under the 200-day: this result is for shares only (#3, B and D dips as spreads failed).
 - Caveats: signals use the daily close; the live trader decides ~3:20-3:40 PM ET (IBS at 3:30 vs the close was
   fine in research night #5). Two bear stretches (2020, 2022) hold about half the unseen trades. 18 versions tried.
+
+## Auditor check (Dec 23, 2026)
+- Re-run `python -m lab.downtrend`: all 4 result CSVs come back byte for byte, same verdicts. Regime and signals use
+  only the entry day's close (no look-ahead); costs are taken off every trade; 18 versions, all reported.
+- Caveat the write-up did not state: 2017-26 is unseen for the under/over-the-200-day split, but not for the rule
+  families themselves. Research night #5 (Dec 5) already showed IBS < 0.2 on 2017-26, and round 1 picked the RSI(2)
+  settings on data through 2023. Both picks sit one step from those rules, so the risk is small, but it is not a
+  fully clean out-of-sample test.
+- Extra tickers the study never used (9 sector ETFs, data/c2, entries 2017 to Dec 18 2026, under the 200-day,
+  doubled cost 0.02%, scratch script on lab.downtrend's own functions):
+
+| Version | Median PF (9 ETFs) | Lowest | Profitable | Trades | Above the 200-day (median PF) |
+| --- | --- | --- | --- | --- | --- |
+| IBS pick (< 0.2, 7 days) | 1.97 | 1.09 (XLE) | 9 of 9 | 840 | 1.39 |
+| D's IBS rule (< 0.2, 5 days) | 2.06 | 1.16 (XLE) | 9 of 9 | 888 | 1.33 |
+| RSI pick (< 15, 10 days) | 1.68 | 0.88 (XLE) | 7 of 9 (XLE, XLU lose) | 538 | 1.33 |
+| C's RSI rule (< 10, 10 days) | 1.79 | 0.67 (XLE) | 7 of 9 | 410 | 1.39 |
+
+  At the 0.05% stress cost the IBS pick keeps 1.92 (9 of 9) and the RSI pick 1.63 (7 of 9). Pooled by year the IBS
+  pick loses in 2018 (0.89) and 2024 (0.78, 20 trades); without its 5 best trades it keeps 1.77 (RSI pick 1.36).
+- Verdict: holds on extra tickers. Same picture as the study: IBS is the strong one, the RSI share dip is real but
+  thinner. Still a candidate until Saturday's review.

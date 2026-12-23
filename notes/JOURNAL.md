@@ -2,6 +2,20 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-23 (auditor, 1:51 PT)
+- All clean, nothing for C to decide. One trade today: D's breakout LONG 27 SPY at 732.35 (the 12:30 ET bar closed
+  over the first-hour high 731.55), flattened at 3:45 PM ET at 733.47 = +$30.34 (D $4,756.51; breakout 12 trades,
+  PF 1.09). Rules followed; ledger = Alpaca; cash $99,390.27 = ledger exactly.
+- SPY closed at 734.44, OVER its 200-day (732.49) for the first time since C/CW started: C and CW can trade SPY again
+  if RSI(2) drops under 10 while SPY stays above (today 85.7). XLV also above. No RSI(2) signal anywhere; IBS 0.81-0.97
+  (nothing under 0.2); no E plan. All jobs ran (36/36 D Wild).
+- Dec 22 #27 downtrend study re-checked: reproduces exactly; holds on 9 sector ETFs it never used (IBS pick median PF
+  1.97, 9 of 9; RSI pick 1.68, 7 of 9). Caveat added to the results file: 2017-26 was already seen by the IBS and
+  RSI(2) rule families, so it is unseen only for the downtrend split.
+- Next: Thu Dec 24 (1 PM ET close) auditor confirms D's breakout flattens at the 17:45 UTC check and the trader acts
+  in its 17:20/17:40 UTC slot. Yahoo's 2-year chart had an empty Dec 22 row today: anyone recomputing from Yahoo should
+  check for missing days (the repo's data/ files come from Alpaca and are fine).
+
 ## 2026-12-22 (evening research, 4:45 PT)
 - Market: S&P 500 -0.42% to 7,318.07, Nasdaq -1.08% to 24,745.98, Dow -0.04% to 49,781.23, Russell -0.7% to 2,676.87
   (ETF closes agree: SPY 728.70 -0.38%, QQQ 669.19 -1.30%, IWM 265.58 -0.75%): the 4-day win streak ended. Why: the House

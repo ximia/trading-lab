@@ -2,6 +2,41 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-23 (evening research, 4:45 PT)
+- Market: S&P 500 +0.82% to 7,378.44, Nasdaq +1.14% to 25,028.96, Dow +0.65% to 50,106.46 (first close over 50,000),
+  Russell +0.36% to 2,686.51, VIX 15.77 (-9%); ETFs SPY 734.44 (+0.79%), QQQ 677.26 (+1.21%), IWM 266.77 (+0.45%). Why:
+  Brent -3.5% to $90.65 (Trump: no immediate plans for new action against Iran); Trump told the WSJ the chip export bill
+  "would likely cause a large-scale trade war" (he has until Jan 1; NVDA +4.36% to 140.81); US-China truce extended
+  6 months to July 10, 2027 (3:50 PM). Against: core PCE 3.4% y/y (3-year high, 3.3% expected; +0.2% m/m), headline
+  3.8%; January hike odds ~83-85%; 10-yr 5.02%. GDP Q3 4.3% final; durables -1.6%; new home sales 562K (650K expected);
+  claims 181K (one source; moved up for the holiday). Thu Dec 24 closes 1 PM ET, Fri closed; FOMC minutes Wed Dec 30;
+  Jan 1 closed. No E-universe earnings.
+- Structure: SPY closed over its 200-day (732.49) but under its falling 50-day (736.98) and the Dec 1-3 highs
+  (737.83-738.91) where it turned down to 685 by Dec 15; RSI(2) 85.7, IBS 0.95, bullish engulfing of Tuesday's doji.
+  QQQ back over its 50-day (672.70), under its 200-day (686.25). IWM under all three (20-day 267.82). NVDA back over its
+  20-day (137.90), under 50/200 (168.60/197.78), Dec 21 high 145.93 overhead. AMZN (RSI(2) 98.4) and META strong but
+  E can't buy them.
+- E: NO trade for Thu Dec 24 (plans/E.json empty; E holds nothing; Alpaca flat, no open orders; no E trade closed since
+  Dec 18, so no new lesson). The bull watch trigger (SPY close over its 50-day) did not fire: 734.44 vs 736.98, with
+  the Dec 2 high 738.91 just above. Half-day: the executor's only chance is ~10:10 ET in thin holiday quotes, then a
+  4-day break; hot core PCE + hike odds argue against chasing RSI(2) 86. Watch for Mon Dec 28: bull = SPY closes over
+  738.91 (above the 50-day and the Dec 2 high) -> SPY call debit, wrong under ~726.9 (Dec 23 low); bear = SPY back under
+  its 20-day (719.40) -> IWM put debit; NVDA bear only on a close back into the Dec 17 gap (< 130.35).
+- D ($4,756.51, -4.9%, flat): breakout 12 / 6 wins / +$29.04 (PF 1.09) = the only part in the black; IBS 4 / 2 /
+  -$55.53 (0.46); dip 3 / 0 / -$217. No part at 15 trades. Nothing broken (auditor: ledger = Alpaca). #28 below says a
+  trend filter would not save the dip part; its bench rule judges it at 15 trades.
+- Research: BACKLOG #28 (B/D dip spreads only above the long average) FAIL (results/2026-12-23-dip-trend.md;
+  lab/dip_trend.py; 4 new tests, 125 pass; saved daily option bars only). 16 versions competed (8 filters x B, D),
+  picked on 2024-25 at doubled cost, checked on 2026. B: pick above the 150-day, build 1.53 -> unseen 0.86 (no filter
+  1.25), nearby 0 of 9. D: pick above the 150-day +1% lost on its own build (0.87), unseen 1.59 (no filter 1.30), nearby
+  4 of 8. At the live $32 round trip every version loses (0.19-0.61). Shares 2006-16: dips under the 200-day were the
+  better half (B 1.57 vs 1.07, D 1.43 vs 1.03). Daily closes flatter thin legs (B's live QQQ 634/629: -$75 live, +$181
+  close-priced). No proposal; supports the open "retire B" proposal. Fixed: lab.d_dip_tickers.load_all_bars crashed on
+  the 30-min bar files added Dec 19/21 (now skips intraday files; AUDIT_LOG).
+- Next: Thu Dec 24 auditor confirms D's breakout flattens at the 17:45 UTC check (1 PM ET close). Saturday's review
+  re-checks #27 before #29 goes to C, and should add backlog ideas (only #21, a weak lead, is left). Mon Dec 28 E:
+  check the watch triggers above.
+
 ## 2026-12-23 (auditor, 1:51 PT)
 - All clean, nothing for C to decide. One trade today: D's breakout LONG 27 SPY at 732.35 (the 12:30 ET bar closed
   over the first-hour high 731.55), flattened at 3:45 PM ET at 733.47 = +$30.34 (D $4,756.51; breakout 12 trades,

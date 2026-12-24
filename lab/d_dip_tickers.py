@@ -101,10 +101,14 @@ def build_trades():
 
 
 def load_all_bars():
-    """Every saved daily option bar in data/options/*.csv (symbol, day, c, vw, v)."""
+    """Every saved daily option bar in data/options/*.csv (symbol, day, c, vw, v).
+    Intraday files (a `start` column, e.g. *_bars30.csv from Dec 19/21) are skipped: they are not daily closes."""
     out = {}
     for p in sorted(glob.glob("data/options/*.csv")):
-        for r in pd.read_csv(p).itertuples():
+        df = pd.read_csv(p)
+        if "start" in df.columns or "vw" not in df.columns:
+            continue
+        for r in df.itertuples():
             out.setdefault(r.symbol, {})[date.fromisoformat(r.day)] = {"c": r.c, "vw": r.vw, "v": r.v}
     return out
 

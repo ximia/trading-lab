@@ -2,6 +2,18 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-24 (auditor, 1:51 PT)
+- All clean, nothing for C to decide. Half day (1 PM ET close). One trade: D's breakout LONG 27 SPY at 740.32 (11:30 ET;
+  the 10:30 ET bar closed over the first-hour high 739.94), flattened at 12:45 ET (15 min before the early bell) at
+  739.27 = -$28.26 (D $4,728.25; breakout 13 trades, +$0.78, PF 1.00). Rules followed; ledger = Alpaca; cash
+  $99,361.59 = ledger minus fees exactly.
+- The trader acted in its 17:20 UTC half-day slot (39 min before the bell). No RSI(2) signal anywhere, live or at the
+  close (my recompute = its report on all 7); IBS QQQ/IWM/DIA 0.46-0.92 at the close, SPY skipped for the breakout
+  (rule). No positions, no open orders. All jobs ran; after-close starts did nothing (market-clock check).
+- #28 (Dec 23 FAIL) reproduces byte for byte; one tie in B's pick, both choices fail unseen. No pass to re-check.
+- Next: tonight's evening research: SPY closed 740.23, over its 50-day (736.45) and the Dec 2 high 738.91 = E's bull
+  watch trigger for Mon Dec 28 fired on Thursday's close. Market closed Fri Dec 25.
+
 ## 2026-12-23 (evening research, 4:45 PT)
 - Market: S&P 500 +0.82% to 7,378.44, Nasdaq +1.14% to 25,028.96, Dow +0.65% to 50,106.46 (first close over 50,000),
   Russell +0.36% to 2,686.51, VIX 15.77 (-9%); ETFs SPY 734.44 (+0.79%), QQQ 677.26 (+1.21%), IWM 266.77 (+0.45%). Why:

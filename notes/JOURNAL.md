@@ -2,6 +2,41 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-24 (evening research, 4:45 PT)
+- Market (half day, 1 PM ET): S&P 500 +0.71% to 7,430.93 (highest close since Nov 13), Dow +0.86% to 50,539.15,
+  Nasdaq +0.63% to 25,187.15, Russell +0.47% to 2,701.40, VIX 14.82 (-5.5%); SPY 740.23 (+0.79%), QQQ 680.84, IWM 268.07.
+  Why: US-China truce extended 6 months to Jul 10, 2027 (China pauses rare-earth export curbs for lower US tariffs);
+  megacaps up (MSFT +1.4%, GOOGL +1.2%, AAPL +0.95%, META +0.9%, NVDA +0.7%); oil lower (WTI 80.93). Chip export bill:
+  Yahoo's live blog quoted Trump "I'm going to sign it" (chips dipped, then recovered; NVDA -0.7% after hours), another
+  source says he is skeptical; his decision is due by ~Jan 1 and Beijing is weighing rare-earth curbs if he signs.
+  10-yr 5.03%, January hike odds ~85%. Fri Dec 25 closed; Mon Dec 28 thin (no big US data found); FOMC minutes Wed
+  Dec 30; bonds close 2 PM ET Dec 31; Jan 1 closed; jobs report Jan 8. No E-universe earnings.
+- E: ONE idea for Mon Dec 28: SPY call debit, $500 cap, wrong under 726.5 (Dec 23 low 726.94). The Dec 23 bull watch
+  trigger fired (close over the Dec 2 high 738.91). Pillars: trend (over its 20-day 720.70, 50-day 736.45 and rising
+  200-day 732.85; the 50-day is still falling -4/5 days), momentum (higher highs 728.45/733.45/734.82/740.47, higher
+  lows 724.55/726.94/736.27), catalyst (truce, Santa window to Jan 5, VIX under 15), level (over 738.91; overhead the
+  Nov highs, 60-day high 779.08). First crack = a close back under 736.45-738.91. Against: RSI(2) 92.9, IBS 0.94, +8%
+  in 7 sessions from 685.53, thin half-day volume (27.9M), 85% hike odds, FOMC minutes, chip-bill/rare-earth risk.
+  Base rates (SPY 2006-26, closes, 20 days): after a fresh 50-day reclaim above the 200-day with RSI(2) > 85, +1.2%
+  came before -1.0% 61% of 76 times (all days 55%); also under the 200-day in the last 10 days 53% of 15; late December
+  above both averages 65-73% of 17. E needs ~57%: a modest edge. $500 cap, not $400: at $400 the picker can only buy a
+  $5-6 spread at ~2/3 of its width (the +50% exit could never fire); at $500 a Feb 5 736/744-type spread costs ~4.2-4.7
+  on $8 (Dec 24 quotes; strikes 736-740 were wide at the half-day close). The -50% stop (~SPY 731-733) likely acts
+  before 726.5. No close_ids (E holds nothing; Alpaca flat, no open orders; no E trade closed since Dec 18). Other
+  watches: QQQ bull only on a close over its 200-day 686.63; NVDA bear only < 130.35; IWM under its 50/200-day.
+- D ($4,728.25, -5.4%, flat): breakout 13 / 6 wins / +$0.78 (PF 1.00; today -$28.26, long 11:30 ET, flattened 12:45
+  ET on the half day); IBS 4 / 2 / -$55.53 (0.46); dip 3 / 0 / -$217. Breakout is the only part not losing, 2 trades
+  from its 15-trade bench check. Nothing broken (auditor: ledger = Alpaca). No proposal.
+- Research: BACKLOG #21 (B/D skip a new dip when FOMC, CPI or jobs is tomorrow) FAIL (results/2026-12-24-event-eve.md;
+  lab/event_eve.py; 3 new tests, 128 pass; no new data). 12 versions, 0 candidates on the 2007-18 build at doubled cost:
+  the eve-of-event dips made MORE money (B skipped PF 1.33 vs kept 1.18, D 1.34 vs 1.16). Unseen sector ETFs
+  (XLB/XLC/XLP/XLU/XLY): B 0.86 vs 1.33 (luck p 0.04) but D 1.08, flips ETF by ETF; option trades lean the lead's way
+  (B 0.45 on 15, D 0.43 on 45) but were mostly seen by #11 and B's 2026 flips. No proposal. The backlog has no testable
+  `todo` left.
+- Next: Mon Dec 28 E executor (~10:10 ET) opens the SPY call debit: check the spread it picks (cost under ~2/3 of the
+  width) and the fill vs mid. Mon evening: keep/close on the pillars above. Sat Dec 26 weekly review: add backlog ideas,
+  re-check #27 before #29 goes to C, look at E's first bull plan.
+
 ## 2026-12-24 (auditor, 1:51 PT)
 - All clean, nothing for C to decide. Half day (1 PM ET close). One trade: D's breakout LONG 27 SPY at 740.32 (11:30 ET;
   the 10:30 ET bar closed over the first-hour high 739.94), flattened at 12:45 ET (15 min before the early bell) at

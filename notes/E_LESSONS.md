@@ -5,6 +5,20 @@ and one lesson for the next plan. Read this before writing plans/E.json.
 
 (Closed E trades: 1, total -$111. E started Monday, Dec 7, 2026.)
 
+## 2026-12-25 (process note: no trade closed; market closed for Christmas; Monday's SPY plan kept)
+- Two things learned while re-checking the Dec 28 SPY call debit (plan unchanged, $500, wrong under 726.5):
+- The spread's real shape: Dec 24 quotes for Feb 5 calls put the long 736 at delta 0.60 and the short 744 at 0.51, so
+  an $8 spread at ~4.65 moves only ~$10 per SPY point. A 14-point drop to the 726.5 wrong price costs ~$130-180 with
+  time decay, about -30%: the wrong price, not the -50% stop, is this trade's real stop (the Dec 24 note had it the
+  other way round). The +50% exit needs SPY near 760 (+2.7%) by the 10-days-left exit around Jan 26; flat, the
+  spread drifts back toward its cost.
+- BACKLOG #30 traded E's chart triggers mechanically (results/2026-12-25-e-triggers.md): "close back over the 50-day
+  while above the 200-day" made money since 2017 (PF 1.32-1.40 at doubled cost) but barely more than a call spread on a
+  random day, and it lost in 2026 (SPY 3 wins in 10). "Close over the 200-day" alone was the worst bull trigger;
+  bear crosses were coin flips before 2017.
+- Lesson: a chart trigger is a reason to look, not a reason to trade. In a choppy year like 2026, reclaims fail often;
+  E's edge has to come from the news and level read on top. Stop using "QQQ closes over its 200-day" as a trigger alone.
+
 ## 2026-12-18 (CLOSED: QQQ Jan 22 2027 669/663 put debit, -$111)
 - Thesis (opened Dec 8 at 3.51 = $351, QQQ 644.16): under a falling 20-day (659.17), the 50-day (696.29) and the
   200-day (684.52); lower highs 726/701/696/676/675; gap-downs Dec 4 and 7; chip selloff (NVDA 10-Q delay), 10-yr 5.00%,

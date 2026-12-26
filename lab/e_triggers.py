@@ -199,7 +199,8 @@ def model_trade(df, i_entry, kind, wrong, vix, cal, q):
             return None
         dte = (exp_ - dj).days
         S, cv = float(df.close.iloc[j]), curve(vj, cal)
-        v = es.price(S, kl, max(dte, 0) / 365, kind, cv, q) - es.price(S, ksh, max(dte, 0) / 365, kind, cv, q)
+        T = max(dte, 1) / 365              # the data has one 17-day hole (Dec 2-19 2016): never price at T <= 0
+        v = es.price(S, kl, T, kind, cv, q) - es.price(S, ksh, T, kind, cv, q)
         v = float(np.clip(v, 0.0, width))
         broke = wrong is not None and ((kind == "C" and S < wrong) or (kind == "P" and S > wrong))
         why = ("take profit" if v >= debit * (1 + TAKE) else "stop" if v <= debit * (1 - STOP)
@@ -222,7 +223,7 @@ def run_version(data, vix, cal, trig, wrong, ma=None, filt=200, swing=SWING, sig
             ie = i + 1
             if ie <= busy_until or ie >= len(df):
                 continue
-            tr = model_trade(df, ie, kind, lvl if wrong == "swing" else None, vix, cal, q)
+            tr = model_trade(df, ie, kind, lvl if wrong == "swing" else None, vix, cal[t], q)
             if tr is None:
                 continue
             if sigs is None:                         # triggers don't overlap; the weekly baseline does
@@ -304,6 +305,45 @@ def real_trades(trades, data, path=es.CURVES):
     return pd.DataFrame(out)
 
 
+# ---------------------------------------------------------------------------------------------- noise check
+def every_day(df, kind, swing=SWING):
+    """Every trading day as an entry (signal = the day before), for the luck check."""
+    out = []
+    for i in range(201, len(df) - 1):
+        lvl = df.low.iloc[i - swing + 1:i + 1].min() if kind == "C" else df.high.iloc[i - swing + 1:i + 1].max()
+        out.append((i, kind, float(lvl)))
+    return out
+
+
+def luck(trades, data, vix, cal, versions, draws=10000, seed=30):
+    """ADDED AFTER THE FIRST RESULTS (noise check only, not part of the pass rule): for each trigger version, the
+    chance that the same number of trades entered on RANDOM days of the same period, same tickers mix, same direction
+    and wrong-price setting, averages as much as the trigger did (doubled cost)."""
+    rng, rows, pools = np.random.default_rng(seed), [], {}
+    for v in versions:
+        trig, wrong = v.split("/")
+        kind = TRIGGERS[trig][0]
+        if (kind, wrong) not in pools:
+            sigs = {t: every_day(data[t], kind) for t in TICKERS}
+            pools[(kind, wrong)] = run_version(data, vix, cal, None, wrong, sigs=sigs)
+        pool = pools[(kind, wrong)]
+        for per in (BUILD, UNSEEN):
+            g, p = period(trades[trades.version == v], per), period(pool, per)
+            if not len(g):
+                continue
+            sims = np.zeros(draws)
+            for t in TICKERS:
+                k = int((g.ticker == t).sum())
+                if k:
+                    vals = p[p.ticker == t].pnl_doubled.to_numpy()
+                    sims += vals[rng.integers(0, len(vals), (draws, k))].sum(1)
+            sims /= len(g)
+            rows.append(dict(version=v, period=per[0], n=len(g), avg=round(float(g.pnl_doubled.mean()), 1),
+                             any_day_avg=round(float(p.pnl_doubled.mean()), 1),
+                             luck_p=round(float((sims >= g.pnl_doubled.mean()).mean()), 3)))
+    return pd.DataFrame(rows)
+
+
 # ---------------------------------------------------------------------------------------------- study
 def nearby(trig, wrong):
     kind, ma, side = TRIGGERS[trig]
@@ -382,6 +422,10 @@ def main():
     mon = verdict["monday"]
     verdict["monday"]["drop_e_plan"] = bool(mon["unseen_pf"] < 1.0 and mon["unseen_avg"] < mon["baseline_avg"])
     print("\nverdict:", json.dumps(verdict, indent=1, default=str))
+
+    lk = luck(trades, data, vix, cal, [f"{t}/{w}" for t in TRIGGERS for w in WRONG])
+    print("\nnoise check (added after the first results): trigger vs random days, doubled cost:\n", lk.to_string(index=False))
+    lk.to_csv(f"{OUT}-luck.csv", index=False)
 
     # real 2024-26 check on the trigger versions
     real = []

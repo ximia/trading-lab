@@ -1,13 +1,13 @@
 {
  "for_date": "2026-12-28",
- "written": "2026-12-24T16:53:13-08:00",
+ "written": "2026-12-25T17:04:00-08:00",
  "ideas": [
   {
    "ticker": "SPY",
    "structure": "call_debit",
    "max_risk_usd": 500,
    "invalidation": {"below": 726.5},
-   "thesis": "SPY 740.23 closed over the Dec 2 high 738.91 and its 50-day 736.45, above the rising 200-day 732.85 and 20-day 720.70; higher lows 724.55/726.94/736.27. US-China truce extended to Jul 10, VIX 14.8, Santa window to Jan 5. Wrong under the Dec 23 low."
+   "thesis": "Kept from Dec 24: SPY 740.23 closed over the Dec 2 high 738.91 and its 50-day 736.45, above the rising 200-day 732.85; higher lows 724.55/726.94/736.27; truce to Jul 10. Risk: Trump says he'll sign the chip bill, China threatens countermeasures (rare earths). 50-day reclaims: PF 1.32 since 2017, lost in 2026 (#30). Wrong under the Dec 23 low."
   }
  ],
  "close_ids": []

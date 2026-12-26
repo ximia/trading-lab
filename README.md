@@ -36,6 +36,7 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 | `lab/d_dip_tickers.py` | BACKLOG #13 study (failed): D's dip spreads on fewer tickers (15 sets picked on 2024-25, checked on 2026, nearby RSI/hold settings, shares 2006-16), real option bars (`data/options/ddip_put_bars.csv`) |
 | `lab/c_late.py` | BACKLOG #26 study (pass on timing): C's 81 trades and CW's $10 twin priced at the last trade by 3:30 / 3:00 PM ET (30-min option bars, `data/options/c_late_put_bars30.csv`) vs the close, 5 cost levels incl. the live $32 a round trip |
 | `lab/downtrend.py` | BACKLOG #27 study (pass, shares): RSI(2) and IBS dips in shares when the index is under its 200-day, built 2006-16, checked 2017-26, doubled cost, 18 versions |
+| `lab/e_triggers.py` | BACKLOG #30 study (weak): E's watch triggers (50-day / 20-day / 200-day crosses) traded with E's live spread and exits, 2006-2026 (VIX-priced) + real 2024-26 option curves |
 | `results/` | Study outputs and write-ups, one file per research round |
 | `ledger/trades.csv` | Every paper trade: Alpaca paper fills, Webull paper trades, rule-only forward test |
 | `notes/` | HANDOFF (status + next step), JOURNAL, BACKLOG, AUDIT_LOG, ALERTS (script self-check problems) |

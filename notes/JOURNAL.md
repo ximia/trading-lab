@@ -2,6 +2,37 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-25 (evening research, 4:45 PT; Christmas, market closed)
+- Market: closed today. Last session Thu Dec 24 (half day): S&P 500 +0.71% to 7,430.93, Dow +0.86% to 50,539.15, Nasdaq
+  +0.63% to 25,187.15 on light volume (10.4B shares vs 18.6B average); SPY 740.23. Christmas news: Trump told reporters
+  Thursday evening "You know I'll sign it, but a lot of the details are up to the president" (chip export bill, deadline
+  Jan 1; one aggregator headline says he signed it Dec 25, not confirmed by CBS/Axios/others as of 3:36 PM ET). China's
+  foreign ministry: stop or "China will take resolute countermeasures"; Reuters (second-hand): Beijing weighs a broad
+  rare-earth export curb, possibly a ban, and the Dec 23 truce extension does not cover the chip curbs. NVDA -0.68%
+  after hours (140.86). Mon Dec 28: goods trade balance (-145.7B est.) and wholesale inventories 8:30 ET, nothing big;
+  Tue Case-Shiller; Wed Chicago PMI, FOMC minutes 2 PM ET; Thu claims; Fri Jan 1 closed. No E-universe earnings.
+- E: Monday's plan KEPT (plans/E.json rewritten, same idea): SPY call debit, $500, wrong under 726.5. The news is the
+  same risk the Dec 24 plan listed (sign + Chinese retaliation), now firmer; price says nothing new until Monday.
+  Structure re-check (Dec 24 Feb 5 quotes): long 736 delta 0.60, short 744 delta 0.51, ~4.65 on $8 = only ~$10 per SPY
+  point, so the 726.5 wrong price (~-30%) is the real stop, not -50% (the Dec 24 note had it reversed); +50% needs SPY
+  ~760 by ~Jan 26. #30 below: the 50-day reclaim setup made money since 2017 (PF 1.32) but lost in 2026; the pre-set
+  drop rule did not fire. Other watches: drop "QQQ over its 200-day" as a stand-alone trigger (#30); NVDA bear only
+  < 130.35. No close_ids (E holds nothing; Alpaca flat, no open orders; no E trade closed). E_LESSONS process note.
+  Account cash $99,361.16 = ledger minus fees (Dec 24's $0.43 of fees posted after the auditor ran).
+- D ($4,728.25, -5.4%, flat, no trade since Dec 24): breakout 13 / 6 wins / +$0.78 (PF 1.00), 2 trades from its
+  15-trade bench check; IBS 4 / 2 / -$55.53 (0.46); dip 3 / 0 / -$217. Nothing broken. No proposal.
+- Research: the backlog had no testable idea, so added and tested #30 (E's watch triggers traded mechanically with E's
+  live spread and exits; results/2026-12-25-e-triggers.md; lab/e_triggers.py; design committed before results; 4 new
+  tests). WEAK: bull50 (cross over the 50-day above the 200-day) passes the rule (unseen 2017-26 PF 1.40 at doubled cost
+  vs 1.24 for a call spread every week, 3/3 tickers, nearby 4/4; build 1.08), but vs random days luck p 0.23-0.30 and it
+  lost in 7 of 21 years incl. 2026. bear200 fails (nearby 1 of 2); bear triggers lost on 2006-16. bull200 is the worst
+  trigger (0.67 / 0.88). Real 2024-26 prices agree in sign with the model on 87-91% of trades. No rule change, nothing
+  for C to approve.
+- Next: Mon Dec 28 E executor (~10:10 ET): it skips the entry if SPY is under 726.5; check the spread it picks (cost
+  under the $500 natural cap, ~Feb 5) and the fill vs mid. Watch the chip-bill signing and China's answer (rare earths).
+  Mon evening: keep/close on the pillars (first crack = a close back under 736.45-738.91). Sat Dec 26 weekly review: the
+  backlog is empty again (add ideas), re-check #27 before #29 goes to C, #30 needs no re-check unless it wants one.
+
 ## 2026-12-24 (evening research, 4:45 PT)
 - Market (half day, 1 PM ET): S&P 500 +0.71% to 7,430.93 (highest close since Nov 13), Dow +0.86% to 50,539.15,
   Nasdaq +0.63% to 25,187.15, Russell +0.47% to 2,701.40, VIX 14.82 (-5.5%); SPY 740.23 (+0.79%), QQQ 680.84, IWM 268.07.

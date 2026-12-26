@@ -25,7 +25,7 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 | `.github/workflows/` | The scheduled scripts (see "Automation" below) and the offline tests |
 | `tests/` | Offline tests with a simulated Alpaca account (`python -m pytest -q`) |
 | `runs/` | One report per trader run (`YYYY-MM-DD-trader.md`) |
-| `data/` | Price snapshots (daily 10y: SPY, QQQ, IWM, DIA, VIX; SPY and QQQ hourly 2y; SPY 15-min 60d; `data/old/`: SPY, QQQ, IWM daily 2006-2016 for out-of-period checks) |
+| `data/` | Price snapshots (daily 10y: SPY, QQQ, IWM, DIA, VIX; SPY and QQQ hourly 2y; SPY 15-min 60d; `data/old/`: SPY, QQQ, IWM, DIA, VIX daily 2006-2016 and 1993-2005 for out-of-period checks) |
 | `lab/weekly_robust.py` | Weekly review robustness checks (doubled costs, other tickers, 2007-2016) |
 | `lab/weekly_dec12.py` | Weekly review Dec 12 checks: C2 on 5 new sector ETFs, C2/C at $0.09 a leg, CW neighbors ($7/$8/0.40 delta), #8 overnight on 10 sector ETFs |
 | `lab/weekly_dec19.py` | Weekly review Dec 19 checks: C2 priced at the last trade by 3:30 PM ET (30-min option bars), C2/C/CW overlap and combined drawdown, CW's 6 missing deep puts priced (neighbor strikes, else a Black-Scholes skew model) |
@@ -37,6 +37,7 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 | `lab/c_late.py` | BACKLOG #26 study (pass on timing): C's 81 trades and CW's $10 twin priced at the last trade by 3:30 / 3:00 PM ET (30-min option bars, `data/options/c_late_put_bars30.csv`) vs the close, 5 cost levels incl. the live $32 a round trip |
 | `lab/downtrend.py` | BACKLOG #27 study (pass, shares): RSI(2) and IBS dips in shares when the index is under its 200-day, built 2006-16, checked 2017-26, doubled cost, 18 versions |
 | `lab/e_triggers.py` | BACKLOG #30 study (weak): E's watch triggers (50-day / 20-day / 200-day crosses) traded with E's live spread and exits, 2006-2026 (VIX-priced) + real 2024-26 option curves |
+| `lab/weekly_dec26.py` | Weekly review Dec 26 checks: C2's rules on 6 new ETFs (SMH, XBI, KRE, XOP, IYR, XRT; real option bars `data/options/weekly_1226_put_bars.csv`), #27 downtrend dips and #30 E triggers on 1993-2005 (`data/old/*_1993_2005.csv`), #26 C/CW at 3:30 PM without their best trades + bootstrap |
 | `results/` | Study outputs and write-ups, one file per research round |
 | `ledger/trades.csv` | Every paper trade: Alpaca paper fills, Webull paper trades, rule-only forward test |
 | `notes/` | HANDOFF (status + next step), JOURNAL, BACKLOG, AUDIT_LOG, ALERTS (script self-check problems) |

@@ -2,6 +2,28 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-26 (weekly review, Sat 10:13 PT)
+- results/2026-12-26-weekly-review.md. Scoreboard since Dec 4 (account flat, after fees): B $4,772.13 (-4.56%, 4 closed,
+  0 wins), C $5,000, C2 $5,000, CW $10,000 (no signals: the rally kept RSI(2) far above 10), D $4,722.55 (-5.55%: dip 0/3
+  -$217, breakout 6/13 +$0.78 PF 1.00, IBS 2/4 -$55.53), E $4,888.70 (-2.23%). Total $34,383.38 (-$616.62, -1.76%;
+  -$65.61 on the week, all D's breakout + fees). 25 closed trades: too few. Cash = ledger - $7.09 fees, exact.
+- No new spread fills (16 fills $258 vs first mid; 8 round trips avg $32.25, unchanged).
+- C2 (lab/weekly_dec26.py): C's rules on 6 NEW ETFs (SMH, XBI, KRE, XOP, IYR, XRT), real option prices: 75 of 144
+  signals priced (54 no trade, 15 over the cap); TP PF 2.31 doubled / 1.70 at $0.09 / 0.79 live; SMH = 83% of the profit,
+  without it 1.22 doubled, 0.87 at $0.09. Verdict keep on watch (signal fine before costs, liquidity is the wall).
+- CW: 3:30 PM, all 81 trades, without best 5/10: doubled 2.19 / 1.84, live $32 1.31 / 1.05 (C at $32: 1.06, 41% bootstrap
+  chance PF < 1). Verdict keep. IBS: 4 trades, no signal since Dec 16; SPY skipped 10 of 14 days (cost ~1 entry).
+- This week's research: #26 confirmed (leave-best-out, bootstrap), #27 confirmed on 1993-2005 (all 18 versions profit
+  under the 200-day, but QQQ 2000-02 drawdowns -30% to -55%), #30 rejected (bull50 0.77-0.81 on 1993-2005 vs weekly
+  calls 0.74-0.75). New data: data/old/*_1993_2005.csv (SPY, QQQ, IWM, DIA, VIX), data/c2/ 6 new ETFs (2023-26),
+  data/options/weekly_1226_put_bars.csv. B probation: cost test can't be passed (unchanged).
+- Clock: every weekday job ran (144/144 D Wild); Dec 25 the clock fired but the jobs did nothing. 132 tests pass.
+- BACKLOG: new #31 crash guard for downtrend share dips (1, before #29), #32 turn-of-month shares for D (2), #33 D's IBS
+  on more tickers / bigger cap (2). #18 patient orders stays first (waits on C).
+- Next: Mon Dec 28 E executor opens the SPY call debit unless SPY is under 726.5; Wed FOMC minutes; Thu Dec 31 normal
+  close, Fri Jan 1 closed (Dec 31 expirations: watch for holiday strikes). Evening research: #31 first (daily data only).
+  C decides: retire B, #18, #29 (after #31).
+
 ## 2026-12-25 (evening research, 4:45 PT; Christmas, market closed)
 - Market: closed today. Last session Thu Dec 24 (half day): S&P 500 +0.71% to 7,430.93, Dow +0.86% to 50,539.15, Nasdaq
   +0.63% to 25,187.15 on light volume (10.4B shares vs 18.6B average); SPY 740.23. Christmas news: Trump told reporters

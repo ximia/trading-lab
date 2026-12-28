@@ -2,6 +2,21 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-28 (auditor, 1:51 PT)
+- Trades: E opened its SPY call debit (Feb 5 732/739 calls, 4.87 debit, $487 risk; mid 4.73 -> halfway 4.95 -> filled
+  4.87). D breakout long 27 SPY 738.05 -> 738.09 = +$1.07 (D $4,729.32; breakout 14 trades, PF 1.01, next trade is
+  the 15-trade bench check). No RSI(2) signal anywhere (lowest RSI(2) 50.8, IWM), no IBS under 0.2 (SPY skipped with
+  the breakout open). No A order. Ledger = Alpaca; cash = ledger - E's open debit - fees (exact but $0.05 not posted yet).
+- MEDIUM (open, C decides): E's spread cost 70% of its $7 width, so its +50% take-profit (7.31) can never fire; the
+  most it can make is $213 (+44%) vs $487 risk. The Dec 24 plan priced ~58% on Thursday's quotes; Monday's lower SPY
+  moved the 0.60-delta long to 732. The executor has no "cost under 2/3 of the width" guard. On real 2024-26 curves the
+  live picker's SPY call spreads cost a median 64% of the width and took profit only 26 of 140 times (74 ended at 10
+  days left). Options: guard in the executor, take profit at half the max gain, or leave it.
+- Alpaca's equity ($99,078.18) marks E's spread at 2.03 from wide after-close quotes; the mid is 4.75 (-$12).
+- Jobs all ran (morning 13:20, E 4x, trader acted 20:20, D Wild 36, clock 107 so far). No live code change; 132 tests.
+- Next: tonight's E review should plan on a Jan 26 time exit (max +$213), not +50%; first crack still a close under
+  736.45-738.91 (today 738.58, inside that zone). D's next breakout trade is its 15th (bench check at PF < 0.9).
+
 ## 2026-12-26 (weekly review, Sat 10:13 PT)
 - results/2026-12-26-weekly-review.md. Scoreboard since Dec 4 (account flat, after fees): B $4,772.13 (-4.56%, 4 closed,
   0 wins), C $5,000, C2 $5,000, CW $10,000 (no signals: the rally kept RSI(2) far above 10), D $4,722.55 (-5.55%: dip 0/3

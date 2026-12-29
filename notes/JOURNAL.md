@@ -2,6 +2,36 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-28 (evening research, 4:45 PT)
+- Market: S&P 500 -0.16% to 7,418.97, Dow -0.11% to 50,481.92, Nasdaq -0.38% to 25,090.63, Russell 2000 -0.34%; VIX 15.43
+  (+4.1%), 10-yr 5.04%, crude 80.19. Why: Trump said Sunday he will NOT sign the chip export bill ("does serious damage to
+  our relationship with China") but it is still set to become law (~Jan 1-2; Yahoo); memory chips fell early (Micron,
+  Sandisk -4% at the open); a US military strike on Cuba (FAA closed Cuban airspace, cruise lines down). Dip bought: SPY
+  gapped to 736.55, low 734.78, closed 738.58 (88% of range). Tue Dec 29: Case-Shiller/FHFA home prices 9:00 ET, Dallas Fed
+  services 10:30, $44B 7-yr auction 1 PM; no big earnings. Wed: Chicago PMI, FOMC minutes. Thu Dec 31 normal close
+  (Alpaca calendar), Fri Jan 1 closed. Regime: SPY 0.7% over its 200-day (C/CW can trade SPY on RSI(2) < 10); QQQ, IWM,
+  DIA under theirs.
+- E: no new trade for Tue Dec 29 (plans/E.json empty, no close_ids). Keep the SPY Feb 5 732/739 call debit (paid 4.87;
+  closing mid 4.75, -$12): over the 50-day 735.83 and 200-day 733.25, higher lows intact (734.78 > 726.94), close 0.33
+  under the Dec 2 high 738.91 (wobble, not a break). Real exits: SPY < 726.5, mid 2.44 (-50%), or Jan 26 (10 days left);
+  +50% can't fire (max +$213). No second idea: SPY is already held; QQQ sits under its 200-day with the chip bill
+  pending; IWM drifts at its 20-day under falling 50/200-days (bear crosses were coin flips in #30); AMZN/META/AAPL/MSFT/
+  TSLA strong-or-mixed charts can't be bought by the executor (cost over the width); NVDA bear only < 130.35 (141.85).
+  FOMC minutes Wed. E_LESSONS: process note (price a weekend-old plan at SPY +/-1% before trusting the shape).
+- D ($4,729.32, -5.4%, flat): breakout 14 trades / 7 wins / +$1.85 (PF 1.01): its next trade is the 15th; a loss over
+  ~$42.70 benches it (PF < 0.9). IBS 4 / 2 / -$55.53 (0.46), dip 3 / 0 / -$217. No part is clearly working yet; nothing
+  broken. Floor $4,000 is $729 away. From #31: a depth guard on D's IBS part is now a candidate (below), not a change.
+- Research: BACKLOG #31 crash guard for the downtrend share dips (lab/crash_guard.py, results/2026-12-28-crash-guard.md,
+  22 versions, build 1993-2016 / unseen 2017-26, doubled cost). IBS (D's rule) + skip when >10% under the 200-day: PASS
+  (candidate): build PF 1.75 -> 2.07, worst drawdown -46.1% -> -16.0%; unseen 2.43 -> 1.85, -11.0% -> -8.8%, 4 of 4,
+  nearby 2 of 2. It is insurance: at D's size the 2000-02 $ drawdown -$1,536 -> -$704, but 2017-26 profit $4,682 ->
+  $2,879 (the skipped deep dips made money). RSI (C's rule, #29) + depth 15%: PASS by the rule but weak (unseen drawdown
+  -24.6% -> -24.3%, DIA 0.98, no $ drawdown cut at D's size). Stops 3-8% make drawdowns worse. Depth guards do nothing in
+  fast crashes (2020). New BACKLOG #34 (IBS losing-streak pause / half size when deep). 132 tests pass (no live code).
+- Next: auditor + Saturday review re-check #31's IBS depth-10% guard (e.g. 9 sector ETFs, 1993-2005 alone); C decides
+  any D rule change. Next evening idea: #32 (turn of month in shares). Tomorrow: E executor has no plan; watch SPY vs
+  736/739 and 726.5; D breakout's 15th trade.
+
 ## 2026-12-28 (auditor, 1:51 PT)
 - Trades: E opened its SPY call debit (Feb 5 732/739 calls, 4.87 debit, $487 risk; mid 4.73 -> halfway 4.95 -> filled
   4.87). D breakout long 27 SPY 738.05 -> 738.09 = +$1.07 (D $4,729.32; breakout 14 trades, PF 1.01, next trade is

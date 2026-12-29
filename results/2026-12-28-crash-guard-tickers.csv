@@ -1,0 +1,1057 @@
+family,guard,kind,period,cost,ticker,n,win_pct,avg_pct,total_pct,pf,worst_dd_pct
+rsi,none,none,1993-2016 (build),doubled,SPY,108,64,0.518,64.5,1.56,-12.9
+rsi,none,none,1993-2016 (build),doubled,QQQ,102,68,0.992,148.5,1.97,-30.1
+rsi,none,none,1993-2016 (build),doubled,IWM,86,76,0.3,19.4,1.24,-24.9
+rsi,none,none,1993-2016 (build),doubled,DIA,97,71,0.481,51.9,1.54,-14.8
+rsi,none,none,1993-2016 (build),stress,SPY,108,64,0.488,59.3,1.53,-12.9
+rsi,none,none,1993-2016 (build),stress,QQQ,102,68,0.962,141.1,1.93,-30.3
+rsi,none,none,1993-2016 (build),stress,IWM,86,76,0.27,16.3,1.21,-25.3
+rsi,none,none,1993-2016 (build),stress,DIA,97,70,0.451,47.5,1.5,-14.8
+rsi,none,none,2017-2026 (unseen),doubled,SPY,36,81,0.511,16.8,1.58,-19.0
+rsi,none,none,2017-2026 (unseen),doubled,QQQ,32,72,0.931,32.5,2.33,-14.2
+rsi,none,none,2017-2026 (unseen),doubled,IWM,57,72,0.392,18.2,1.35,-24.6
+rsi,none,none,2017-2026 (unseen),doubled,DIA,34,68,0.309,6.6,1.29,-24.3
+rsi,none,none,2017-2026 (unseen),stress,SPY,36,81,0.481,15.6,1.54,-19.0
+rsi,none,none,2017-2026 (unseen),stress,QQQ,32,72,0.901,31.3,2.27,-14.3
+rsi,none,none,2017-2026 (unseen),stress,IWM,57,72,0.362,16.2,1.32,-24.7
+rsi,none,none,2017-2026 (unseen),stress,DIA,34,68,0.279,5.5,1.26,-24.4
+rsi,none,none,2000-2002 (dot-com crash),doubled,SPY,42,64,0.405,15.6,1.41,-12.9
+rsi,none,none,2000-2002 (dot-com crash),doubled,QQQ,43,63,0.77,28.8,1.44,-30.1
+rsi,none,none,2000-2002 (dot-com crash),doubled,IWM,19,84,0.266,2.7,1.19,-17.2
+rsi,none,none,2000-2002 (dot-com crash),doubled,DIA,36,75,0.609,22.4,1.7,-9.9
+rsi,none,none,2000-2002 (dot-com crash),stress,SPY,42,64,0.375,14.1,1.37,-12.9
+rsi,none,none,2000-2002 (dot-com crash),stress,QQQ,43,63,0.74,27.1,1.42,-30.3
+rsi,none,none,2000-2002 (dot-com crash),stress,IWM,19,84,0.236,2.1,1.17,-17.2
+rsi,none,none,2000-2002 (dot-com crash),stress,DIA,36,72,0.579,21.0,1.66,-9.9
+rsi,none,none,2007-2009 (financial crisis),doubled,SPY,22,68,1.224,27.7,2.12,-9.0
+rsi,none,none,2007-2009 (financial crisis),doubled,QQQ,19,68,1.955,42.7,3.59,-7.1
+rsi,none,none,2007-2009 (financial crisis),doubled,IWM,22,68,-0.055,-4.3,0.97,-18.2
+rsi,none,none,2007-2009 (financial crisis),doubled,DIA,23,70,0.589,12.1,1.45,-14.8
+rsi,none,none,2007-2009 (financial crisis),stress,SPY,22,68,1.194,26.9,2.08,-9.1
+rsi,none,none,2007-2009 (financial crisis),stress,QQQ,19,68,1.925,41.9,3.52,-7.2
+rsi,none,none,2007-2009 (financial crisis),stress,IWM,22,68,-0.085,-5.0,0.95,-18.5
+rsi,none,none,2007-2009 (financial crisis),stress,DIA,23,70,0.559,11.3,1.43,-14.8
+rsi,none,none,2020 (covid),doubled,SPY,3,67,-3.487,-11.9,0.45,-19.0
+rsi,none,none,2020 (covid),doubled,QQQ,1,0,-11.768,-11.8,0.0,0.0
+rsi,none,none,2020 (covid),doubled,IWM,5,60,-1.605,-11.2,0.68,-23.5
+rsi,none,none,2020 (covid),doubled,DIA,5,60,-0.252,-4.8,0.94,-21.9
+rsi,none,none,2020 (covid),stress,SPY,3,67,-3.517,-12.0,0.44,-19.0
+rsi,none,none,2020 (covid),stress,QQQ,1,0,-11.798,-11.8,0.0,0.0
+rsi,none,none,2020 (covid),stress,IWM,5,60,-1.635,-11.4,0.67,-23.5
+rsi,none,none,2020 (covid),stress,DIA,5,60,-0.282,-5.0,0.94,-21.9
+rsi,none,none,2022 (bear market),doubled,SPY,15,80,0.769,12.0,3.16,-3.4
+rsi,none,none,2022 (bear market),doubled,QQQ,15,60,0.419,6.3,1.92,-4.0
+rsi,none,none,2022 (bear market),doubled,IWM,16,69,0.357,5.2,1.4,-5.9
+rsi,none,none,2022 (bear market),doubled,DIA,10,50,-0.208,-2.2,0.73,-5.3
+rsi,none,none,2022 (bear market),stress,SPY,15,80,0.739,11.5,3.04,-3.4
+rsi,none,none,2022 (bear market),stress,QQQ,15,60,0.389,5.8,1.83,-4.1
+rsi,none,none,2022 (bear market),stress,IWM,16,69,0.327,4.7,1.36,-5.9
+rsi,none,none,2022 (bear market),stress,DIA,10,50,-0.238,-2.5,0.7,-5.3
+rsi,depth 10%,depth,1993-2016 (build),doubled,SPY,83,61,0.17,11.8,1.21,-13.0
+rsi,depth 10%,depth,1993-2016 (build),doubled,QQQ,59,68,0.844,62.3,2.75,-6.2
+rsi,depth 10%,depth,1993-2016 (build),doubled,IWM,62,76,0.096,0.6,1.08,-24.4
+rsi,depth 10%,depth,1993-2016 (build),doubled,DIA,81,72,0.364,30.6,1.47,-12.9
+rsi,depth 10%,depth,1993-2016 (build),stress,SPY,83,61,0.14,9.0,1.17,-13.3
+rsi,depth 10%,depth,1993-2016 (build),stress,QQQ,59,68,0.814,59.4,2.66,-6.3
+rsi,depth 10%,depth,1993-2016 (build),stress,IWM,62,76,0.066,-1.3,1.05,-24.6
+rsi,depth 10%,depth,1993-2016 (build),stress,DIA,81,70,0.334,27.4,1.43,-13.2
+rsi,depth 10%,depth,2017-2026 (unseen),doubled,SPY,31,84,0.607,17.5,1.71,-19.0
+rsi,depth 10%,depth,2017-2026 (unseen),doubled,QQQ,22,73,0.849,18.9,1.98,-14.2
+rsi,depth 10%,depth,2017-2026 (unseen),doubled,IWM,47,74,0.81,44.3,2.44,-8.3
+rsi,depth 10%,depth,2017-2026 (unseen),doubled,DIA,31,68,0.496,16.0,2.12,-5.3
+rsi,depth 10%,depth,2017-2026 (unseen),stress,SPY,31,84,0.577,16.4,1.67,-19.0
+rsi,depth 10%,depth,2017-2026 (unseen),stress,QQQ,22,73,0.819,18.1,1.93,-14.3
+rsi,depth 10%,depth,2017-2026 (unseen),stress,IWM,47,74,0.78,42.3,2.36,-8.3
+rsi,depth 10%,depth,2017-2026 (unseen),stress,DIA,31,68,0.466,14.9,2.03,-5.3
+rsi,depth 10%,depth,2000-2002 (dot-com crash),doubled,SPY,31,65,0.342,9.4,1.42,-13.0
+rsi,depth 10%,depth,2000-2002 (dot-com crash),doubled,QQQ,12,58,1.28,16.0,3.0,-6.0
+rsi,depth 10%,depth,2000-2002 (dot-com crash),doubled,IWM,9,89,-0.385,-5.1,0.8,-17.2
+rsi,depth 10%,depth,2000-2002 (dot-com crash),doubled,DIA,30,77,0.413,11.6,1.46,-10.7
+rsi,depth 10%,depth,2000-2002 (dot-com crash),stress,SPY,31,65,0.312,8.4,1.38,-13.3
+rsi,depth 10%,depth,2000-2002 (dot-com crash),stress,QQQ,12,58,1.25,15.6,2.92,-6.2
+rsi,depth 10%,depth,2000-2002 (dot-com crash),stress,IWM,9,89,-0.415,-5.4,0.78,-17.2
+rsi,depth 10%,depth,2000-2002 (dot-com crash),stress,DIA,30,73,0.383,10.6,1.43,-11.0
+rsi,depth 10%,depth,2007-2009 (financial crisis),doubled,SPY,11,64,0.119,1.0,1.14,-6.8
+rsi,depth 10%,depth,2007-2009 (financial crisis),doubled,QQQ,7,57,0.506,3.4,1.66,-3.4
+rsi,depth 10%,depth,2007-2009 (financial crisis),doubled,IWM,14,71,-0.119,-2.9,0.92,-16.1
+rsi,depth 10%,depth,2007-2009 (financial crisis),doubled,DIA,13,69,0.454,5.6,1.6,-6.6
+rsi,depth 10%,depth,2007-2009 (financial crisis),stress,SPY,11,64,0.089,0.7,1.1,-7.0
+rsi,depth 10%,depth,2007-2009 (financial crisis),stress,QQQ,7,57,0.476,3.2,1.61,-3.4
+rsi,depth 10%,depth,2007-2009 (financial crisis),stress,IWM,14,71,-0.149,-3.4,0.91,-16.3
+rsi,depth 10%,depth,2007-2009 (financial crisis),stress,DIA,13,69,0.424,5.2,1.56,-6.6
+rsi,depth 10%,depth,2020 (covid),doubled,SPY,3,67,-3.487,-11.9,0.45,-19.0
+rsi,depth 10%,depth,2020 (covid),doubled,QQQ,1,0,-11.768,-11.8,0.0,0.0
+rsi,depth 10%,depth,2020 (covid),doubled,IWM,3,67,2.424,7.3,5.89,0.0
+rsi,depth 10%,depth,2020 (covid),doubled,DIA,2,50,1.808,3.6,4.71,0.0
+rsi,depth 10%,depth,2020 (covid),stress,SPY,3,67,-3.517,-12.0,0.44,-19.0
+rsi,depth 10%,depth,2020 (covid),stress,QQQ,1,0,-11.798,-11.8,0.0,0.0
+rsi,depth 10%,depth,2020 (covid),stress,IWM,3,67,2.394,7.2,5.73,0.0
+rsi,depth 10%,depth,2020 (covid),stress,DIA,2,50,1.778,3.5,4.54,0.0
+rsi,depth 10%,depth,2022 (bear market),doubled,SPY,10,90,1.196,12.6,95.51,-0.1
+rsi,depth 10%,depth,2022 (bear market),doubled,QQQ,6,50,0.014,0.0,1.02,-0.7
+rsi,depth 10%,depth,2022 (bear market),doubled,IWM,10,70,0.491,4.7,1.69,-4.3
+rsi,depth 10%,depth,2022 (bear market),doubled,DIA,10,50,-0.208,-2.2,0.73,-5.3
+rsi,depth 10%,depth,2022 (bear market),stress,SPY,10,90,1.166,12.3,75.48,-0.2
+rsi,depth 10%,depth,2022 (bear market),stress,QQQ,6,50,-0.016,-0.2,0.97,-0.8
+rsi,depth 10%,depth,2022 (bear market),stress,IWM,10,70,0.461,4.4,1.64,-4.4
+rsi,depth 10%,depth,2022 (bear market),stress,DIA,10,50,-0.238,-2.5,0.7,-5.3
+rsi,depth 15%,depth,1993-2016 (build),doubled,SPY,93,65,0.403,40.6,1.53,-13.0
+rsi,depth 15%,depth,1993-2016 (build),doubled,QQQ,67,67,0.742,59.9,2.1,-17.3
+rsi,depth 15%,depth,1993-2016 (build),doubled,IWM,70,76,0.125,2.9,1.1,-24.3
+rsi,depth 15%,depth,1993-2016 (build),doubled,DIA,88,72,0.445,43.5,1.59,-14.6
+rsi,depth 15%,depth,1993-2016 (build),stress,SPY,93,65,0.373,36.8,1.49,-13.3
+rsi,depth 15%,depth,1993-2016 (build),stress,QQQ,67,67,0.712,56.8,2.04,-17.6
+rsi,depth 15%,depth,1993-2016 (build),stress,IWM,70,76,0.095,0.7,1.07,-24.6
+rsi,depth 15%,depth,1993-2016 (build),stress,DIA,88,70,0.415,39.8,1.54,-15.0
+rsi,depth 15%,depth,2017-2026 (unseen),doubled,SPY,36,81,0.511,16.8,1.58,-19.0
+rsi,depth 15%,depth,2017-2026 (unseen),doubled,QQQ,29,72,1.029,32.7,2.5,-14.2
+rsi,depth 15%,depth,2017-2026 (unseen),doubled,IWM,52,71,0.56,31.3,1.74,-8.4
+rsi,depth 15%,depth,2017-2026 (unseen),doubled,DIA,33,67,-0.022,-4.2,0.98,-24.3
+rsi,depth 15%,depth,2017-2026 (unseen),stress,SPY,36,81,0.481,15.6,1.54,-19.0
+rsi,depth 15%,depth,2017-2026 (unseen),stress,QQQ,29,72,0.999,31.5,2.44,-14.3
+rsi,depth 15%,depth,2017-2026 (unseen),stress,IWM,52,71,0.53,29.3,1.69,-8.5
+rsi,depth 15%,depth,2017-2026 (unseen),stress,DIA,33,67,-0.052,-5.1,0.95,-24.4
+rsi,depth 15%,depth,2000-2002 (dot-com crash),doubled,SPY,35,66,0.51,17.3,1.65,-13.0
+rsi,depth 15%,depth,2000-2002 (dot-com crash),doubled,QQQ,17,59,0.347,4.4,1.25,-17.3
+rsi,depth 15%,depth,2000-2002 (dot-com crash),doubled,IWM,13,85,-0.275,-5.7,0.86,-17.2
+rsi,depth 15%,depth,2000-2002 (dot-com crash),doubled,DIA,34,74,0.466,15.3,1.51,-12.5
+rsi,depth 15%,depth,2000-2002 (dot-com crash),stress,SPY,35,66,0.48,16.1,1.6,-13.3
+rsi,depth 15%,depth,2000-2002 (dot-com crash),stress,QQQ,17,59,0.317,3.8,1.22,-17.6
+rsi,depth 15%,depth,2000-2002 (dot-com crash),stress,IWM,13,85,-0.305,-6.0,0.84,-17.2
+rsi,depth 15%,depth,2000-2002 (dot-com crash),stress,DIA,34,71,0.436,14.1,1.47,-12.8
+rsi,depth 15%,depth,2007-2009 (financial crisis),doubled,SPY,14,71,0.544,7.5,1.8,-6.8
+rsi,depth 15%,depth,2007-2009 (financial crisis),doubled,QQQ,10,60,1.291,13.3,3.27,-3.4
+rsi,depth 15%,depth,2007-2009 (financial crisis),doubled,IWM,16,69,-0.143,-3.6,0.91,-16.7
+rsi,depth 15%,depth,2007-2009 (financial crisis),doubled,DIA,16,75,0.759,12.4,2.24,-6.6
+rsi,depth 15%,depth,2007-2009 (financial crisis),stress,SPY,14,71,0.514,7.1,1.75,-7.0
+rsi,depth 15%,depth,2007-2009 (financial crisis),stress,QQQ,10,60,1.261,12.9,3.18,-3.4
+rsi,depth 15%,depth,2007-2009 (financial crisis),stress,IWM,16,69,-0.173,-4.1,0.89,-16.9
+rsi,depth 15%,depth,2007-2009 (financial crisis),stress,DIA,16,75,0.729,11.8,2.18,-6.6
+rsi,depth 15%,depth,2020 (covid),doubled,SPY,3,67,-3.487,-11.9,0.45,-19.0
+rsi,depth 15%,depth,2020 (covid),doubled,QQQ,1,0,-11.768,-11.8,0.0,0.0
+rsi,depth 15%,depth,2020 (covid),doubled,IWM,3,67,2.424,7.3,5.89,0.0
+rsi,depth 15%,depth,2020 (covid),doubled,DIA,4,50,-3.123,-14.4,0.45,-21.9
+rsi,depth 15%,depth,2020 (covid),stress,SPY,3,67,-3.517,-12.0,0.44,-19.0
+rsi,depth 15%,depth,2020 (covid),stress,QQQ,1,0,-11.798,-11.8,0.0,0.0
+rsi,depth 15%,depth,2020 (covid),stress,IWM,3,67,2.394,7.2,5.73,0.0
+rsi,depth 15%,depth,2020 (covid),stress,DIA,4,50,-3.153,-14.5,0.45,-21.9
+rsi,depth 15%,depth,2022 (bear market),doubled,SPY,15,80,0.769,12.0,3.16,-3.4
+rsi,depth 15%,depth,2022 (bear market),doubled,QQQ,12,58,0.527,6.4,2.46,-1.5
+rsi,depth 15%,depth,2022 (bear market),doubled,IWM,14,64,0.133,1.3,1.13,-8.4
+rsi,depth 15%,depth,2022 (bear market),doubled,DIA,10,50,-0.208,-2.2,0.73,-5.3
+rsi,depth 15%,depth,2022 (bear market),stress,SPY,15,80,0.739,11.5,3.04,-3.4
+rsi,depth 15%,depth,2022 (bear market),stress,QQQ,12,58,0.497,6.0,2.33,-1.6
+rsi,depth 15%,depth,2022 (bear market),stress,IWM,14,64,0.103,0.9,1.1,-8.5
+rsi,depth 15%,depth,2022 (bear market),stress,DIA,10,50,-0.238,-2.5,0.7,-5.3
+rsi,depth 20%,depth,1993-2016 (build),doubled,SPY,98,62,0.186,14.9,1.2,-15.5
+rsi,depth 20%,depth,1993-2016 (build),doubled,QQQ,71,66,0.558,43.6,1.66,-21.4
+rsi,depth 20%,depth,1993-2016 (build),doubled,IWM,77,77,0.25,14.1,1.21,-24.3
+rsi,depth 20%,depth,1993-2016 (build),doubled,DIA,91,70,0.385,37.2,1.46,-10.2
+rsi,depth 20%,depth,1993-2016 (build),stress,SPY,98,62,0.156,11.6,1.16,-16.0
+rsi,depth 20%,depth,1993-2016 (build),stress,QQQ,71,66,0.528,40.5,1.62,-21.7
+rsi,depth 20%,depth,1993-2016 (build),stress,IWM,77,77,0.22,11.5,1.19,-24.6
+rsi,depth 20%,depth,1993-2016 (build),stress,DIA,91,69,0.355,33.5,1.42,-10.6
+rsi,depth 20%,depth,2017-2026 (unseen),doubled,SPY,36,81,0.511,16.8,1.58,-19.0
+rsi,depth 20%,depth,2017-2026 (unseen),doubled,QQQ,32,72,0.931,32.5,2.33,-14.2
+rsi,depth 20%,depth,2017-2026 (unseen),doubled,IWM,57,72,0.392,18.2,1.35,-24.6
+rsi,depth 20%,depth,2017-2026 (unseen),doubled,DIA,33,67,-0.022,-4.2,0.98,-24.3
+rsi,depth 20%,depth,2017-2026 (unseen),stress,SPY,36,81,0.481,15.6,1.54,-19.0
+rsi,depth 20%,depth,2017-2026 (unseen),stress,QQQ,32,72,0.901,31.3,2.27,-14.3
+rsi,depth 20%,depth,2017-2026 (unseen),stress,IWM,57,72,0.362,16.2,1.32,-24.7
+rsi,depth 20%,depth,2017-2026 (unseen),stress,DIA,33,67,-0.052,-5.1,0.95,-24.4
+rsi,depth 20%,depth,2000-2002 (dot-com crash),doubled,SPY,39,62,0.195,5.4,1.18,-15.5
+rsi,depth 20%,depth,2000-2002 (dot-com crash),doubled,QQQ,20,60,0.148,0.9,1.09,-21.4
+rsi,depth 20%,depth,2000-2002 (dot-com crash),doubled,IWM,17,88,0.342,3.5,1.23,-17.2
+rsi,depth 20%,depth,2000-2002 (dot-com crash),doubled,DIA,35,74,0.601,21.3,1.68,-9.9
+rsi,depth 20%,depth,2000-2002 (dot-com crash),stress,SPY,39,62,0.165,4.2,1.15,-16.0
+rsi,depth 20%,depth,2000-2002 (dot-com crash),stress,QQQ,20,60,0.118,0.3,1.07,-21.7
+rsi,depth 20%,depth,2000-2002 (dot-com crash),stress,IWM,17,88,0.312,3.0,1.21,-17.2
+rsi,depth 20%,depth,2000-2002 (dot-com crash),stress,DIA,35,71,0.571,20.0,1.64,-9.9
+rsi,depth 20%,depth,2007-2009 (financial crisis),doubled,SPY,15,67,-0.094,-2.2,0.92,-9.0
+rsi,depth 20%,depth,2007-2009 (financial crisis),doubled,QQQ,11,55,0.525,5.2,1.45,-7.1
+rsi,depth 20%,depth,2007-2009 (financial crisis),doubled,IWM,16,69,-0.143,-3.6,0.91,-16.7
+rsi,depth 20%,depth,2007-2009 (financial crisis),doubled,DIA,18,67,0.159,2.2,1.15,-9.1
+rsi,depth 20%,depth,2007-2009 (financial crisis),stress,SPY,15,67,-0.124,-2.6,0.9,-9.1
+rsi,depth 20%,depth,2007-2009 (financial crisis),stress,QQQ,11,55,0.495,4.9,1.42,-7.2
+rsi,depth 20%,depth,2007-2009 (financial crisis),stress,IWM,16,69,-0.173,-4.1,0.89,-16.9
+rsi,depth 20%,depth,2007-2009 (financial crisis),stress,DIA,18,67,0.129,1.6,1.12,-9.1
+rsi,depth 20%,depth,2020 (covid),doubled,SPY,3,67,-3.487,-11.9,0.45,-19.0
+rsi,depth 20%,depth,2020 (covid),doubled,QQQ,1,0,-11.768,-11.8,0.0,0.0
+rsi,depth 20%,depth,2020 (covid),doubled,IWM,5,60,-1.605,-11.2,0.68,-23.5
+rsi,depth 20%,depth,2020 (covid),doubled,DIA,4,50,-3.123,-14.4,0.45,-21.9
+rsi,depth 20%,depth,2020 (covid),stress,SPY,3,67,-3.517,-12.0,0.44,-19.0
+rsi,depth 20%,depth,2020 (covid),stress,QQQ,1,0,-11.798,-11.8,0.0,0.0
+rsi,depth 20%,depth,2020 (covid),stress,IWM,5,60,-1.635,-11.4,0.67,-23.5
+rsi,depth 20%,depth,2020 (covid),stress,DIA,4,50,-3.153,-14.5,0.45,-21.9
+rsi,depth 20%,depth,2022 (bear market),doubled,SPY,15,80,0.769,12.0,3.16,-3.4
+rsi,depth 20%,depth,2022 (bear market),doubled,QQQ,15,60,0.419,6.3,1.92,-4.0
+rsi,depth 20%,depth,2022 (bear market),doubled,IWM,16,69,0.357,5.2,1.4,-5.9
+rsi,depth 20%,depth,2022 (bear market),doubled,DIA,10,50,-0.208,-2.2,0.73,-5.3
+rsi,depth 20%,depth,2022 (bear market),stress,SPY,15,80,0.739,11.5,3.04,-3.4
+rsi,depth 20%,depth,2022 (bear market),stress,QQQ,15,60,0.389,5.8,1.83,-4.1
+rsi,depth 20%,depth,2022 (bear market),stress,IWM,16,69,0.327,4.7,1.36,-5.9
+rsi,depth 20%,depth,2022 (bear market),stress,DIA,10,50,-0.238,-2.5,0.7,-5.3
+rsi,streak 2 losses / 10d pause,streak,1993-2016 (build),doubled,SPY,103,62,0.446,49.0,1.46,-15.5
+rsi,streak 2 losses / 10d pause,streak,1993-2016 (build),doubled,QQQ,99,69,1.117,176.4,2.22,-20.3
+rsi,streak 2 losses / 10d pause,streak,1993-2016 (build),doubled,IWM,83,75,0.237,12.4,1.18,-27.6
+rsi,streak 2 losses / 10d pause,streak,1993-2016 (build),doubled,DIA,94,70,0.423,41.8,1.46,-15.1
+rsi,streak 2 losses / 10d pause,streak,1993-2016 (build),stress,SPY,103,62,0.416,44.5,1.43,-15.8
+rsi,streak 2 losses / 10d pause,streak,1993-2016 (build),stress,QQQ,99,69,1.087,168.4,2.18,-20.5
+rsi,streak 2 losses / 10d pause,streak,1993-2016 (build),stress,IWM,83,75,0.207,9.6,1.16,-28.0
+rsi,streak 2 losses / 10d pause,streak,1993-2016 (build),stress,DIA,94,69,0.393,37.9,1.42,-15.7
+rsi,streak 2 losses / 10d pause,streak,2017-2026 (unseen),doubled,SPY,35,80,0.461,14.2,1.51,-19.0
+rsi,streak 2 losses / 10d pause,streak,2017-2026 (unseen),doubled,QQQ,31,74,0.984,33.5,2.4,-14.2
+rsi,streak 2 losses / 10d pause,streak,2017-2026 (unseen),doubled,IWM,56,71,0.38,17.0,1.34,-24.6
+rsi,streak 2 losses / 10d pause,streak,2017-2026 (unseen),doubled,DIA,32,66,-0.069,-5.6,0.94,-24.3
+rsi,streak 2 losses / 10d pause,streak,2017-2026 (unseen),stress,SPY,35,80,0.431,13.0,1.47,-19.0
+rsi,streak 2 losses / 10d pause,streak,2017-2026 (unseen),stress,QQQ,31,74,0.954,32.2,2.35,-14.3
+rsi,streak 2 losses / 10d pause,streak,2017-2026 (unseen),stress,IWM,56,71,0.35,15.0,1.31,-24.7
+rsi,streak 2 losses / 10d pause,streak,2017-2026 (unseen),stress,DIA,32,66,-0.099,-6.5,0.91,-24.4
+rsi,streak 2 losses / 10d pause,streak,2000-2002 (dot-com crash),doubled,SPY,39,62,0.278,8.8,1.26,-15.5
+rsi,streak 2 losses / 10d pause,streak,2000-2002 (dot-com crash),doubled,QQQ,41,63,1.009,41.6,1.67,-20.3
+rsi,streak 2 losses / 10d pause,streak,2000-2002 (dot-com crash),doubled,IWM,19,84,0.266,2.7,1.19,-17.2
+rsi,streak 2 losses / 10d pause,streak,2000-2002 (dot-com crash),doubled,DIA,35,74,0.601,21.3,1.68,-9.9
+rsi,streak 2 losses / 10d pause,streak,2000-2002 (dot-com crash),stress,SPY,39,62,0.248,7.5,1.23,-15.8
+rsi,streak 2 losses / 10d pause,streak,2000-2002 (dot-com crash),stress,QQQ,41,63,0.979,39.9,1.64,-20.5
+rsi,streak 2 losses / 10d pause,streak,2000-2002 (dot-com crash),stress,IWM,19,84,0.236,2.1,1.17,-17.2
+rsi,streak 2 losses / 10d pause,streak,2000-2002 (dot-com crash),stress,DIA,35,71,0.571,20.0,1.64,-9.9
+rsi,streak 2 losses / 10d pause,streak,2007-2009 (financial crisis),doubled,SPY,21,67,1.177,24.9,2.03,-9.0
+rsi,streak 2 losses / 10d pause,streak,2007-2009 (financial crisis),doubled,QQQ,18,72,2.125,44.3,3.9,-7.1
+rsi,streak 2 losses / 10d pause,streak,2007-2009 (financial crisis),doubled,IWM,20,65,-0.248,-7.8,0.88,-20.3
+rsi,streak 2 losses / 10d pause,streak,2007-2009 (financial crisis),doubled,DIA,22,68,0.486,9.0,1.36,-14.8
+rsi,streak 2 losses / 10d pause,streak,2007-2009 (financial crisis),stress,SPY,21,67,1.147,24.2,1.99,-9.1
+rsi,streak 2 losses / 10d pause,streak,2007-2009 (financial crisis),stress,QQQ,18,72,2.095,43.5,3.82,-7.2
+rsi,streak 2 losses / 10d pause,streak,2007-2009 (financial crisis),stress,IWM,20,65,-0.278,-8.4,0.86,-20.6
+rsi,streak 2 losses / 10d pause,streak,2007-2009 (financial crisis),stress,DIA,22,68,0.456,8.2,1.33,-14.8
+rsi,streak 2 losses / 10d pause,streak,2020 (covid),doubled,SPY,3,67,-3.487,-11.9,0.45,-19.0
+rsi,streak 2 losses / 10d pause,streak,2020 (covid),doubled,QQQ,1,0,-11.768,-11.8,0.0,0.0
+rsi,streak 2 losses / 10d pause,streak,2020 (covid),doubled,IWM,5,60,-1.605,-11.2,0.68,-23.5
+rsi,streak 2 losses / 10d pause,streak,2020 (covid),doubled,DIA,4,50,-3.123,-14.4,0.45,-21.9
+rsi,streak 2 losses / 10d pause,streak,2020 (covid),stress,SPY,3,67,-3.517,-12.0,0.44,-19.0
+rsi,streak 2 losses / 10d pause,streak,2020 (covid),stress,QQQ,1,0,-11.798,-11.8,0.0,0.0
+rsi,streak 2 losses / 10d pause,streak,2020 (covid),stress,IWM,5,60,-1.635,-11.4,0.67,-23.5
+rsi,streak 2 losses / 10d pause,streak,2020 (covid),stress,DIA,4,50,-3.153,-14.5,0.45,-21.9
+rsi,streak 2 losses / 10d pause,streak,2022 (bear market),doubled,SPY,14,79,0.661,9.5,2.73,-3.4
+rsi,streak 2 losses / 10d pause,streak,2022 (bear market),doubled,QQQ,14,64,0.498,7.0,2.14,-3.3
+rsi,streak 2 losses / 10d pause,streak,2022 (bear market),doubled,IWM,16,69,0.357,5.2,1.4,-5.9
+rsi,streak 2 losses / 10d pause,streak,2022 (bear market),doubled,DIA,9,44,-0.396,-3.7,0.54,-5.3
+rsi,streak 2 losses / 10d pause,streak,2022 (bear market),stress,SPY,14,79,0.631,9.0,2.63,-3.4
+rsi,streak 2 losses / 10d pause,streak,2022 (bear market),stress,QQQ,14,64,0.468,6.6,2.04,-3.4
+rsi,streak 2 losses / 10d pause,streak,2022 (bear market),stress,IWM,16,69,0.327,4.7,1.36,-5.9
+rsi,streak 2 losses / 10d pause,streak,2022 (bear market),stress,DIA,9,44,-0.426,-3.9,0.51,-5.3
+rsi,streak 2 losses / 20d pause,streak,1993-2016 (build),doubled,SPY,101,61,0.41,42.4,1.42,-17.0
+rsi,streak 2 losses / 20d pause,streak,1993-2016 (build),doubled,QQQ,96,69,1.051,151.8,2.12,-25.0
+rsi,streak 2 losses / 20d pause,streak,1993-2016 (build),doubled,IWM,82,76,0.258,14.1,1.2,-27.6
+rsi,streak 2 losses / 20d pause,streak,1993-2016 (build),doubled,DIA,93,70,0.401,38.5,1.43,-17.1
+rsi,streak 2 losses / 20d pause,streak,1993-2016 (build),stress,SPY,101,61,0.38,38.2,1.38,-17.3
+rsi,streak 2 losses / 20d pause,streak,1993-2016 (build),stress,QQQ,96,69,1.021,144.7,2.07,-25.3
+rsi,streak 2 losses / 20d pause,streak,1993-2016 (build),stress,IWM,82,76,0.228,11.3,1.18,-28.0
+rsi,streak 2 losses / 20d pause,streak,1993-2016 (build),stress,DIA,93,69,0.371,34.7,1.39,-17.6
+rsi,streak 2 losses / 20d pause,streak,2017-2026 (unseen),doubled,SPY,35,80,0.461,14.2,1.51,-19.0
+rsi,streak 2 losses / 20d pause,streak,2017-2026 (unseen),doubled,QQQ,30,77,1.063,35.3,2.47,-14.2
+rsi,streak 2 losses / 20d pause,streak,2017-2026 (unseen),doubled,IWM,55,71,0.437,20.0,1.38,-24.6
+rsi,streak 2 losses / 20d pause,streak,2017-2026 (unseen),doubled,DIA,32,66,-0.069,-5.6,0.94,-24.3
+rsi,streak 2 losses / 20d pause,streak,2017-2026 (unseen),stress,SPY,35,80,0.431,13.0,1.47,-19.0
+rsi,streak 2 losses / 20d pause,streak,2017-2026 (unseen),stress,QQQ,30,77,1.033,34.1,2.42,-14.3
+rsi,streak 2 losses / 20d pause,streak,2017-2026 (unseen),stress,IWM,55,71,0.407,18.0,1.35,-24.7
+rsi,streak 2 losses / 20d pause,streak,2017-2026 (unseen),stress,DIA,32,66,-0.099,-6.5,0.91,-24.4
+rsi,streak 2 losses / 20d pause,streak,2000-2002 (dot-com crash),doubled,SPY,38,61,0.239,6.9,1.22,-17.0
+rsi,streak 2 losses / 20d pause,streak,2000-2002 (dot-com crash),doubled,QQQ,40,62,0.865,32.6,1.56,-25.0
+rsi,streak 2 losses / 20d pause,streak,2000-2002 (dot-com crash),doubled,IWM,19,84,0.266,2.7,1.19,-17.2
+rsi,streak 2 losses / 20d pause,streak,2000-2002 (dot-com crash),doubled,DIA,35,74,0.601,21.3,1.68,-9.9
+rsi,streak 2 losses / 20d pause,streak,2000-2002 (dot-com crash),stress,SPY,38,61,0.209,5.7,1.19,-17.3
+rsi,streak 2 losses / 20d pause,streak,2000-2002 (dot-com crash),stress,QQQ,40,62,0.835,31.0,1.54,-25.3
+rsi,streak 2 losses / 20d pause,streak,2000-2002 (dot-com crash),stress,IWM,19,84,0.236,2.1,1.17,-17.2
+rsi,streak 2 losses / 20d pause,streak,2000-2002 (dot-com crash),stress,DIA,35,71,0.571,20.0,1.64,-9.9
+rsi,streak 2 losses / 20d pause,streak,2007-2009 (financial crisis),doubled,SPY,21,67,1.177,24.9,2.03,-9.0
+rsi,streak 2 losses / 20d pause,streak,2007-2009 (financial crisis),doubled,QQQ,17,71,2.078,40.2,3.67,-7.1
+rsi,streak 2 losses / 20d pause,streak,2007-2009 (financial crisis),doubled,IWM,20,65,-0.248,-7.8,0.88,-20.3
+rsi,streak 2 losses / 20d pause,streak,2007-2009 (financial crisis),doubled,DIA,22,68,0.486,9.0,1.36,-14.8
+rsi,streak 2 losses / 20d pause,streak,2007-2009 (financial crisis),stress,SPY,21,67,1.147,24.2,1.99,-9.1
+rsi,streak 2 losses / 20d pause,streak,2007-2009 (financial crisis),stress,QQQ,17,71,2.048,39.5,3.61,-7.2
+rsi,streak 2 losses / 20d pause,streak,2007-2009 (financial crisis),stress,IWM,20,65,-0.278,-8.4,0.86,-20.6
+rsi,streak 2 losses / 20d pause,streak,2007-2009 (financial crisis),stress,DIA,22,68,0.456,8.2,1.33,-14.8
+rsi,streak 2 losses / 20d pause,streak,2020 (covid),doubled,SPY,3,67,-3.487,-11.9,0.45,-19.0
+rsi,streak 2 losses / 20d pause,streak,2020 (covid),doubled,QQQ,1,0,-11.768,-11.8,0.0,0.0
+rsi,streak 2 losses / 20d pause,streak,2020 (covid),doubled,IWM,5,60,-1.605,-11.2,0.68,-23.5
+rsi,streak 2 losses / 20d pause,streak,2020 (covid),doubled,DIA,4,50,-3.123,-14.4,0.45,-21.9
+rsi,streak 2 losses / 20d pause,streak,2020 (covid),stress,SPY,3,67,-3.517,-12.0,0.44,-19.0
+rsi,streak 2 losses / 20d pause,streak,2020 (covid),stress,QQQ,1,0,-11.798,-11.8,0.0,0.0
+rsi,streak 2 losses / 20d pause,streak,2020 (covid),stress,IWM,5,60,-1.635,-11.4,0.67,-23.5
+rsi,streak 2 losses / 20d pause,streak,2020 (covid),stress,DIA,4,50,-3.153,-14.5,0.45,-21.9
+rsi,streak 2 losses / 20d pause,streak,2022 (bear market),doubled,SPY,14,79,0.661,9.5,2.73,-3.4
+rsi,streak 2 losses / 20d pause,streak,2022 (bear market),doubled,QQQ,13,69,0.643,8.5,2.37,-3.2
+rsi,streak 2 losses / 20d pause,streak,2022 (bear market),doubled,IWM,16,69,0.357,5.2,1.4,-5.9
+rsi,streak 2 losses / 20d pause,streak,2022 (bear market),doubled,DIA,9,44,-0.396,-3.7,0.54,-5.3
+rsi,streak 2 losses / 20d pause,streak,2022 (bear market),stress,SPY,14,79,0.631,9.0,2.63,-3.4
+rsi,streak 2 losses / 20d pause,streak,2022 (bear market),stress,QQQ,13,69,0.613,8.1,2.29,-3.3
+rsi,streak 2 losses / 20d pause,streak,2022 (bear market),stress,IWM,16,69,0.327,4.7,1.36,-5.9
+rsi,streak 2 losses / 20d pause,streak,2022 (bear market),stress,DIA,9,44,-0.426,-3.9,0.51,-5.3
+rsi,streak 3 losses / 10d pause,streak,1993-2016 (build),doubled,SPY,108,64,0.518,64.5,1.56,-12.9
+rsi,streak 3 losses / 10d pause,streak,1993-2016 (build),doubled,QQQ,99,67,0.862,113.4,1.81,-35.7
+rsi,streak 3 losses / 10d pause,streak,1993-2016 (build),doubled,IWM,86,76,0.3,19.4,1.24,-24.9
+rsi,streak 3 losses / 10d pause,streak,1993-2016 (build),doubled,DIA,97,71,0.481,51.9,1.54,-14.8
+rsi,streak 3 losses / 10d pause,streak,1993-2016 (build),stress,SPY,108,64,0.488,59.3,1.53,-12.9
+rsi,streak 3 losses / 10d pause,streak,1993-2016 (build),stress,QQQ,99,67,0.832,107.2,1.78,-35.9
+rsi,streak 3 losses / 10d pause,streak,1993-2016 (build),stress,IWM,86,76,0.27,16.3,1.21,-25.3
+rsi,streak 3 losses / 10d pause,streak,1993-2016 (build),stress,DIA,97,70,0.451,47.5,1.5,-14.8
+rsi,streak 3 losses / 10d pause,streak,2017-2026 (unseen),doubled,SPY,36,81,0.511,16.8,1.58,-19.0
+rsi,streak 3 losses / 10d pause,streak,2017-2026 (unseen),doubled,QQQ,32,72,0.931,32.5,2.33,-14.2
+rsi,streak 3 losses / 10d pause,streak,2017-2026 (unseen),doubled,IWM,57,72,0.392,18.2,1.35,-24.6
+rsi,streak 3 losses / 10d pause,streak,2017-2026 (unseen),doubled,DIA,34,68,0.309,6.6,1.29,-24.3
+rsi,streak 3 losses / 10d pause,streak,2017-2026 (unseen),stress,SPY,36,81,0.481,15.6,1.54,-19.0
+rsi,streak 3 losses / 10d pause,streak,2017-2026 (unseen),stress,QQQ,32,72,0.901,31.3,2.27,-14.3
+rsi,streak 3 losses / 10d pause,streak,2017-2026 (unseen),stress,IWM,57,72,0.362,16.2,1.32,-24.7
+rsi,streak 3 losses / 10d pause,streak,2017-2026 (unseen),stress,DIA,34,68,0.279,5.5,1.26,-24.4
+rsi,streak 3 losses / 10d pause,streak,2000-2002 (dot-com crash),doubled,SPY,42,64,0.405,15.6,1.41,-12.9
+rsi,streak 3 losses / 10d pause,streak,2000-2002 (dot-com crash),doubled,QQQ,41,61,0.493,13.8,1.27,-35.7
+rsi,streak 3 losses / 10d pause,streak,2000-2002 (dot-com crash),doubled,IWM,19,84,0.266,2.7,1.19,-17.2
+rsi,streak 3 losses / 10d pause,streak,2000-2002 (dot-com crash),doubled,DIA,36,75,0.609,22.4,1.7,-9.9
+rsi,streak 3 losses / 10d pause,streak,2000-2002 (dot-com crash),stress,SPY,42,64,0.375,14.1,1.37,-12.9
+rsi,streak 3 losses / 10d pause,streak,2000-2002 (dot-com crash),stress,QQQ,41,61,0.463,12.4,1.25,-35.9
+rsi,streak 3 losses / 10d pause,streak,2000-2002 (dot-com crash),stress,IWM,19,84,0.236,2.1,1.17,-17.2
+rsi,streak 3 losses / 10d pause,streak,2000-2002 (dot-com crash),stress,DIA,36,72,0.579,21.0,1.66,-9.9
+rsi,streak 3 losses / 10d pause,streak,2007-2009 (financial crisis),doubled,SPY,22,68,1.224,27.7,2.12,-9.0
+rsi,streak 3 losses / 10d pause,streak,2007-2009 (financial crisis),doubled,QQQ,18,67,1.901,38.6,3.39,-7.1
+rsi,streak 3 losses / 10d pause,streak,2007-2009 (financial crisis),doubled,IWM,22,68,-0.055,-4.3,0.97,-18.2
+rsi,streak 3 losses / 10d pause,streak,2007-2009 (financial crisis),doubled,DIA,23,70,0.589,12.1,1.45,-14.8
+rsi,streak 3 losses / 10d pause,streak,2007-2009 (financial crisis),stress,SPY,22,68,1.194,26.9,2.08,-9.1
+rsi,streak 3 losses / 10d pause,streak,2007-2009 (financial crisis),stress,QQQ,18,67,1.871,37.9,3.32,-7.2
+rsi,streak 3 losses / 10d pause,streak,2007-2009 (financial crisis),stress,IWM,22,68,-0.085,-5.0,0.95,-18.5
+rsi,streak 3 losses / 10d pause,streak,2007-2009 (financial crisis),stress,DIA,23,70,0.559,11.3,1.43,-14.8
+rsi,streak 3 losses / 10d pause,streak,2020 (covid),doubled,SPY,3,67,-3.487,-11.9,0.45,-19.0
+rsi,streak 3 losses / 10d pause,streak,2020 (covid),doubled,QQQ,1,0,-11.768,-11.8,0.0,0.0
+rsi,streak 3 losses / 10d pause,streak,2020 (covid),doubled,IWM,5,60,-1.605,-11.2,0.68,-23.5
+rsi,streak 3 losses / 10d pause,streak,2020 (covid),doubled,DIA,5,60,-0.252,-4.8,0.94,-21.9
+rsi,streak 3 losses / 10d pause,streak,2020 (covid),stress,SPY,3,67,-3.517,-12.0,0.44,-19.0
+rsi,streak 3 losses / 10d pause,streak,2020 (covid),stress,QQQ,1,0,-11.798,-11.8,0.0,0.0
+rsi,streak 3 losses / 10d pause,streak,2020 (covid),stress,IWM,5,60,-1.635,-11.4,0.67,-23.5
+rsi,streak 3 losses / 10d pause,streak,2020 (covid),stress,DIA,5,60,-0.282,-5.0,0.94,-21.9
+rsi,streak 3 losses / 10d pause,streak,2022 (bear market),doubled,SPY,15,80,0.769,12.0,3.16,-3.4
+rsi,streak 3 losses / 10d pause,streak,2022 (bear market),doubled,QQQ,15,60,0.419,6.3,1.92,-4.0
+rsi,streak 3 losses / 10d pause,streak,2022 (bear market),doubled,IWM,16,69,0.357,5.2,1.4,-5.9
+rsi,streak 3 losses / 10d pause,streak,2022 (bear market),doubled,DIA,10,50,-0.208,-2.2,0.73,-5.3
+rsi,streak 3 losses / 10d pause,streak,2022 (bear market),stress,SPY,15,80,0.739,11.5,3.04,-3.4
+rsi,streak 3 losses / 10d pause,streak,2022 (bear market),stress,QQQ,15,60,0.389,5.8,1.83,-4.1
+rsi,streak 3 losses / 10d pause,streak,2022 (bear market),stress,IWM,16,69,0.327,4.7,1.36,-5.9
+rsi,streak 3 losses / 10d pause,streak,2022 (bear market),stress,DIA,10,50,-0.238,-2.5,0.7,-5.3
+rsi,streak 3 losses / 20d pause,streak,1993-2016 (build),doubled,SPY,108,64,0.518,64.5,1.56,-12.9
+rsi,streak 3 losses / 20d pause,streak,1993-2016 (build),doubled,QQQ,98,67,0.941,129.4,1.95,-30.1
+rsi,streak 3 losses / 20d pause,streak,1993-2016 (build),doubled,IWM,86,76,0.3,19.4,1.24,-24.9
+rsi,streak 3 losses / 20d pause,streak,1993-2016 (build),doubled,DIA,97,71,0.481,51.9,1.54,-14.8
+rsi,streak 3 losses / 20d pause,streak,1993-2016 (build),stress,SPY,108,64,0.488,59.3,1.53,-12.9
+rsi,streak 3 losses / 20d pause,streak,1993-2016 (build),stress,QQQ,98,67,0.911,122.8,1.91,-30.3
+rsi,streak 3 losses / 20d pause,streak,1993-2016 (build),stress,IWM,86,76,0.27,16.3,1.21,-25.3
+rsi,streak 3 losses / 20d pause,streak,1993-2016 (build),stress,DIA,97,70,0.451,47.5,1.5,-14.8
+rsi,streak 3 losses / 20d pause,streak,2017-2026 (unseen),doubled,SPY,36,81,0.511,16.8,1.58,-19.0
+rsi,streak 3 losses / 20d pause,streak,2017-2026 (unseen),doubled,QQQ,31,74,0.963,32.6,2.34,-14.2
+rsi,streak 3 losses / 20d pause,streak,2017-2026 (unseen),doubled,IWM,57,72,0.392,18.2,1.35,-24.6
+rsi,streak 3 losses / 20d pause,streak,2017-2026 (unseen),doubled,DIA,34,68,0.309,6.6,1.29,-24.3
+rsi,streak 3 losses / 20d pause,streak,2017-2026 (unseen),stress,SPY,36,81,0.481,15.6,1.54,-19.0
+rsi,streak 3 losses / 20d pause,streak,2017-2026 (unseen),stress,QQQ,31,74,0.933,31.4,2.28,-14.3
+rsi,streak 3 losses / 20d pause,streak,2017-2026 (unseen),stress,IWM,57,72,0.362,16.2,1.32,-24.7
+rsi,streak 3 losses / 20d pause,streak,2017-2026 (unseen),stress,DIA,34,68,0.279,5.5,1.26,-24.4
+rsi,streak 3 losses / 20d pause,streak,2000-2002 (dot-com crash),doubled,SPY,42,64,0.405,15.6,1.41,-12.9
+rsi,streak 3 losses / 20d pause,streak,2000-2002 (dot-com crash),doubled,QQQ,41,63,0.715,25.1,1.44,-30.1
+rsi,streak 3 losses / 20d pause,streak,2000-2002 (dot-com crash),doubled,IWM,19,84,0.266,2.7,1.19,-17.2
+rsi,streak 3 losses / 20d pause,streak,2000-2002 (dot-com crash),doubled,DIA,36,75,0.609,22.4,1.7,-9.9
+rsi,streak 3 losses / 20d pause,streak,2000-2002 (dot-com crash),stress,SPY,42,64,0.375,14.1,1.37,-12.9
+rsi,streak 3 losses / 20d pause,streak,2000-2002 (dot-com crash),stress,QQQ,41,63,0.685,23.6,1.42,-30.3
+rsi,streak 3 losses / 20d pause,streak,2000-2002 (dot-com crash),stress,IWM,19,84,0.236,2.1,1.17,-17.2
+rsi,streak 3 losses / 20d pause,streak,2000-2002 (dot-com crash),stress,DIA,36,72,0.579,21.0,1.66,-9.9
+rsi,streak 3 losses / 20d pause,streak,2007-2009 (financial crisis),doubled,SPY,22,68,1.224,27.7,2.12,-9.0
+rsi,streak 3 losses / 20d pause,streak,2007-2009 (financial crisis),doubled,QQQ,18,67,1.901,38.6,3.39,-7.1
+rsi,streak 3 losses / 20d pause,streak,2007-2009 (financial crisis),doubled,IWM,22,68,-0.055,-4.3,0.97,-18.2
+rsi,streak 3 losses / 20d pause,streak,2007-2009 (financial crisis),doubled,DIA,23,70,0.589,12.1,1.45,-14.8
+rsi,streak 3 losses / 20d pause,streak,2007-2009 (financial crisis),stress,SPY,22,68,1.194,26.9,2.08,-9.1
+rsi,streak 3 losses / 20d pause,streak,2007-2009 (financial crisis),stress,QQQ,18,67,1.871,37.9,3.32,-7.2
+rsi,streak 3 losses / 20d pause,streak,2007-2009 (financial crisis),stress,IWM,22,68,-0.085,-5.0,0.95,-18.5
+rsi,streak 3 losses / 20d pause,streak,2007-2009 (financial crisis),stress,DIA,23,70,0.559,11.3,1.43,-14.8
+rsi,streak 3 losses / 20d pause,streak,2020 (covid),doubled,SPY,3,67,-3.487,-11.9,0.45,-19.0
+rsi,streak 3 losses / 20d pause,streak,2020 (covid),doubled,QQQ,1,0,-11.768,-11.8,0.0,0.0
+rsi,streak 3 losses / 20d pause,streak,2020 (covid),doubled,IWM,5,60,-1.605,-11.2,0.68,-23.5
+rsi,streak 3 losses / 20d pause,streak,2020 (covid),doubled,DIA,5,60,-0.252,-4.8,0.94,-21.9
+rsi,streak 3 losses / 20d pause,streak,2020 (covid),stress,SPY,3,67,-3.517,-12.0,0.44,-19.0
+rsi,streak 3 losses / 20d pause,streak,2020 (covid),stress,QQQ,1,0,-11.798,-11.8,0.0,0.0
+rsi,streak 3 losses / 20d pause,streak,2020 (covid),stress,IWM,5,60,-1.635,-11.4,0.67,-23.5
+rsi,streak 3 losses / 20d pause,streak,2020 (covid),stress,DIA,5,60,-0.282,-5.0,0.94,-21.9
+rsi,streak 3 losses / 20d pause,streak,2022 (bear market),doubled,SPY,15,80,0.769,12.0,3.16,-3.4
+rsi,streak 3 losses / 20d pause,streak,2022 (bear market),doubled,QQQ,14,64,0.453,6.3,1.94,-3.9
+rsi,streak 3 losses / 20d pause,streak,2022 (bear market),doubled,IWM,16,69,0.357,5.2,1.4,-5.9
+rsi,streak 3 losses / 20d pause,streak,2022 (bear market),doubled,DIA,10,50,-0.208,-2.2,0.73,-5.3
+rsi,streak 3 losses / 20d pause,streak,2022 (bear market),stress,SPY,15,80,0.739,11.5,3.04,-3.4
+rsi,streak 3 losses / 20d pause,streak,2022 (bear market),stress,QQQ,14,64,0.423,5.9,1.85,-4.0
+rsi,streak 3 losses / 20d pause,streak,2022 (bear market),stress,IWM,16,69,0.327,4.7,1.36,-5.9
+rsi,streak 3 losses / 20d pause,streak,2022 (bear market),stress,DIA,10,50,-0.238,-2.5,0.7,-5.3
+rsi,stop 3%,stop,1993-2016 (build),doubled,SPY,138,62,0.425,64.2,1.36,-18.6
+rsi,stop 3%,stop,1993-2016 (build),doubled,QQQ,142,63,0.69,128.6,1.44,-35.3
+rsi,stop 3%,stop,1993-2016 (build),doubled,IWM,117,68,0.285,26.6,1.19,-32.7
+rsi,stop 3%,stop,1993-2016 (build),doubled,DIA,126,67,0.336,42.9,1.3,-18.7
+rsi,stop 3%,stop,1993-2016 (build),stress,SPY,138,62,0.395,57.5,1.33,-18.7
+rsi,stop 3%,stop,1993-2016 (build),stress,QQQ,142,63,0.66,119.1,1.42,-35.7
+rsi,stop 3%,stop,1993-2016 (build),stress,IWM,117,68,0.255,22.2,1.17,-33.0
+rsi,stop 3%,stop,1993-2016 (build),stress,DIA,126,66,0.306,37.6,1.27,-19.1
+rsi,stop 3%,stop,2017-2026 (unseen),doubled,SPY,45,76,0.553,25.5,1.57,-12.8
+rsi,stop 3%,stop,2017-2026 (unseen),doubled,QQQ,38,71,0.908,37.4,1.88,-12.6
+rsi,stop 3%,stop,2017-2026 (unseen),doubled,IWM,72,69,0.502,38.6,1.48,-10.2
+rsi,stop 3%,stop,2017-2026 (unseen),doubled,DIA,42,67,0.382,13.9,1.33,-19.1
+rsi,stop 3%,stop,2017-2026 (unseen),stress,SPY,45,76,0.523,23.8,1.53,-12.9
+rsi,stop 3%,stop,2017-2026 (unseen),stress,QQQ,38,71,0.878,35.9,1.84,-12.7
+rsi,stop 3%,stop,2017-2026 (unseen),stress,IWM,72,69,0.472,35.6,1.45,-10.3
+rsi,stop 3%,stop,2017-2026 (unseen),stress,DIA,42,67,0.352,12.5,1.3,-19.3
+rsi,stop 3%,stop,2000-2002 (dot-com crash),doubled,SPY,53,64,0.404,20.8,1.37,-13.3
+rsi,stop 3%,stop,2000-2002 (dot-com crash),doubled,QQQ,66,56,0.454,21.6,1.21,-35.3
+rsi,stop 3%,stop,2000-2002 (dot-com crash),doubled,IWM,25,72,0.256,4.8,1.18,-17.3
+rsi,stop 3%,stop,2000-2002 (dot-com crash),doubled,DIA,47,72,0.477,22.1,1.43,-14.1
+rsi,stop 3%,stop,2000-2002 (dot-com crash),stress,SPY,53,62,0.374,18.9,1.34,-13.3
+rsi,stop 3%,stop,2000-2002 (dot-com crash),stress,QQQ,66,56,0.424,19.2,1.19,-35.7
+rsi,stop 3%,stop,2000-2002 (dot-com crash),stress,IWM,25,72,0.226,4.0,1.15,-17.4
+rsi,stop 3%,stop,2000-2002 (dot-com crash),stress,DIA,47,70,0.447,20.4,1.4,-14.5
+rsi,stop 3%,stop,2007-2009 (financial crisis),doubled,SPY,29,59,0.776,20.3,1.48,-18.6
+rsi,stop 3%,stop,2007-2009 (financial crisis),doubled,QQQ,29,62,1.333,42.4,1.94,-16.7
+rsi,stop 3%,stop,2007-2009 (financial crisis),doubled,IWM,32,53,0.014,-4.3,1.01,-22.1
+rsi,stop 3%,stop,2007-2009 (financial crisis),doubled,DIA,31,58,0.276,5.9,1.17,-17.1
+rsi,stop 3%,stop,2007-2009 (financial crisis),stress,SPY,29,59,0.746,19.3,1.46,-18.7
+rsi,stop 3%,stop,2007-2009 (financial crisis),stress,QQQ,29,62,1.303,41.2,1.92,-16.8
+rsi,stop 3%,stop,2007-2009 (financial crisis),stress,IWM,32,53,-0.016,-5.2,0.99,-22.2
+rsi,stop 3%,stop,2007-2009 (financial crisis),stress,DIA,31,58,0.246,4.9,1.15,-17.2
+rsi,stop 3%,stop,2020 (covid),doubled,SPY,4,50,-1.181,-5.2,0.64,-12.8
+rsi,stop 3%,stop,2020 (covid),doubled,QQQ,1,0,-8.415,-8.4,0.0,0.0
+rsi,stop 3%,stop,2020 (covid),doubled,IWM,7,57,0.937,5.8,1.52,-8.8
+rsi,stop 3%,stop,2020 (covid),doubled,DIA,7,57,0.527,1.8,1.17,-16.4
+rsi,stop 3%,stop,2020 (covid),stress,SPY,4,50,-1.211,-5.3,0.64,-12.9
+rsi,stop 3%,stop,2020 (covid),stress,QQQ,1,0,-8.445,-8.4,0.0,0.0
+rsi,stop 3%,stop,2020 (covid),stress,IWM,7,57,0.907,5.6,1.5,-8.8
+rsi,stop 3%,stop,2020 (covid),stress,DIA,7,57,0.497,1.6,1.16,-16.5
+rsi,stop 3%,stop,2022 (bear market),doubled,SPY,17,82,0.681,11.9,2.56,-4.0
+rsi,stop 3%,stop,2022 (bear market),doubled,QQQ,17,65,0.378,6.2,1.59,-4.7
+rsi,stop 3%,stop,2022 (bear market),doubled,IWM,21,67,0.165,2.5,1.14,-9.7
+rsi,stop 3%,stop,2022 (bear market),doubled,DIA,12,58,-0.172,-2.3,0.77,-5.9
+rsi,stop 3%,stop,2022 (bear market),stress,SPY,17,82,0.651,11.4,2.47,-4.1
+rsi,stop 3%,stop,2022 (bear market),stress,QQQ,17,65,0.348,5.7,1.54,-4.7
+rsi,stop 3%,stop,2022 (bear market),stress,IWM,21,67,0.135,1.8,1.11,-9.9
+rsi,stop 3%,stop,2022 (bear market),stress,DIA,12,58,-0.202,-2.6,0.74,-6.1
+rsi,stop 5%,stop,1993-2016 (build),doubled,SPY,124,65,0.464,61.3,1.38,-18.6
+rsi,stop 5%,stop,1993-2016 (build),doubled,QQQ,121,67,0.844,144.2,1.61,-32.2
+rsi,stop 5%,stop,1993-2016 (build),doubled,IWM,107,70,0.239,16.6,1.15,-32.7
+rsi,stop 5%,stop,1993-2016 (build),doubled,DIA,109,71,0.431,49.4,1.4,-14.8
+rsi,stop 5%,stop,1993-2016 (build),stress,SPY,124,65,0.434,55.4,1.35,-18.7
+rsi,stop 5%,stop,1993-2016 (build),stress,QQQ,121,67,0.814,135.5,1.59,-32.5
+rsi,stop 5%,stop,1993-2016 (build),stress,IWM,107,70,0.209,13.0,1.13,-33.3
+rsi,stop 5%,stop,1993-2016 (build),stress,DIA,109,70,0.401,44.6,1.37,-14.9
+rsi,stop 5%,stop,2017-2026 (unseen),doubled,SPY,39,77,0.565,22.3,1.64,-12.8
+rsi,stop 5%,stop,2017-2026 (unseen),doubled,QQQ,36,72,0.864,32.5,1.75,-13.7
+rsi,stop 5%,stop,2017-2026 (unseen),doubled,IWM,64,72,0.447,27.7,1.41,-20.3
+rsi,stop 5%,stop,2017-2026 (unseen),doubled,DIA,39,67,0.415,14.0,1.36,-19.1
+rsi,stop 5%,stop,2017-2026 (unseen),stress,SPY,39,77,0.535,20.9,1.6,-12.9
+rsi,stop 5%,stop,2017-2026 (unseen),stress,QQQ,36,72,0.834,31.1,1.71,-13.7
+rsi,stop 5%,stop,2017-2026 (unseen),stress,IWM,64,72,0.417,25.3,1.38,-20.3
+rsi,stop 5%,stop,2017-2026 (unseen),stress,DIA,39,67,0.385,12.7,1.33,-19.2
+rsi,stop 5%,stop,2000-2002 (dot-com crash),doubled,SPY,47,64,0.365,15.5,1.32,-13.8
+rsi,stop 5%,stop,2000-2002 (dot-com crash),doubled,QQQ,58,62,0.571,26.6,1.27,-32.2
+rsi,stop 5%,stop,2000-2002 (dot-com crash),doubled,IWM,24,75,0.188,2.6,1.12,-18.1
+rsi,stop 5%,stop,2000-2002 (dot-com crash),doubled,DIA,41,76,0.546,22.2,1.53,-12.8
+rsi,stop 5%,stop,2000-2002 (dot-com crash),stress,SPY,47,64,0.335,13.9,1.29,-14.0
+rsi,stop 5%,stop,2000-2002 (dot-com crash),stress,QQQ,58,62,0.541,24.5,1.25,-32.5
+rsi,stop 5%,stop,2000-2002 (dot-com crash),stress,IWM,24,75,0.158,1.9,1.1,-18.4
+rsi,stop 5%,stop,2000-2002 (dot-com crash),stress,DIA,41,73,0.516,20.7,1.49,-12.8
+rsi,stop 5%,stop,2007-2009 (financial crisis),doubled,SPY,27,67,1.047,27.6,1.66,-18.6
+rsi,stop 5%,stop,2007-2009 (financial crisis),doubled,QQQ,22,68,1.717,42.6,2.58,-13.7
+rsi,stop 5%,stop,2007-2009 (financial crisis),doubled,IWM,30,57,-0.136,-8.7,0.94,-27.0
+rsi,stop 5%,stop,2007-2009 (financial crisis),doubled,DIA,27,67,0.533,12.0,1.34,-14.8
+rsi,stop 5%,stop,2007-2009 (financial crisis),stress,SPY,27,67,1.017,26.6,1.64,-18.7
+rsi,stop 5%,stop,2007-2009 (financial crisis),stress,QQQ,22,68,1.687,41.6,2.54,-13.8
+rsi,stop 5%,stop,2007-2009 (financial crisis),stress,IWM,30,57,-0.166,-9.5,0.93,-27.3
+rsi,stop 5%,stop,2007-2009 (financial crisis),stress,DIA,27,67,0.503,11.1,1.32,-14.9
+rsi,stop 5%,stop,2020 (covid),doubled,SPY,4,50,-1.181,-5.2,0.64,-12.8
+rsi,stop 5%,stop,2020 (covid),doubled,QQQ,1,0,-8.415,-8.4,0.0,0.0
+rsi,stop 5%,stop,2020 (covid),doubled,IWM,6,50,-0.731,-6.1,0.79,-19.1
+rsi,stop 5%,stop,2020 (covid),doubled,DIA,7,57,0.542,1.8,1.17,-16.4
+rsi,stop 5%,stop,2020 (covid),stress,SPY,4,50,-1.211,-5.3,0.64,-12.9
+rsi,stop 5%,stop,2020 (covid),stress,QQQ,1,0,-8.445,-8.4,0.0,0.0
+rsi,stop 5%,stop,2020 (covid),stress,IWM,6,50,-0.761,-6.2,0.79,-19.1
+rsi,stop 5%,stop,2020 (covid),stress,DIA,7,57,0.512,1.6,1.16,-16.5
+rsi,stop 5%,stop,2022 (bear market),doubled,SPY,15,80,0.597,9.0,2.13,-6.0
+rsi,stop 5%,stop,2022 (bear market),doubled,QQQ,16,62,0.181,2.4,1.22,-7.5
+rsi,stop 5%,stop,2022 (bear market),doubled,IWM,19,68,0.312,5.2,1.3,-8.6
+rsi,stop 5%,stop,2022 (bear market),doubled,DIA,11,55,-0.19,-2.3,0.73,-5.4
+rsi,stop 5%,stop,2022 (bear market),stress,SPY,15,80,0.567,8.5,2.06,-6.0
+rsi,stop 5%,stop,2022 (bear market),stress,QQQ,16,62,0.151,1.9,1.18,-7.6
+rsi,stop 5%,stop,2022 (bear market),stress,IWM,19,68,0.282,4.6,1.27,-8.8
+rsi,stop 5%,stop,2022 (bear market),stress,DIA,11,55,-0.22,-2.6,0.7,-5.4
+rsi,stop 8%,stop,1993-2016 (build),doubled,SPY,113,63,0.509,64.3,1.49,-18.6
+rsi,stop 8%,stop,1993-2016 (build),doubled,QQQ,109,68,0.906,133.0,1.66,-30.6
+rsi,stop 8%,stop,1993-2016 (build),doubled,IWM,94,72,0.368,30.5,1.28,-26.9
+rsi,stop 8%,stop,1993-2016 (build),doubled,DIA,103,71,0.472,51.7,1.45,-16.2
+rsi,stop 8%,stop,1993-2016 (build),stress,SPY,113,63,0.479,58.9,1.46,-18.7
+rsi,stop 8%,stop,1993-2016 (build),stress,QQQ,109,68,0.876,125.5,1.63,-31.1
+rsi,stop 8%,stop,1993-2016 (build),stress,IWM,94,72,0.338,26.9,1.26,-27.2
+rsi,stop 8%,stop,1993-2016 (build),stress,DIA,103,70,0.442,47.1,1.42,-16.3
+rsi,stop 8%,stop,2017-2026 (unseen),doubled,SPY,37,81,0.677,25.7,1.83,-12.8
+rsi,stop 8%,stop,2017-2026 (unseen),doubled,QQQ,33,73,1.02,37.5,2.36,-10.9
+rsi,stop 8%,stop,2017-2026 (unseen),doubled,IWM,59,71,0.333,16.5,1.29,-23.8
+rsi,stop 8%,stop,2017-2026 (unseen),doubled,DIA,35,66,0.344,10.1,1.35,-21.8
+rsi,stop 8%,stop,2017-2026 (unseen),stress,SPY,37,81,0.647,24.3,1.79,-12.8
+rsi,stop 8%,stop,2017-2026 (unseen),stress,QQQ,33,73,0.99,36.2,2.3,-11.0
+rsi,stop 8%,stop,2017-2026 (unseen),stress,IWM,59,71,0.303,14.5,1.26,-23.9
+rsi,stop 8%,stop,2017-2026 (unseen),stress,DIA,35,66,0.314,9.0,1.32,-22.0
+rsi,stop 8%,stop,2000-2002 (dot-com crash),doubled,SPY,43,60,0.383,15.6,1.41,-10.8
+rsi,stop 8%,stop,2000-2002 (dot-com crash),doubled,QQQ,49,63,0.606,20.8,1.26,-30.6
+rsi,stop 8%,stop,2000-2002 (dot-com crash),doubled,IWM,21,81,0.214,2.7,1.15,-18.8
+rsi,stop 8%,stop,2000-2002 (dot-com crash),doubled,DIA,39,74,0.572,22.3,1.6,-10.9
+rsi,stop 8%,stop,2000-2002 (dot-com crash),stress,SPY,43,60,0.353,14.1,1.37,-10.9
+rsi,stop 8%,stop,2000-2002 (dot-com crash),stress,QQQ,49,63,0.576,19.0,1.25,-31.1
+rsi,stop 8%,stop,2000-2002 (dot-com crash),stress,IWM,21,81,0.184,2.0,1.13,-18.8
+rsi,stop 8%,stop,2000-2002 (dot-com crash),stress,DIA,39,72,0.542,20.9,1.56,-11.2
+rsi,stop 8%,stop,2007-2009 (financial crisis),doubled,SPY,24,67,1.171,27.7,1.81,-18.6
+rsi,stop 8%,stop,2007-2009 (financial crisis),doubled,QQQ,20,70,1.908,42.6,2.83,-13.7
+rsi,stop 8%,stop,2007-2009 (financial crisis),doubled,IWM,25,60,0.216,2.0,1.12,-26.9
+rsi,stop 8%,stop,2007-2009 (financial crisis),doubled,DIA,25,68,0.594,12.0,1.36,-16.2
+rsi,stop 8%,stop,2007-2009 (financial crisis),stress,SPY,24,67,1.141,26.7,1.79,-18.7
+rsi,stop 8%,stop,2007-2009 (financial crisis),stress,QQQ,20,70,1.878,41.8,2.78,-13.7
+rsi,stop 8%,stop,2007-2009 (financial crisis),stress,IWM,25,60,0.186,1.3,1.1,-27.2
+rsi,stop 8%,stop,2007-2009 (financial crisis),stress,DIA,25,68,0.564,11.2,1.34,-16.3
+rsi,stop 8%,stop,2020 (covid),doubled,SPY,3,67,-1.426,-5.2,0.67,-12.8
+rsi,stop 8%,stop,2020 (covid),doubled,QQQ,1,0,-8.415,-8.4,0.0,0.0
+rsi,stop 8%,stop,2020 (covid),doubled,IWM,6,50,-1.424,-10.2,0.66,-22.6
+rsi,stop 8%,stop,2020 (covid),doubled,DIA,6,50,0.046,-1.7,1.01,-19.3
+rsi,stop 8%,stop,2020 (covid),stress,SPY,3,67,-1.456,-5.3,0.66,-12.8
+rsi,stop 8%,stop,2020 (covid),stress,QQQ,1,0,-8.445,-8.4,0.0,0.0
+rsi,stop 8%,stop,2020 (covid),stress,IWM,6,50,-1.454,-10.4,0.66,-22.7
+rsi,stop 8%,stop,2020 (covid),stress,DIA,6,50,0.016,-1.9,1.0,-19.4
+rsi,stop 8%,stop,2022 (bear market),doubled,SPY,15,80,0.769,12.0,3.16,-3.4
+rsi,stop 8%,stop,2022 (bear market),doubled,QQQ,15,60,0.419,6.3,1.92,-4.0
+rsi,stop 8%,stop,2022 (bear market),doubled,IWM,16,69,0.208,2.6,1.2,-8.2
+rsi,stop 8%,stop,2022 (bear market),doubled,DIA,10,50,-0.208,-2.2,0.73,-5.3
+rsi,stop 8%,stop,2022 (bear market),stress,SPY,15,80,0.739,11.5,3.04,-3.4
+rsi,stop 8%,stop,2022 (bear market),stress,QQQ,15,60,0.389,5.8,1.83,-4.1
+rsi,stop 8%,stop,2022 (bear market),stress,IWM,16,69,0.178,2.1,1.17,-8.3
+rsi,stop 8%,stop,2022 (bear market),stress,DIA,10,50,-0.238,-2.5,0.7,-5.3
+ibs,none,none,1993-2016 (build),doubled,SPY,266,68,0.547,280.0,1.72,-26.0
+ibs,none,none,1993-2016 (build),doubled,QQQ,237,62,0.475,151.8,1.38,-46.1
+ibs,none,none,1993-2016 (build),doubled,IWM,240,74,0.695,351.7,1.77,-22.2
+ibs,none,none,1993-2016 (build),doubled,DIA,237,72,0.614,288.0,1.92,-18.9
+ibs,none,none,1993-2016 (build),stress,SPY,266,67,0.517,251.0,1.67,-26.4
+ibs,none,none,1993-2016 (build),stress,QQQ,237,62,0.445,134.6,1.36,-46.4
+ibs,none,none,1993-2016 (build),stress,IWM,240,73,0.665,320.5,1.73,-22.5
+ibs,none,none,1993-2016 (build),stress,DIA,237,71,0.584,261.5,1.86,-18.9
+ibs,none,none,2017-2026 (unseen),doubled,SPY,68,71,0.897,79.0,2.58,-7.8
+ibs,none,none,2017-2026 (unseen),doubled,QQQ,74,72,1.156,125.8,2.58,-9.3
+ibs,none,none,2017-2026 (unseen),doubled,IWM,123,67,0.718,129.0,2.0,-11.0
+ibs,none,none,2017-2026 (unseen),doubled,DIA,74,76,0.705,64.9,2.27,-7.2
+ibs,none,none,2017-2026 (unseen),stress,SPY,68,71,0.867,75.4,2.51,-7.8
+ibs,none,none,2017-2026 (unseen),stress,QQQ,74,72,1.126,120.9,2.52,-9.4
+ibs,none,none,2017-2026 (unseen),stress,IWM,123,67,0.688,120.8,1.94,-11.1
+ibs,none,none,2017-2026 (unseen),stress,DIA,74,74,0.675,61.3,2.2,-7.2
+ibs,none,none,2000-2002 (dot-com crash),doubled,SPY,95,62,0.142,11.5,1.17,-26.0
+ibs,none,none,2000-2002 (dot-com crash),doubled,QQQ,96,54,0.375,24.4,1.21,-46.1
+ibs,none,none,2000-2002 (dot-com crash),doubled,IWM,53,70,0.342,17.0,1.36,-19.8
+ibs,none,none,2000-2002 (dot-com crash),doubled,DIA,82,66,0.356,30.5,1.46,-14.5
+ibs,none,none,2000-2002 (dot-com crash),stress,SPY,95,62,0.112,8.3,1.13,-26.4
+ibs,none,none,2000-2002 (dot-com crash),stress,QQQ,96,54,0.345,20.8,1.19,-46.4
+ibs,none,none,2000-2002 (dot-com crash),stress,IWM,53,70,0.312,15.2,1.33,-20.1
+ibs,none,none,2000-2002 (dot-com crash),stress,DIA,82,65,0.326,27.3,1.41,-14.5
+ibs,none,none,2007-2009 (financial crisis),doubled,SPY,68,74,1.139,102.5,2.23,-18.9
+ibs,none,none,2007-2009 (financial crisis),doubled,QQQ,49,63,0.221,7.1,1.15,-27.8
+ibs,none,none,2007-2009 (financial crisis),doubled,IWM,71,72,0.89,70.3,1.64,-22.2
+ibs,none,none,2007-2009 (financial crisis),doubled,DIA,64,77,0.808,58.5,1.89,-18.9
+ibs,none,none,2007-2009 (financial crisis),stress,SPY,68,72,1.109,98.5,2.18,-19.0
+ibs,none,none,2007-2009 (financial crisis),stress,QQQ,49,63,0.191,5.6,1.13,-28.1
+ibs,none,none,2007-2009 (financial crisis),stress,IWM,71,70,0.86,66.7,1.62,-22.5
+ibs,none,none,2007-2009 (financial crisis),stress,DIA,64,75,0.778,55.5,1.85,-18.9
+ibs,none,none,2020 (covid),doubled,SPY,11,64,2.461,29.5,7.88,-2.1
+ibs,none,none,2020 (covid),doubled,QQQ,7,100,5.447,44.7,inf,0.0
+ibs,none,none,2020 (covid),doubled,IWM,17,71,2.228,43.2,3.76,-4.4
+ibs,none,none,2020 (covid),doubled,DIA,18,72,1.139,21.7,2.75,-2.4
+ibs,none,none,2020 (covid),stress,SPY,11,64,2.431,29.1,7.59,-2.2
+ibs,none,none,2020 (covid),stress,QQQ,7,100,5.417,44.4,inf,0.0
+ibs,none,none,2020 (covid),stress,IWM,17,71,2.198,42.5,3.7,-4.5
+ibs,none,none,2020 (covid),stress,DIA,18,67,1.109,21.0,2.68,-2.4
+ibs,none,none,2022 (bear market),doubled,SPY,33,73,0.768,27.5,2.2,-7.8
+ibs,none,none,2022 (bear market),doubled,QQQ,40,60,0.422,16.1,1.4,-9.3
+ibs,none,none,2022 (bear market),doubled,IWM,42,62,0.427,17.3,1.46,-10.7
+ibs,none,none,2022 (bear market),doubled,DIA,30,73,0.71,22.7,2.21,-7.2
+ibs,none,none,2022 (bear market),stress,SPY,33,73,0.738,26.2,2.14,-7.8
+ibs,none,none,2022 (bear market),stress,QQQ,40,60,0.392,14.7,1.37,-9.4
+ibs,none,none,2022 (bear market),stress,IWM,42,62,0.397,15.9,1.42,-10.8
+ibs,none,none,2022 (bear market),stress,DIA,30,73,0.68,21.6,2.14,-7.2
+ibs,depth 10%,depth,1993-2016 (build),doubled,SPY,209,66,0.363,103.7,1.57,-13.9
+ibs,depth 10%,depth,1993-2016 (build),doubled,QQQ,139,68,0.784,180.4,2.09,-11.2
+ibs,depth 10%,depth,1993-2016 (build),doubled,IWM,158,75,0.669,173.1,2.05,-16.0
+ibs,depth 10%,depth,1993-2016 (build),doubled,DIA,192,73,0.56,180.9,2.09,-14.5
+ibs,depth 10%,depth,1993-2016 (build),stress,SPY,209,65,0.333,91.4,1.51,-14.2
+ibs,depth 10%,depth,1993-2016 (build),stress,QQQ,139,68,0.754,169.1,2.04,-11.3
+ibs,depth 10%,depth,1993-2016 (build),stress,IWM,158,74,0.639,160.6,1.99,-16.2
+ibs,depth 10%,depth,1993-2016 (build),stress,DIA,192,72,0.53,165.3,2.01,-14.5
+ibs,depth 10%,depth,2017-2026 (unseen),doubled,SPY,54,69,0.47,27.2,1.78,-7.8
+ibs,depth 10%,depth,2017-2026 (unseen),doubled,QQQ,48,73,0.769,42.1,2.08,-7.0
+ibs,depth 10%,depth,2017-2026 (unseen),doubled,IWM,94,65,0.382,40.2,1.6,-8.8
+ibs,depth 10%,depth,2017-2026 (unseen),doubled,DIA,67,76,0.512,38.8,1.92,-7.2
+ibs,depth 10%,depth,2017-2026 (unseen),stress,SPY,54,69,0.44,25.2,1.72,-7.8
+ibs,depth 10%,depth,2017-2026 (unseen),stress,QQQ,48,73,0.739,40.1,2.02,-7.3
+ibs,depth 10%,depth,2017-2026 (unseen),stress,IWM,94,65,0.352,36.3,1.54,-8.9
+ibs,depth 10%,depth,2017-2026 (unseen),stress,DIA,67,75,0.482,36.0,1.86,-7.2
+ibs,depth 10%,depth,2000-2002 (dot-com crash),doubled,SPY,72,61,0.152,9.8,1.2,-11.9
+ibs,depth 10%,depth,2000-2002 (dot-com crash),doubled,QQQ,30,70,1.646,59.5,3.04,-11.2
+ibs,depth 10%,depth,2000-2002 (dot-com crash),doubled,IWM,27,67,0.094,1.3,1.09,-13.4
+ibs,depth 10%,depth,2000-2002 (dot-com crash),doubled,DIA,70,67,0.292,20.3,1.4,-14.5
+ibs,depth 10%,depth,2000-2002 (dot-com crash),stress,SPY,72,61,0.122,7.5,1.16,-12.1
+ibs,depth 10%,depth,2000-2002 (dot-com crash),stress,QQQ,30,70,1.616,58.0,2.98,-11.3
+ibs,depth 10%,depth,2000-2002 (dot-com crash),stress,IWM,27,67,0.064,0.5,1.06,-13.4
+ibs,depth 10%,depth,2000-2002 (dot-com crash),stress,DIA,70,66,0.262,17.8,1.35,-14.5
+ibs,depth 10%,depth,2007-2009 (financial crisis),doubled,SPY,37,68,0.53,20.7,1.92,-7.3
+ibs,depth 10%,depth,2007-2009 (financial crisis),doubled,QQQ,20,60,0.021,-0.6,1.02,-8.8
+ibs,depth 10%,depth,2007-2009 (financial crisis),doubled,IWM,37,73,1.127,49.8,3.12,-9.4
+ibs,depth 10%,depth,2007-2009 (financial crisis),doubled,DIA,33,82,0.688,24.9,3.01,-6.5
+ibs,depth 10%,depth,2007-2009 (financial crisis),stress,SPY,37,68,0.5,19.3,1.86,-7.4
+ibs,depth 10%,depth,2007-2009 (financial crisis),stress,QQQ,20,60,-0.009,-1.2,0.99,-8.9
+ibs,depth 10%,depth,2007-2009 (financial crisis),stress,IWM,37,70,1.097,48.1,3.03,-9.5
+ibs,depth 10%,depth,2007-2009 (financial crisis),stress,DIA,33,79,0.658,23.6,2.89,-6.6
+ibs,depth 10%,depth,2020 (covid),doubled,SPY,7,57,0.964,6.8,4.73,-0.8
+ibs,depth 10%,depth,2020 (covid),doubled,QQQ,4,100,3.58,15.1,inf,0.0
+ibs,depth 10%,depth,2020 (covid),doubled,IWM,8,62,-0.021,-0.3,0.98,-4.4
+ibs,depth 10%,depth,2020 (covid),doubled,DIA,12,75,0.676,8.0,2.06,-1.5
+ibs,depth 10%,depth,2020 (covid),stress,SPY,7,57,0.934,6.6,4.45,-0.8
+ibs,depth 10%,depth,2020 (covid),stress,QQQ,4,100,3.55,14.9,inf,0.0
+ibs,depth 10%,depth,2020 (covid),stress,IWM,8,62,-0.051,-0.6,0.94,-4.5
+ibs,depth 10%,depth,2020 (covid),stress,DIA,12,67,0.646,7.7,2.0,-1.6
+ibs,depth 10%,depth,2022 (bear market),doubled,SPY,24,71,0.559,13.5,1.78,-7.8
+ibs,depth 10%,depth,2022 (bear market),doubled,QQQ,20,55,-0.1,-2.6,0.91,-7.0
+ibs,depth 10%,depth,2022 (bear market),doubled,IWM,26,54,-0.01,-1.0,0.99,-6.8
+ibs,depth 10%,depth,2022 (bear market),doubled,DIA,29,72,0.545,16.3,1.9,-7.2
+ibs,depth 10%,depth,2022 (bear market),stress,SPY,24,71,0.529,12.7,1.73,-7.8
+ibs,depth 10%,depth,2022 (bear market),stress,QQQ,20,55,-0.13,-3.2,0.89,-7.3
+ibs,depth 10%,depth,2022 (bear market),stress,IWM,26,54,-0.04,-1.8,0.96,-7.2
+ibs,depth 10%,depth,2022 (bear market),stress,DIA,29,72,0.515,15.3,1.84,-7.2
+ibs,depth 15%,depth,1993-2016 (build),doubled,SPY,228,67,0.435,155.6,1.7,-18.9
+ibs,depth 15%,depth,1993-2016 (build),doubled,QQQ,158,68,0.83,246.7,2.17,-14.4
+ibs,depth 15%,depth,1993-2016 (build),doubled,IWM,197,75,0.622,210.7,1.86,-21.4
+ibs,depth 15%,depth,1993-2016 (build),doubled,DIA,210,72,0.478,155.0,1.79,-18.9
+ibs,depth 15%,depth,1993-2016 (build),stress,SPY,228,66,0.405,138.8,1.64,-19.2
+ibs,depth 15%,depth,1993-2016 (build),stress,QQQ,158,68,0.8,230.8,2.11,-14.5
+ibs,depth 15%,depth,1993-2016 (build),stress,IWM,197,75,0.592,193.0,1.81,-21.4
+ibs,depth 15%,depth,1993-2016 (build),stress,DIA,210,71,0.448,139.5,1.73,-18.9
+ibs,depth 15%,depth,2017-2026 (unseen),doubled,SPY,66,70,0.634,49.3,2.09,-7.8
+ibs,depth 15%,depth,2017-2026 (unseen),doubled,QQQ,68,72,1.068,99.2,2.37,-11.2
+ibs,depth 15%,depth,2017-2026 (unseen),doubled,IWM,112,65,0.402,51.0,1.52,-12.7
+ibs,depth 15%,depth,2017-2026 (unseen),doubled,DIA,72,76,0.651,56.9,2.21,-7.2
+ibs,depth 15%,depth,2017-2026 (unseen),stress,SPY,66,70,0.604,46.4,2.02,-7.8
+ibs,depth 15%,depth,2017-2026 (unseen),stress,QQQ,68,72,1.038,95.2,2.32,-11.6
+ibs,depth 15%,depth,2017-2026 (unseen),stress,IWM,112,65,0.372,46.0,1.48,-12.8
+ibs,depth 15%,depth,2017-2026 (unseen),stress,DIA,72,75,0.621,53.6,2.14,-7.2
+ibs,depth 15%,depth,2000-2002 (dot-com crash),doubled,SPY,82,61,0.134,9.5,1.17,-18.9
+ibs,depth 15%,depth,2000-2002 (dot-com crash),doubled,QQQ,36,69,1.699,78.5,3.09,-11.6
+ibs,depth 15%,depth,2000-2002 (dot-com crash),doubled,IWM,40,72,0.515,21.0,1.69,-13.4
+ibs,depth 15%,depth,2000-2002 (dot-com crash),doubled,DIA,79,66,0.298,23.6,1.39,-14.5
+ibs,depth 15%,depth,2000-2002 (dot-com crash),stress,SPY,82,61,0.104,6.9,1.13,-19.2
+ibs,depth 15%,depth,2000-2002 (dot-com crash),stress,QQQ,36,69,1.669,76.6,3.03,-11.7
+ibs,depth 15%,depth,2000-2002 (dot-com crash),stress,IWM,40,72,0.485,19.6,1.64,-13.4
+ibs,depth 15%,depth,2000-2002 (dot-com crash),stress,DIA,79,65,0.268,20.7,1.34,-14.5
+ibs,depth 15%,depth,2007-2009 (financial crisis),doubled,SPY,43,72,0.781,38.7,2.75,-7.3
+ibs,depth 15%,depth,2007-2009 (financial crisis),doubled,QQQ,30,63,0.14,2.8,1.12,-14.4
+ibs,depth 15%,depth,2007-2009 (financial crisis),doubled,IWM,47,72,0.674,31.5,1.7,-21.4
+ibs,depth 15%,depth,2007-2009 (financial crisis),doubled,DIA,40,82,0.303,10.0,1.4,-18.9
+ibs,depth 15%,depth,2007-2009 (financial crisis),stress,SPY,43,72,0.751,36.9,2.65,-7.4
+ibs,depth 15%,depth,2007-2009 (financial crisis),stress,QQQ,30,63,0.11,1.8,1.09,-14.5
+ibs,depth 15%,depth,2007-2009 (financial crisis),stress,IWM,47,70,0.644,29.6,1.66,-21.4
+ibs,depth 15%,depth,2007-2009 (financial crisis),stress,DIA,40,80,0.273,8.7,1.36,-18.9
+ibs,depth 15%,depth,2020 (covid),doubled,SPY,9,56,0.88,8.0,3.01,-2.1
+ibs,depth 15%,depth,2020 (covid),doubled,QQQ,7,100,5.447,44.7,inf,0.0
+ibs,depth 15%,depth,2020 (covid),doubled,IWM,12,58,0.132,1.1,1.12,-4.4
+ibs,depth 15%,depth,2020 (covid),doubled,DIA,16,75,0.952,15.8,2.63,-1.7
+ibs,depth 15%,depth,2020 (covid),stress,SPY,9,56,0.85,7.7,2.89,-2.2
+ibs,depth 15%,depth,2020 (covid),stress,QQQ,7,100,5.417,44.4,inf,0.0
+ibs,depth 15%,depth,2020 (covid),stress,IWM,12,58,0.102,0.8,1.09,-4.5
+ibs,depth 15%,depth,2020 (covid),stress,DIA,16,69,0.922,15.2,2.56,-1.7
+ibs,depth 15%,depth,2022 (bear market),doubled,SPY,33,73,0.768,27.5,2.2,-7.8
+ibs,depth 15%,depth,2022 (bear market),doubled,QQQ,34,59,0.117,2.4,1.1,-11.2
+ibs,depth 15%,depth,2022 (bear market),doubled,IWM,37,62,0.37,12.6,1.37,-10.7
+ibs,depth 15%,depth,2022 (bear market),doubled,DIA,30,73,0.71,22.7,2.21,-7.2
+ibs,depth 15%,depth,2022 (bear market),stress,SPY,33,73,0.738,26.2,2.14,-7.8
+ibs,depth 15%,depth,2022 (bear market),stress,QQQ,34,59,0.087,1.4,1.07,-11.6
+ibs,depth 15%,depth,2022 (bear market),stress,IWM,37,62,0.34,11.4,1.34,-10.8
+ibs,depth 15%,depth,2022 (bear market),stress,DIA,30,73,0.68,21.6,2.14,-7.2
+ibs,depth 20%,depth,1993-2016 (build),doubled,SPY,242,67,0.353,116.1,1.48,-26.0
+ibs,depth 20%,depth,1993-2016 (build),doubled,QQQ,171,67,0.829,280.3,2.08,-21.1
+ibs,depth 20%,depth,1993-2016 (build),doubled,IWM,214,74,0.675,283.9,1.93,-21.4
+ibs,depth 20%,depth,1993-2016 (build),doubled,DIA,216,72,0.505,177.1,1.81,-22.0
+ibs,depth 20%,depth,1993-2016 (build),stress,SPY,242,66,0.323,101.0,1.43,-26.4
+ibs,depth 20%,depth,1993-2016 (build),stress,QQQ,171,67,0.799,261.4,2.03,-21.2
+ibs,depth 20%,depth,1993-2016 (build),stress,IWM,214,74,0.645,260.1,1.88,-21.4
+ibs,depth 20%,depth,1993-2016 (build),stress,DIA,216,71,0.475,159.8,1.75,-22.1
+ibs,depth 20%,depth,2017-2026 (unseen),doubled,SPY,66,70,0.634,49.3,2.09,-7.8
+ibs,depth 20%,depth,2017-2026 (unseen),doubled,QQQ,74,72,1.156,125.8,2.58,-9.3
+ibs,depth 20%,depth,2017-2026 (unseen),doubled,IWM,118,65,0.438,61.1,1.58,-12.6
+ibs,depth 20%,depth,2017-2026 (unseen),doubled,DIA,73,75,0.609,53.1,2.08,-7.2
+ibs,depth 20%,depth,2017-2026 (unseen),stress,SPY,66,70,0.604,46.4,2.02,-7.8
+ibs,depth 20%,depth,2017-2026 (unseen),stress,QQQ,74,72,1.126,120.9,2.52,-9.4
+ibs,depth 20%,depth,2017-2026 (unseen),stress,IWM,118,65,0.408,55.5,1.54,-12.7
+ibs,depth 20%,depth,2017-2026 (unseen),stress,DIA,73,74,0.579,49.8,2.01,-7.2
+ibs,depth 20%,depth,2000-2002 (dot-com crash),doubled,SPY,93,61,0.073,4.4,1.08,-26.0
+ibs,depth 20%,depth,2000-2002 (dot-com crash),doubled,QQQ,46,65,1.524,93.8,2.74,-16.1
+ibs,depth 20%,depth,2000-2002 (dot-com crash),doubled,IWM,49,69,0.455,22.7,1.55,-16.5
+ibs,depth 20%,depth,2000-2002 (dot-com crash),doubled,DIA,82,66,0.356,30.5,1.46,-14.5
+ibs,depth 20%,depth,2000-2002 (dot-com crash),stress,SPY,93,61,0.043,1.5,1.05,-26.4
+ibs,depth 20%,depth,2000-2002 (dot-com crash),stress,QQQ,46,65,1.494,91.2,2.68,-16.2
+ibs,depth 20%,depth,2000-2002 (dot-com crash),stress,IWM,49,69,0.425,20.9,1.51,-16.6
+ibs,depth 20%,depth,2000-2002 (dot-com crash),stress,DIA,82,65,0.326,27.3,1.41,-14.5
+ibs,depth 20%,depth,2007-2009 (financial crisis),doubled,SPY,46,72,0.519,23.0,1.63,-18.9
+ibs,depth 20%,depth,2007-2009 (financial crisis),doubled,QQQ,33,64,0.174,3.8,1.13,-21.1
+ibs,depth 20%,depth,2007-2009 (financial crisis),doubled,IWM,49,73,0.747,38.0,1.81,-21.4
+ibs,depth 20%,depth,2007-2009 (financial crisis),doubled,DIA,43,81,0.354,13.2,1.45,-22.0
+ibs,depth 20%,depth,2007-2009 (financial crisis),stress,SPY,46,72,0.489,21.3,1.58,-19.0
+ibs,depth 20%,depth,2007-2009 (financial crisis),stress,QQQ,33,64,0.144,2.8,1.11,-21.2
+ibs,depth 20%,depth,2007-2009 (financial crisis),stress,IWM,49,71,0.717,36.0,1.77,-21.4
+ibs,depth 20%,depth,2007-2009 (financial crisis),stress,DIA,43,79,0.324,11.8,1.41,-22.1
+ibs,depth 20%,depth,2020 (covid),doubled,SPY,9,56,0.88,8.0,3.01,-2.1
+ibs,depth 20%,depth,2020 (covid),doubled,QQQ,7,100,5.447,44.7,inf,0.0
+ibs,depth 20%,depth,2020 (covid),doubled,IWM,13,62,0.365,4.3,1.35,-4.4
+ibs,depth 20%,depth,2020 (covid),doubled,DIA,17,71,0.755,13.0,2.09,-4.1
+ibs,depth 20%,depth,2020 (covid),stress,SPY,9,56,0.85,7.7,2.89,-2.2
+ibs,depth 20%,depth,2020 (covid),stress,QQQ,7,100,5.417,44.4,inf,0.0
+ibs,depth 20%,depth,2020 (covid),stress,IWM,13,62,0.335,3.9,1.31,-4.5
+ibs,depth 20%,depth,2020 (covid),stress,DIA,17,65,0.725,12.4,2.03,-4.1
+ibs,depth 20%,depth,2022 (bear market),doubled,SPY,33,73,0.768,27.5,2.2,-7.8
+ibs,depth 20%,depth,2022 (bear market),doubled,QQQ,40,60,0.422,16.1,1.4,-9.3
+ibs,depth 20%,depth,2022 (bear market),doubled,IWM,41,61,0.349,13.3,1.36,-12.6
+ibs,depth 20%,depth,2022 (bear market),doubled,DIA,30,73,0.71,22.7,2.21,-7.2
+ibs,depth 20%,depth,2022 (bear market),stress,SPY,33,73,0.738,26.2,2.14,-7.8
+ibs,depth 20%,depth,2022 (bear market),stress,QQQ,40,60,0.392,14.7,1.37,-9.4
+ibs,depth 20%,depth,2022 (bear market),stress,IWM,41,61,0.319,11.9,1.33,-12.7
+ibs,depth 20%,depth,2022 (bear market),stress,DIA,30,73,0.68,21.6,2.14,-7.2
+ibs,streak 2 losses / 10d pause,streak,1993-2016 (build),doubled,SPY,239,68,0.568,247.8,1.76,-22.3
+ibs,streak 2 losses / 10d pause,streak,1993-2016 (build),doubled,QQQ,193,62,0.463,114.9,1.41,-41.3
+ibs,streak 2 losses / 10d pause,streak,1993-2016 (build),doubled,IWM,224,74,0.791,405.4,1.93,-22.2
+ibs,streak 2 losses / 10d pause,streak,1993-2016 (build),doubled,DIA,223,72,0.607,252.4,1.92,-18.9
+ibs,streak 2 losses / 10d pause,streak,1993-2016 (build),stress,SPY,239,67,0.538,223.9,1.71,-22.5
+ibs,streak 2 losses / 10d pause,streak,1993-2016 (build),stress,QQQ,193,62,0.433,102.8,1.38,-41.8
+ibs,streak 2 losses / 10d pause,streak,1993-2016 (build),stress,IWM,224,74,0.761,372.7,1.88,-22.5
+ibs,streak 2 losses / 10d pause,streak,1993-2016 (build),stress,DIA,223,71,0.577,229.7,1.87,-18.9
+ibs,streak 2 losses / 10d pause,streak,2017-2026 (unseen),doubled,SPY,64,73,1.034,89.1,3.23,-7.8
+ibs,streak 2 losses / 10d pause,streak,2017-2026 (unseen),doubled,QQQ,67,73,1.134,105.9,2.53,-8.6
+ibs,streak 2 losses / 10d pause,streak,2017-2026 (unseen),doubled,IWM,108,65,0.646,91.9,1.92,-12.0
+ibs,streak 2 losses / 10d pause,streak,2017-2026 (unseen),doubled,DIA,69,74,0.611,49.4,2.02,-10.2
+ibs,streak 2 losses / 10d pause,streak,2017-2026 (unseen),stress,SPY,64,73,1.004,85.6,3.13,-7.8
+ibs,streak 2 losses / 10d pause,streak,2017-2026 (unseen),stress,QQQ,67,73,1.104,101.8,2.47,-8.6
+ibs,streak 2 losses / 10d pause,streak,2017-2026 (unseen),stress,IWM,108,65,0.616,85.8,1.86,-12.2
+ibs,streak 2 losses / 10d pause,streak,2017-2026 (unseen),stress,DIA,69,72,0.581,46.4,1.96,-10.3
+ibs,streak 2 losses / 10d pause,streak,2000-2002 (dot-com crash),doubled,SPY,79,61,0.049,1.9,1.06,-22.3
+ibs,streak 2 losses / 10d pause,streak,2000-2002 (dot-com crash),doubled,QQQ,72,54,0.298,14.7,1.18,-41.3
+ibs,streak 2 losses / 10d pause,streak,2000-2002 (dot-com crash),doubled,IWM,46,72,0.653,32.9,1.97,-13.4
+ibs,streak 2 losses / 10d pause,streak,2000-2002 (dot-com crash),doubled,DIA,73,66,0.243,16.9,1.32,-14.5
+ibs,streak 2 losses / 10d pause,streak,2000-2002 (dot-com crash),stress,SPY,79,61,0.019,-0.5,1.02,-22.5
+ibs,streak 2 losses / 10d pause,streak,2000-2002 (dot-com crash),stress,QQQ,72,54,0.268,12.3,1.16,-41.8
+ibs,streak 2 losses / 10d pause,streak,2000-2002 (dot-com crash),stress,IWM,46,72,0.623,31.1,1.92,-13.4
+ibs,streak 2 losses / 10d pause,streak,2000-2002 (dot-com crash),stress,DIA,73,64,0.213,14.3,1.27,-14.5
+ibs,streak 2 losses / 10d pause,streak,2007-2009 (financial crisis),doubled,SPY,64,75,1.255,108.6,2.35,-18.9
+ibs,streak 2 losses / 10d pause,streak,2007-2009 (financial crisis),doubled,QQQ,41,63,0.201,5.0,1.14,-23.1
+ibs,streak 2 losses / 10d pause,streak,2007-2009 (financial crisis),doubled,IWM,66,71,0.934,67.9,1.66,-22.2
+ibs,streak 2 losses / 10d pause,streak,2007-2009 (financial crisis),doubled,DIA,61,77,0.891,62.9,2.0,-18.9
+ibs,streak 2 losses / 10d pause,streak,2007-2009 (financial crisis),stress,SPY,64,73,1.225,104.6,2.31,-19.0
+ibs,streak 2 losses / 10d pause,streak,2007-2009 (financial crisis),stress,QQQ,41,63,0.171,3.7,1.11,-23.3
+ibs,streak 2 losses / 10d pause,streak,2007-2009 (financial crisis),stress,IWM,66,70,0.904,64.6,1.63,-22.5
+ibs,streak 2 losses / 10d pause,streak,2007-2009 (financial crisis),stress,DIA,61,75,0.861,60.0,1.96,-18.9
+ibs,streak 2 losses / 10d pause,streak,2020 (covid),doubled,SPY,11,64,2.461,29.5,7.88,-2.1
+ibs,streak 2 losses / 10d pause,streak,2020 (covid),doubled,QQQ,7,100,5.447,44.7,inf,0.0
+ibs,streak 2 losses / 10d pause,streak,2020 (covid),doubled,IWM,15,67,1.836,29.5,3.01,-4.4
+ibs,streak 2 losses / 10d pause,streak,2020 (covid),doubled,DIA,18,72,1.139,21.7,2.75,-2.4
+ibs,streak 2 losses / 10d pause,streak,2020 (covid),stress,SPY,11,64,2.431,29.1,7.59,-2.2
+ibs,streak 2 losses / 10d pause,streak,2020 (covid),stress,QQQ,7,100,5.417,44.4,inf,0.0
+ibs,streak 2 losses / 10d pause,streak,2020 (covid),stress,IWM,15,67,1.806,28.9,2.95,-4.5
+ibs,streak 2 losses / 10d pause,streak,2020 (covid),stress,DIA,18,67,1.109,21.0,2.68,-2.4
+ibs,streak 2 losses / 10d pause,streak,2022 (bear market),doubled,SPY,31,74,0.694,22.9,2.12,-7.8
+ibs,streak 2 losses / 10d pause,streak,2022 (bear market),doubled,QQQ,35,63,0.488,16.4,1.46,-8.6
+ibs,streak 2 losses / 10d pause,streak,2022 (bear market),doubled,IWM,36,58,0.259,7.8,1.25,-12.0
+ibs,streak 2 losses / 10d pause,streak,2022 (bear market),doubled,DIA,27,70,0.583,16.2,1.9,-7.2
+ibs,streak 2 losses / 10d pause,streak,2022 (bear market),stress,SPY,31,74,0.664,21.7,2.06,-7.8
+ibs,streak 2 losses / 10d pause,streak,2022 (bear market),stress,QQQ,35,63,0.458,15.2,1.42,-8.6
+ibs,streak 2 losses / 10d pause,streak,2022 (bear market),stress,IWM,36,58,0.229,6.7,1.22,-12.2
+ibs,streak 2 losses / 10d pause,streak,2022 (bear market),stress,DIA,27,70,0.553,15.2,1.84,-7.2
+ibs,streak 2 losses / 20d pause,streak,1993-2016 (build),doubled,SPY,225,69,0.598,245.7,1.82,-18.9
+ibs,streak 2 losses / 20d pause,streak,1993-2016 (build),doubled,QQQ,168,63,0.535,123.1,1.52,-31.4
+ibs,streak 2 losses / 20d pause,streak,1993-2016 (build),doubled,IWM,213,76,0.851,430.9,2.05,-22.2
+ibs,streak 2 losses / 20d pause,streak,1993-2016 (build),doubled,DIA,212,72,0.569,205.1,1.85,-18.9
+ibs,streak 2 losses / 20d pause,streak,1993-2016 (build),stress,SPY,225,68,0.568,223.2,1.77,-19.0
+ibs,streak 2 losses / 20d pause,streak,1993-2016 (build),stress,QQQ,168,63,0.505,112.2,1.49,-31.8
+ibs,streak 2 losses / 20d pause,streak,1993-2016 (build),stress,IWM,213,75,0.821,398.3,2.01,-22.5
+ibs,streak 2 losses / 20d pause,streak,1993-2016 (build),stress,DIA,212,71,0.539,186.4,1.8,-18.9
+ibs,streak 2 losses / 20d pause,streak,2017-2026 (unseen),doubled,SPY,60,72,0.937,71.4,2.9,-7.8
+ibs,streak 2 losses / 20d pause,streak,2017-2026 (unseen),doubled,QQQ,61,72,1.044,82.6,2.31,-13.5
+ibs,streak 2 losses / 20d pause,streak,2017-2026 (unseen),doubled,IWM,98,64,0.646,80.8,1.94,-15.1
+ibs,streak 2 losses / 20d pause,streak,2017-2026 (unseen),doubled,DIA,66,73,0.502,36.8,1.8,-10.2
+ibs,streak 2 losses / 20d pause,streak,2017-2026 (unseen),stress,SPY,60,72,0.907,68.4,2.81,-7.8
+ibs,streak 2 losses / 20d pause,streak,2017-2026 (unseen),stress,QQQ,61,72,1.014,79.3,2.26,-13.6
+ibs,streak 2 losses / 20d pause,streak,2017-2026 (unseen),stress,IWM,98,64,0.616,75.6,1.88,-15.4
+ibs,streak 2 losses / 20d pause,streak,2017-2026 (unseen),stress,DIA,66,71,0.472,34.1,1.75,-10.3
+ibs,streak 2 losses / 20d pause,streak,2000-2002 (dot-com crash),doubled,SPY,77,64,0.112,7.1,1.14,-17.1
+ibs,streak 2 losses / 20d pause,streak,2000-2002 (dot-com crash),doubled,QQQ,61,56,0.479,26.8,1.33,-31.4
+ibs,streak 2 losses / 20d pause,streak,2000-2002 (dot-com crash),doubled,IWM,43,74,0.705,33.5,2.15,-13.4
+ibs,streak 2 losses / 20d pause,streak,2000-2002 (dot-com crash),doubled,DIA,65,63,0.072,2.9,1.09,-14.5
+ibs,streak 2 losses / 20d pause,streak,2000-2002 (dot-com crash),stress,SPY,77,64,0.082,4.6,1.1,-17.3
+ibs,streak 2 losses / 20d pause,streak,2000-2002 (dot-com crash),stress,QQQ,61,56,0.449,24.5,1.31,-31.8
+ibs,streak 2 losses / 20d pause,streak,2000-2002 (dot-com crash),stress,IWM,43,74,0.675,31.8,2.09,-13.4
+ibs,streak 2 losses / 20d pause,streak,2000-2002 (dot-com crash),stress,DIA,65,62,0.042,1.0,1.05,-14.9
+ibs,streak 2 losses / 20d pause,streak,2007-2009 (financial crisis),doubled,SPY,59,75,1.236,94.1,2.29,-18.9
+ibs,streak 2 losses / 20d pause,streak,2007-2009 (financial crisis),doubled,QQQ,34,62,-0.077,-5.0,0.95,-22.4
+ibs,streak 2 losses / 20d pause,streak,2007-2009 (financial crisis),doubled,IWM,63,71,0.944,64.5,1.65,-22.2
+ibs,streak 2 losses / 20d pause,streak,2007-2009 (financial crisis),doubled,DIA,59,76,0.857,57.0,1.93,-18.9
+ibs,streak 2 losses / 20d pause,streak,2007-2009 (financial crisis),stress,SPY,59,73,1.206,90.7,2.25,-19.0
+ibs,streak 2 losses / 20d pause,streak,2007-2009 (financial crisis),stress,QQQ,34,62,-0.107,-6.0,0.93,-22.6
+ibs,streak 2 losses / 20d pause,streak,2007-2009 (financial crisis),stress,IWM,63,70,0.914,61.4,1.63,-22.5
+ibs,streak 2 losses / 20d pause,streak,2007-2009 (financial crisis),stress,DIA,59,75,0.827,54.3,1.89,-18.9
+ibs,streak 2 losses / 20d pause,streak,2020 (covid),doubled,SPY,11,64,2.461,29.5,7.88,-2.1
+ibs,streak 2 losses / 20d pause,streak,2020 (covid),doubled,QQQ,7,100,5.447,44.7,inf,0.0
+ibs,streak 2 losses / 20d pause,streak,2020 (covid),doubled,IWM,14,64,1.413,20.2,2.44,-4.4
+ibs,streak 2 losses / 20d pause,streak,2020 (covid),doubled,DIA,18,72,1.139,21.7,2.75,-2.4
+ibs,streak 2 losses / 20d pause,streak,2020 (covid),stress,SPY,11,64,2.431,29.1,7.59,-2.2
+ibs,streak 2 losses / 20d pause,streak,2020 (covid),stress,QQQ,7,100,5.417,44.4,inf,0.0
+ibs,streak 2 losses / 20d pause,streak,2020 (covid),stress,IWM,14,64,1.383,19.7,2.4,-4.5
+ibs,streak 2 losses / 20d pause,streak,2020 (covid),stress,DIA,18,67,1.109,21.0,2.68,-2.4
+ibs,streak 2 losses / 20d pause,streak,2022 (bear market),doubled,SPY,29,72,0.59,17.6,1.89,-7.8
+ibs,streak 2 losses / 20d pause,streak,2022 (bear market),doubled,QQQ,30,60,0.176,3.8,1.15,-13.5
+ibs,streak 2 losses / 20d pause,streak,2022 (bear market),doubled,IWM,31,58,0.298,7.8,1.28,-15.1
+ibs,streak 2 losses / 20d pause,streak,2022 (bear market),doubled,DIA,24,67,0.282,6.4,1.38,-7.2
+ibs,streak 2 losses / 20d pause,streak,2022 (bear market),stress,SPY,29,72,0.56,16.6,1.84,-7.8
+ibs,streak 2 losses / 20d pause,streak,2022 (bear market),stress,QQQ,30,60,0.146,2.8,1.12,-13.6
+ibs,streak 2 losses / 20d pause,streak,2022 (bear market),stress,IWM,31,58,0.268,6.8,1.25,-15.4
+ibs,streak 2 losses / 20d pause,streak,2022 (bear market),stress,DIA,24,67,0.252,5.6,1.34,-7.2
+ibs,streak 3 losses / 10d pause,streak,1993-2016 (build),doubled,SPY,257,69,0.603,319.1,1.83,-18.9
+ibs,streak 3 losses / 10d pause,streak,1993-2016 (build),doubled,QQQ,222,62,0.491,147.8,1.41,-37.1
+ibs,streak 3 losses / 10d pause,streak,1993-2016 (build),doubled,IWM,236,75,0.748,398.1,1.85,-22.2
+ibs,streak 3 losses / 10d pause,streak,1993-2016 (build),doubled,DIA,233,73,0.67,331.6,2.05,-18.9
+ibs,streak 3 losses / 10d pause,streak,1993-2016 (build),stress,SPY,257,68,0.573,288.1,1.78,-19.1
+ibs,streak 3 losses / 10d pause,streak,1993-2016 (build),stress,QQQ,222,62,0.461,131.9,1.38,-37.4
+ibs,streak 3 losses / 10d pause,streak,1993-2016 (build),stress,IWM,236,74,0.718,364.2,1.81,-22.5
+ibs,streak 3 losses / 10d pause,streak,1993-2016 (build),stress,DIA,233,72,0.64,302.7,1.99,-18.9
+ibs,streak 3 losses / 10d pause,streak,2017-2026 (unseen),doubled,SPY,68,71,0.897,79.0,2.58,-7.8
+ibs,streak 3 losses / 10d pause,streak,2017-2026 (unseen),doubled,QQQ,70,70,1.07,103.4,2.38,-12.5
+ibs,streak 3 losses / 10d pause,streak,2017-2026 (unseen),doubled,IWM,121,66,0.701,121.1,1.96,-12.7
+ibs,streak 3 losses / 10d pause,streak,2017-2026 (unseen),doubled,DIA,74,76,0.705,64.9,2.27,-7.2
+ibs,streak 3 losses / 10d pause,streak,2017-2026 (unseen),stress,SPY,68,71,0.867,75.4,2.51,-7.8
+ibs,streak 3 losses / 10d pause,streak,2017-2026 (unseen),stress,QQQ,70,70,1.04,99.3,2.33,-13.1
+ibs,streak 3 losses / 10d pause,streak,2017-2026 (unseen),stress,IWM,121,66,0.671,113.2,1.9,-12.8
+ibs,streak 3 losses / 10d pause,streak,2017-2026 (unseen),stress,DIA,74,74,0.675,61.3,2.2,-7.2
+ibs,streak 3 losses / 10d pause,streak,2000-2002 (dot-com crash),doubled,SPY,90,64,0.251,22.6,1.33,-18.8
+ibs,streak 3 losses / 10d pause,streak,2000-2002 (dot-com crash),doubled,QQQ,87,53,0.412,26.0,1.24,-37.1
+ibs,streak 3 losses / 10d pause,streak,2000-2002 (dot-com crash),doubled,IWM,51,73,0.617,33.8,1.77,-15.0
+ibs,streak 3 losses / 10d pause,streak,2000-2002 (dot-com crash),doubled,DIA,80,68,0.451,40.0,1.64,-14.5
+ibs,streak 3 losses / 10d pause,streak,2000-2002 (dot-com crash),stress,SPY,90,64,0.221,19.3,1.29,-19.1
+ibs,streak 3 losses / 10d pause,streak,2000-2002 (dot-com crash),stress,QQQ,87,53,0.382,22.8,1.22,-37.4
+ibs,streak 3 losses / 10d pause,streak,2000-2002 (dot-com crash),stress,IWM,51,73,0.587,31.8,1.72,-15.1
+ibs,streak 3 losses / 10d pause,streak,2000-2002 (dot-com crash),stress,DIA,80,66,0.421,36.7,1.59,-14.5
+ibs,streak 3 losses / 10d pause,streak,2007-2009 (financial crisis),doubled,SPY,68,74,1.139,102.5,2.23,-18.9
+ibs,streak 3 losses / 10d pause,streak,2007-2009 (financial crisis),doubled,QQQ,47,64,0.155,3.8,1.11,-30.1
+ibs,streak 3 losses / 10d pause,streak,2007-2009 (financial crisis),doubled,IWM,71,72,0.89,70.3,1.64,-22.2
+ibs,streak 3 losses / 10d pause,streak,2007-2009 (financial crisis),doubled,DIA,63,78,0.846,61.1,1.93,-18.9
+ibs,streak 3 losses / 10d pause,streak,2007-2009 (financial crisis),stress,SPY,68,72,1.109,98.5,2.18,-19.0
+ibs,streak 3 losses / 10d pause,streak,2007-2009 (financial crisis),stress,QQQ,47,64,0.125,2.3,1.08,-30.3
+ibs,streak 3 losses / 10d pause,streak,2007-2009 (financial crisis),stress,IWM,71,70,0.86,66.7,1.62,-22.5
+ibs,streak 3 losses / 10d pause,streak,2007-2009 (financial crisis),stress,DIA,63,76,0.816,58.1,1.89,-18.9
+ibs,streak 3 losses / 10d pause,streak,2020 (covid),doubled,SPY,11,64,2.461,29.5,7.88,-2.1
+ibs,streak 3 losses / 10d pause,streak,2020 (covid),doubled,QQQ,7,100,5.447,44.7,inf,0.0
+ibs,streak 3 losses / 10d pause,streak,2020 (covid),doubled,IWM,17,71,2.228,43.2,3.76,-4.4
+ibs,streak 3 losses / 10d pause,streak,2020 (covid),doubled,DIA,18,72,1.139,21.7,2.75,-2.4
+ibs,streak 3 losses / 10d pause,streak,2020 (covid),stress,SPY,11,64,2.431,29.1,7.59,-2.2
+ibs,streak 3 losses / 10d pause,streak,2020 (covid),stress,QQQ,7,100,5.417,44.4,inf,0.0
+ibs,streak 3 losses / 10d pause,streak,2020 (covid),stress,IWM,17,71,2.198,42.5,3.7,-4.5
+ibs,streak 3 losses / 10d pause,streak,2020 (covid),stress,DIA,18,67,1.109,21.0,2.68,-2.4
+ibs,streak 3 losses / 10d pause,streak,2022 (bear market),doubled,SPY,33,73,0.768,27.5,2.2,-7.8
+ibs,streak 3 losses / 10d pause,streak,2022 (bear market),doubled,QQQ,36,56,0.175,4.6,1.15,-12.5
+ibs,streak 3 losses / 10d pause,streak,2022 (bear market),doubled,IWM,42,62,0.427,17.3,1.46,-10.7
+ibs,streak 3 losses / 10d pause,streak,2022 (bear market),doubled,DIA,30,73,0.71,22.7,2.21,-7.2
+ibs,streak 3 losses / 10d pause,streak,2022 (bear market),stress,SPY,33,73,0.738,26.2,2.14,-7.8
+ibs,streak 3 losses / 10d pause,streak,2022 (bear market),stress,QQQ,36,56,0.145,3.5,1.12,-13.1
+ibs,streak 3 losses / 10d pause,streak,2022 (bear market),stress,IWM,42,62,0.397,15.9,1.42,-10.8
+ibs,streak 3 losses / 10d pause,streak,2022 (bear market),stress,DIA,30,73,0.68,21.6,2.14,-7.2
+ibs,streak 3 losses / 20d pause,streak,1993-2016 (build),doubled,SPY,246,68,0.59,280.8,1.79,-18.9
+ibs,streak 3 losses / 20d pause,streak,1993-2016 (build),doubled,QQQ,213,61,0.501,143.4,1.42,-30.9
+ibs,streak 3 losses / 20d pause,streak,1993-2016 (build),doubled,IWM,232,75,0.736,371.6,1.83,-22.2
+ibs,streak 3 losses / 20d pause,streak,1993-2016 (build),doubled,DIA,228,73,0.677,326.3,2.11,-18.9
+ibs,streak 3 losses / 20d pause,streak,1993-2016 (build),stress,SPY,246,67,0.56,253.9,1.74,-19.0
+ibs,streak 3 losses / 20d pause,streak,1993-2016 (build),stress,QQQ,213,61,0.471,128.4,1.39,-31.1
+ibs,streak 3 losses / 20d pause,streak,1993-2016 (build),stress,IWM,232,74,0.706,340.1,1.79,-22.5
+ibs,streak 3 losses / 20d pause,streak,1993-2016 (build),stress,DIA,228,72,0.647,298.3,2.04,-18.9
+ibs,streak 3 losses / 20d pause,streak,2017-2026 (unseen),doubled,SPY,68,71,0.897,79.0,2.58,-7.8
+ibs,streak 3 losses / 20d pause,streak,2017-2026 (unseen),doubled,QQQ,67,69,1.109,102.7,2.52,-13.7
+ibs,streak 3 losses / 20d pause,streak,2017-2026 (unseen),doubled,IWM,118,66,0.74,127.1,2.04,-13.4
+ibs,streak 3 losses / 20d pause,streak,2017-2026 (unseen),doubled,DIA,74,76,0.705,64.9,2.27,-7.2
+ibs,streak 3 losses / 20d pause,streak,2017-2026 (unseen),stress,SPY,68,71,0.867,75.4,2.51,-7.8
+ibs,streak 3 losses / 20d pause,streak,2017-2026 (unseen),stress,QQQ,67,69,1.079,98.7,2.46,-13.9
+ibs,streak 3 losses / 20d pause,streak,2017-2026 (unseen),stress,IWM,118,66,0.71,119.3,1.98,-13.5
+ibs,streak 3 losses / 20d pause,streak,2017-2026 (unseen),stress,DIA,74,74,0.675,61.3,2.2,-7.2
+ibs,streak 3 losses / 20d pause,streak,2000-2002 (dot-com crash),doubled,SPY,86,64,0.24,20.3,1.32,-16.3
+ibs,streak 3 losses / 20d pause,streak,2000-2002 (dot-com crash),doubled,QQQ,81,52,0.474,30.1,1.27,-30.8
+ibs,streak 3 losses / 20d pause,streak,2000-2002 (dot-com crash),doubled,IWM,49,73,0.585,30.4,1.76,-15.0
+ibs,streak 3 losses / 20d pause,streak,2000-2002 (dot-com crash),doubled,DIA,79,68,0.482,42.8,1.7,-14.5
+ibs,streak 3 losses / 20d pause,streak,2000-2002 (dot-com crash),stress,SPY,86,64,0.21,17.3,1.28,-16.5
+ibs,streak 3 losses / 20d pause,streak,2000-2002 (dot-com crash),stress,QQQ,81,52,0.444,27.0,1.25,-31.1
+ibs,streak 3 losses / 20d pause,streak,2000-2002 (dot-com crash),stress,IWM,49,73,0.555,28.5,1.71,-15.1
+ibs,streak 3 losses / 20d pause,streak,2000-2002 (dot-com crash),stress,DIA,79,67,0.452,39.4,1.64,-14.5
+ibs,streak 3 losses / 20d pause,streak,2007-2009 (financial crisis),doubled,SPY,68,74,1.139,102.5,2.23,-18.9
+ibs,streak 3 losses / 20d pause,streak,2007-2009 (financial crisis),doubled,QQQ,46,63,0.133,2.5,1.09,-30.9
+ibs,streak 3 losses / 20d pause,streak,2007-2009 (financial crisis),doubled,IWM,71,72,0.89,70.3,1.64,-22.2
+ibs,streak 3 losses / 20d pause,streak,2007-2009 (financial crisis),doubled,DIA,60,77,0.886,61.7,2.07,-18.9
+ibs,streak 3 losses / 20d pause,streak,2007-2009 (financial crisis),stress,SPY,68,72,1.109,98.5,2.18,-19.0
+ibs,streak 3 losses / 20d pause,streak,2007-2009 (financial crisis),stress,QQQ,46,63,0.103,1.1,1.07,-31.1
+ibs,streak 3 losses / 20d pause,streak,2007-2009 (financial crisis),stress,IWM,71,70,0.86,66.7,1.62,-22.5
+ibs,streak 3 losses / 20d pause,streak,2007-2009 (financial crisis),stress,DIA,60,75,0.856,58.8,2.02,-18.9
+ibs,streak 3 losses / 20d pause,streak,2020 (covid),doubled,SPY,11,64,2.461,29.5,7.88,-2.1
+ibs,streak 3 losses / 20d pause,streak,2020 (covid),doubled,QQQ,7,100,5.447,44.7,inf,0.0
+ibs,streak 3 losses / 20d pause,streak,2020 (covid),doubled,IWM,17,71,2.228,43.2,3.76,-4.4
+ibs,streak 3 losses / 20d pause,streak,2020 (covid),doubled,DIA,18,72,1.139,21.7,2.75,-2.4
+ibs,streak 3 losses / 20d pause,streak,2020 (covid),stress,SPY,11,64,2.431,29.1,7.59,-2.2
+ibs,streak 3 losses / 20d pause,streak,2020 (covid),stress,QQQ,7,100,5.417,44.4,inf,0.0
+ibs,streak 3 losses / 20d pause,streak,2020 (covid),stress,IWM,17,71,2.198,42.5,3.7,-4.5
+ibs,streak 3 losses / 20d pause,streak,2020 (covid),stress,DIA,18,67,1.109,21.0,2.68,-2.4
+ibs,streak 3 losses / 20d pause,streak,2022 (bear market),doubled,SPY,33,73,0.768,27.5,2.2,-7.8
+ibs,streak 3 losses / 20d pause,streak,2022 (bear market),doubled,QQQ,33,52,0.173,4.2,1.16,-13.7
+ibs,streak 3 losses / 20d pause,streak,2022 (bear market),doubled,IWM,42,62,0.427,17.3,1.46,-10.7
+ibs,streak 3 losses / 20d pause,streak,2022 (bear market),doubled,DIA,30,73,0.71,22.7,2.21,-7.2
+ibs,streak 3 losses / 20d pause,streak,2022 (bear market),stress,SPY,33,73,0.738,26.2,2.14,-7.8
+ibs,streak 3 losses / 20d pause,streak,2022 (bear market),stress,QQQ,33,52,0.143,3.2,1.13,-13.9
+ibs,streak 3 losses / 20d pause,streak,2022 (bear market),stress,IWM,42,62,0.397,15.9,1.42,-10.8
+ibs,streak 3 losses / 20d pause,streak,2022 (bear market),stress,DIA,30,73,0.68,21.6,2.14,-7.2
+ibs,stop 3%,stop,1993-2016 (build),doubled,SPY,293,67,0.516,295.9,1.6,-21.8
+ibs,stop 3%,stop,1993-2016 (build),doubled,QQQ,289,57,0.343,110.0,1.23,-50.2
+ibs,stop 3%,stop,1993-2016 (build),doubled,IWM,267,70,0.659,400.0,1.67,-24.7
+ibs,stop 3%,stop,1993-2016 (build),doubled,DIA,262,69,0.572,303.1,1.73,-19.6
+ibs,stop 3%,stop,1993-2016 (build),stress,SPY,293,66,0.486,262.7,1.56,-22.2
+ibs,stop 3%,stop,1993-2016 (build),stress,QQQ,289,57,0.313,92.5,1.21,-50.8
+ibs,stop 3%,stop,1993-2016 (build),stress,IWM,267,69,0.629,361.7,1.64,-25.1
+ibs,stop 3%,stop,1993-2016 (build),stress,DIA,262,68,0.542,272.7,1.68,-19.7
+ibs,stop 3%,stop,2017-2026 (unseen),doubled,SPY,79,70,0.762,75.6,1.91,-8.8
+ibs,stop 3%,stop,2017-2026 (unseen),doubled,QQQ,87,69,0.898,106.4,1.9,-10.5
+ibs,stop 3%,stop,2017-2026 (unseen),doubled,IWM,135,67,0.675,133.4,1.83,-11.0
+ibs,stop 3%,stop,2017-2026 (unseen),doubled,DIA,79,73,0.558,50.5,1.72,-10.1
+ibs,stop 3%,stop,2017-2026 (unseen),stress,SPY,79,70,0.732,71.5,1.87,-8.9
+ibs,stop 3%,stop,2017-2026 (unseen),stress,QQQ,87,69,0.868,101.2,1.87,-10.6
+ibs,stop 3%,stop,2017-2026 (unseen),stress,IWM,135,67,0.645,124.2,1.78,-11.1
+ibs,stop 3%,stop,2017-2026 (unseen),stress,DIA,79,72,0.528,47.0,1.68,-10.1
+ibs,stop 3%,stop,2000-2002 (dot-com crash),doubled,SPY,110,65,0.173,16.7,1.18,-21.8
+ibs,stop 3%,stop,2000-2002 (dot-com crash),doubled,QQQ,130,49,0.203,9.8,1.1,-50.2
+ibs,stop 3%,stop,2000-2002 (dot-com crash),doubled,IWM,60,67,0.424,25.8,1.43,-17.2
+ibs,stop 3%,stop,2000-2002 (dot-com crash),doubled,DIA,95,63,0.237,21.0,1.24,-19.6
+ibs,stop 3%,stop,2000-2002 (dot-com crash),stress,SPY,110,64,0.143,13.0,1.15,-22.2
+ibs,stop 3%,stop,2000-2002 (dot-com crash),stress,QQQ,130,49,0.173,5.6,1.08,-50.8
+ibs,stop 3%,stop,2000-2002 (dot-com crash),stress,IWM,60,67,0.394,23.6,1.39,-17.7
+ibs,stop 3%,stop,2000-2002 (dot-com crash),stress,DIA,95,62,0.207,17.6,1.21,-19.7
+ibs,stop 3%,stop,2007-2009 (financial crisis),doubled,SPY,74,69,1.047,103.3,2.07,-15.8
+ibs,stop 3%,stop,2007-2009 (financial crisis),doubled,QQQ,61,59,0.148,4.2,1.09,-34.1
+ibs,stop 3%,stop,2007-2009 (financial crisis),doubled,IWM,83,66,0.806,80.6,1.6,-24.7
+ibs,stop 3%,stop,2007-2009 (financial crisis),doubled,DIA,71,72,0.886,78.7,1.94,-17.6
+ibs,stop 3%,stop,2007-2009 (financial crisis),stress,SPY,74,68,1.017,98.9,2.03,-15.9
+ibs,stop 3%,stop,2007-2009 (financial crisis),stress,QQQ,61,59,0.118,2.3,1.07,-34.5
+ibs,stop 3%,stop,2007-2009 (financial crisis),stress,IWM,83,65,0.776,76.2,1.58,-25.1
+ibs,stop 3%,stop,2007-2009 (financial crisis),stress,DIA,71,70,0.856,74.9,1.9,-17.9
+ibs,stop 3%,stop,2020 (covid),doubled,SPY,13,62,2.096,29.4,3.93,-4.4
+ibs,stop 3%,stop,2020 (covid),doubled,QQQ,7,86,4.384,34.3,8.19,-4.3
+ibs,stop 3%,stop,2020 (covid),doubled,IWM,19,74,1.896,39.9,2.66,-7.6
+ibs,stop 3%,stop,2020 (covid),doubled,DIA,21,67,0.502,9.3,1.41,-10.1
+ibs,stop 3%,stop,2020 (covid),stress,SPY,13,62,2.066,28.9,3.84,-4.4
+ibs,stop 3%,stop,2020 (covid),stress,QQQ,7,86,4.354,34.0,8.09,-4.3
+ibs,stop 3%,stop,2020 (covid),stress,IWM,19,74,1.866,39.1,2.63,-7.6
+ibs,stop 3%,stop,2020 (covid),stress,DIA,21,62,0.472,8.6,1.38,-10.1
+ibs,stop 3%,stop,2022 (bear market),doubled,SPY,38,74,0.614,24.7,1.8,-8.8
+ibs,stop 3%,stop,2022 (bear market),doubled,QQQ,49,61,0.34,15.4,1.3,-10.5
+ibs,stop 3%,stop,2022 (bear market),doubled,IWM,47,62,0.416,19.3,1.44,-10.8
+ibs,stop 3%,stop,2022 (bear market),doubled,DIA,30,73,0.725,23.3,2.27,-5.4
+ibs,stop 3%,stop,2022 (bear market),stress,SPY,38,74,0.584,23.3,1.75,-8.9
+ibs,stop 3%,stop,2022 (bear market),stress,QQQ,49,61,0.31,13.8,1.27,-10.6
+ibs,stop 3%,stop,2022 (bear market),stress,IWM,47,62,0.386,17.6,1.4,-11.1
+ibs,stop 3%,stop,2022 (bear market),stress,DIA,30,73,0.695,22.2,2.2,-5.4
+ibs,stop 5%,stop,1993-2016 (build),doubled,SPY,274,67,0.532,276.7,1.63,-26.0
+ibs,stop 5%,stop,1993-2016 (build),doubled,QQQ,261,61,0.497,187.6,1.36,-51.8
+ibs,stop 5%,stop,1993-2016 (build),doubled,IWM,251,72,0.646,335.7,1.66,-27.5
+ibs,stop 5%,stop,1993-2016 (build),doubled,DIA,247,71,0.63,325.8,1.83,-18.2
+ibs,stop 5%,stop,1993-2016 (build),stress,SPY,274,66,0.502,247.1,1.59,-26.4
+ibs,stop 5%,stop,1993-2016 (build),stress,QQQ,261,61,0.467,166.0,1.34,-52.2
+ibs,stop 5%,stop,1993-2016 (build),stress,IWM,251,72,0.616,304.3,1.63,-27.9
+ibs,stop 5%,stop,1993-2016 (build),stress,DIA,247,70,0.6,295.6,1.78,-18.3
+ibs,stop 5%,stop,2017-2026 (unseen),doubled,SPY,71,69,0.822,73.0,2.11,-11.9
+ibs,stop 5%,stop,2017-2026 (unseen),doubled,QQQ,80,71,0.978,106.0,1.93,-13.0
+ibs,stop 5%,stop,2017-2026 (unseen),doubled,IWM,129,67,0.734,142.2,1.93,-12.8
+ibs,stop 5%,stop,2017-2026 (unseen),doubled,DIA,77,75,0.687,63.5,1.88,-11.1
+ibs,stop 5%,stop,2017-2026 (unseen),stress,SPY,71,69,0.792,69.3,2.06,-12.1
+ibs,stop 5%,stop,2017-2026 (unseen),stress,QQQ,80,71,0.948,101.2,1.89,-13.1
+ibs,stop 5%,stop,2017-2026 (unseen),stress,IWM,129,67,0.704,133.1,1.88,-13.1
+ibs,stop 5%,stop,2017-2026 (unseen),stress,DIA,77,74,0.657,59.8,1.83,-11.1
+ibs,stop 5%,stop,2000-2002 (dot-com crash),doubled,SPY,97,63,0.143,11.4,1.16,-26.0
+ibs,stop 5%,stop,2000-2002 (dot-com crash),doubled,QQQ,115,53,0.383,31.4,1.2,-51.8
+ibs,stop 5%,stop,2000-2002 (dot-com crash),doubled,IWM,55,69,0.349,18.0,1.34,-22.5
+ibs,stop 5%,stop,2000-2002 (dot-com crash),doubled,DIA,86,66,0.31,26.1,1.33,-18.2
+ibs,stop 5%,stop,2000-2002 (dot-com crash),stress,SPY,97,63,0.113,8.2,1.12,-26.4
+ibs,stop 5%,stop,2000-2002 (dot-com crash),stress,QQQ,115,53,0.353,26.9,1.18,-52.2
+ibs,stop 5%,stop,2000-2002 (dot-com crash),stress,IWM,55,69,0.319,16.0,1.31,-22.7
+ibs,stop 5%,stop,2000-2002 (dot-com crash),stress,DIA,86,65,0.28,22.9,1.29,-18.3
+ibs,stop 5%,stop,2007-2009 (financial crisis),doubled,SPY,71,69,1.099,104.6,2.14,-15.7
+ibs,stop 5%,stop,2007-2009 (financial crisis),doubled,QQQ,52,62,0.375,15.9,1.24,-23.7
+ibs,stop 5%,stop,2007-2009 (financial crisis),doubled,IWM,77,68,0.778,69.3,1.58,-27.5
+ibs,stop 5%,stop,2007-2009 (financial crisis),doubled,DIA,69,74,0.922,79.2,1.96,-17.1
+ibs,stop 5%,stop,2007-2009 (financial crisis),stress,SPY,71,68,1.069,100.3,2.1,-15.9
+ibs,stop 5%,stop,2007-2009 (financial crisis),stress,QQQ,52,62,0.345,14.1,1.22,-23.9
+ibs,stop 5%,stop,2007-2009 (financial crisis),stress,IWM,77,66,0.748,65.5,1.56,-27.9
+ibs,stop 5%,stop,2007-2009 (financial crisis),stress,DIA,69,72,0.892,75.6,1.92,-17.2
+ibs,stop 5%,stop,2020 (covid),doubled,SPY,11,64,2.461,29.5,7.88,-2.1
+ibs,stop 5%,stop,2020 (covid),doubled,QQQ,7,100,5.447,44.7,inf,0.0
+ibs,stop 5%,stop,2020 (covid),doubled,IWM,18,72,2.123,43.2,3.1,-7.6
+ibs,stop 5%,stop,2020 (covid),doubled,DIA,19,74,1.128,21.7,2.06,-10.1
+ibs,stop 5%,stop,2020 (covid),stress,SPY,11,64,2.431,29.1,7.59,-2.2
+ibs,stop 5%,stop,2020 (covid),stress,QQQ,7,100,5.417,44.4,inf,0.0
+ibs,stop 5%,stop,2020 (covid),stress,IWM,18,72,2.093,42.4,3.06,-7.6
+ibs,stop 5%,stop,2020 (covid),stress,DIA,19,68,1.098,21.0,2.03,-10.1
+ibs,stop 5%,stop,2022 (bear market),doubled,SPY,34,71,0.646,23.2,1.9,-10.9
+ibs,stop 5%,stop,2022 (bear market),doubled,QQQ,43,60,0.252,8.9,1.2,-13.0
+ibs,stop 5%,stop,2022 (bear market),doubled,IWM,45,62,0.393,17.1,1.41,-12.8
+ibs,stop 5%,stop,2022 (bear market),doubled,DIA,30,73,0.769,25.0,2.46,-5.4
+ibs,stop 5%,stop,2022 (bear market),stress,SPY,34,71,0.616,22.0,1.85,-10.9
+ibs,stop 5%,stop,2022 (bear market),stress,QQQ,43,60,0.222,7.5,1.18,-13.1
+ibs,stop 5%,stop,2022 (bear market),stress,IWM,45,62,0.363,15.5,1.37,-13.1
+ibs,stop 5%,stop,2022 (bear market),stress,DIA,30,73,0.739,23.9,2.38,-5.4
+ibs,stop 8%,stop,1993-2016 (build),doubled,SPY,269,68,0.54,279.8,1.68,-26.0
+ibs,stop 8%,stop,1993-2016 (build),doubled,QQQ,248,62,0.467,151.7,1.34,-50.6
+ibs,stop 8%,stop,1993-2016 (build),doubled,IWM,244,73,0.693,366.1,1.75,-21.4
+ibs,stop 8%,stop,1993-2016 (build),doubled,DIA,238,71,0.585,268.0,1.86,-18.9
+ibs,stop 8%,stop,1993-2016 (build),stress,SPY,269,67,0.51,250.5,1.64,-26.4
+ibs,stop 8%,stop,1993-2016 (build),stress,QQQ,248,62,0.437,133.7,1.32,-50.9
+ibs,stop 8%,stop,1993-2016 (build),stress,IWM,244,73,0.663,333.4,1.71,-21.5
+ibs,stop 8%,stop,1993-2016 (build),stress,DIA,238,70,0.555,242.8,1.81,-18.9
+ibs,stop 8%,stop,2017-2026 (unseen),doubled,SPY,69,71,0.875,77.8,2.53,-8.8
+ibs,stop 8%,stop,2017-2026 (unseen),doubled,QQQ,76,72,1.093,118.9,2.32,-10.5
+ibs,stop 8%,stop,2017-2026 (unseen),doubled,IWM,123,67,0.718,129.0,2.0,-11.0
+ibs,stop 8%,stop,2017-2026 (unseen),doubled,DIA,75,76,0.708,64.8,2.07,-10.1
+ibs,stop 8%,stop,2017-2026 (unseen),stress,SPY,69,71,0.845,74.2,2.45,-8.9
+ibs,stop 8%,stop,2017-2026 (unseen),stress,QQQ,76,72,1.063,114.0,2.27,-10.5
+ibs,stop 8%,stop,2017-2026 (unseen),stress,IWM,123,67,0.688,120.8,1.94,-11.1
+ibs,stop 8%,stop,2017-2026 (unseen),stress,DIA,75,75,0.678,61.2,2.01,-10.1
+ibs,stop 8%,stop,2000-2002 (dot-com crash),doubled,SPY,96,62,0.145,11.4,1.16,-26.0
+ibs,stop 8%,stop,2000-2002 (dot-com crash),doubled,QQQ,104,55,0.358,24.4,1.18,-50.6
+ibs,stop 8%,stop,2000-2002 (dot-com crash),doubled,IWM,54,70,0.386,19.9,1.39,-19.8
+ibs,stop 8%,stop,2000-2002 (dot-com crash),doubled,DIA,82,65,0.289,23.8,1.36,-15.5
+ibs,stop 8%,stop,2000-2002 (dot-com crash),stress,SPY,96,62,0.115,8.3,1.13,-26.4
+ibs,stop 8%,stop,2000-2002 (dot-com crash),stress,QQQ,104,55,0.328,20.5,1.17,-50.9
+ibs,stop 8%,stop,2000-2002 (dot-com crash),stress,IWM,54,70,0.356,18.0,1.36,-20.2
+ibs,stop 8%,stop,2000-2002 (dot-com crash),stress,DIA,82,63,0.259,20.8,1.32,-15.6
+ibs,stop 8%,stop,2007-2009 (financial crisis),doubled,SPY,69,72,1.107,102.5,2.19,-18.9
+ibs,stop 8%,stop,2007-2009 (financial crisis),doubled,QQQ,52,63,0.245,7.0,1.14,-30.9
+ibs,stop 8%,stop,2007-2009 (financial crisis),doubled,IWM,73,70,0.84,70.2,1.63,-21.4
+ibs,stop 8%,stop,2007-2009 (financial crisis),doubled,DIA,65,75,0.78,58.5,1.86,-18.9
+ibs,stop 8%,stop,2007-2009 (financial crisis),stress,SPY,69,71,1.077,98.4,2.15,-19.0
+ibs,stop 8%,stop,2007-2009 (financial crisis),stress,QQQ,52,63,0.215,5.4,1.12,-31.2
+ibs,stop 8%,stop,2007-2009 (financial crisis),stress,IWM,73,68,0.81,66.6,1.61,-21.5
+ibs,stop 8%,stop,2007-2009 (financial crisis),stress,DIA,65,74,0.75,55.4,1.82,-18.9
+ibs,stop 8%,stop,2020 (covid),doubled,SPY,11,64,2.461,29.5,7.88,-2.1
+ibs,stop 8%,stop,2020 (covid),doubled,QQQ,7,100,5.447,44.7,inf,0.0
+ibs,stop 8%,stop,2020 (covid),doubled,IWM,17,71,2.228,43.2,3.76,-4.4
+ibs,stop 8%,stop,2020 (covid),doubled,DIA,19,74,1.128,21.7,2.06,-10.1
+ibs,stop 8%,stop,2020 (covid),stress,SPY,11,64,2.431,29.1,7.59,-2.2
+ibs,stop 8%,stop,2020 (covid),stress,QQQ,7,100,5.417,44.4,inf,0.0
+ibs,stop 8%,stop,2020 (covid),stress,IWM,17,71,2.198,42.5,3.7,-4.5
+ibs,stop 8%,stop,2020 (covid),stress,DIA,19,68,1.098,21.0,2.03,-10.1
+ibs,stop 8%,stop,2022 (bear market),doubled,SPY,34,74,0.728,26.6,2.12,-8.8
+ibs,stop 8%,stop,2022 (bear market),doubled,QQQ,41,61,0.408,15.6,1.38,-10.5
+ibs,stop 8%,stop,2022 (bear market),doubled,IWM,42,62,0.427,17.3,1.46,-10.7
+ibs,stop 8%,stop,2022 (bear market),doubled,DIA,30,73,0.71,22.7,2.21,-7.2
+ibs,stop 8%,stop,2022 (bear market),stress,SPY,34,74,0.698,25.3,2.06,-8.9
+ibs,stop 8%,stop,2022 (bear market),stress,QQQ,41,61,0.378,14.2,1.35,-10.5
+ibs,stop 8%,stop,2022 (bear market),stress,IWM,42,62,0.397,15.9,1.42,-10.8
+ibs,stop 8%,stop,2022 (bear market),stress,DIA,30,73,0.68,21.6,2.14,-7.2

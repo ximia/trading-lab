@@ -5,6 +5,20 @@ and one lesson for the next plan. Read this before writing plans/E.json.
 
 (Closed E trades: 1, total -$111. E started Monday, Dec 7, 2026.)
 
+## 2026-12-28 (process note: no trade closed; E opened its SPY call debit; plan for Tue Dec 29: no new trade)
+- Opened 10:12 ET: SPY Feb 5 2027 732/739 call debit at 4.87 ($487). Pillars at entry: trend (over the 50-day and the
+  rising 200-day), level (over the Dec 2 high 738.91), higher lows, truce news. Tonight: SPY 738.58 (-0.22%), over the
+  50-day 735.83 and 200-day 733.25, low 734.78 kept the higher-low pattern (724.55 / 726.94 / 736.27 / 734.78), closed
+  at 88% of the day's range after a gap down on the Cuba strike and Trump refusing to sign the chip bill. The level
+  pillar wobbles (close 0.33 under 738.91) but nothing broke: keep. Closing quotes 732C 17.75/20.55, 739C 13.10/15.70:
+  mid 4.75 (-$12). Greeks: spread delta ~0.08 (about $8 per SPY point), time decay ~$1 a day.
+- What went wrong in the planning: the cost came to 70% of the $7 width, so +50% (7.31) can never fire; max gain $213.
+  The Dec 24/25 check priced the spread at ~58% from Thursday's quotes with SPY at 740; Monday at 10:10 ET SPY was
+  ~736-737, the 0.60-delta long moved down to 732 and the picker stopped the short at 739.
+- Lesson: a plan that waits over a weekend or holiday must be priced for SPY 1% lower AND 1% higher than the last close,
+  and only go ahead if the cost stays under ~2/3 of the width in both cases (or the plan says how it will exit
+  instead of +50%). This trade now exits at SPY < 726.5, -50% (mid 2.44), or the 10-days-left exit on Jan 26.
+
 ## 2026-12-25 (process note: no trade closed; market closed for Christmas; Monday's SPY plan kept)
 - Two things learned while re-checking the Dec 28 SPY call debit (plan unchanged, $500, wrong under 726.5):
 - The spread's real shape: Dec 24 quotes for Feb 5 calls put the long 736 at delta 0.60 and the short 744 at 0.51, so

@@ -2,6 +2,24 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-29 (auditor, 1:51 PT)
+- Trades: D opened a QQQ dip spread (Jan 12 665/660 puts, 1.09 credit, $391 risk; RSI(2) 29.08 < 30) and bought 3
+  QQQ shares on IBS 0.19 ($2,023). D breakout short 27 SPY 736.62 -> 736.11 = +$13.74 (15 trades, PF 1.04: not
+  benched; D $4,743.06). No classic or loose signal (B, C, C2, CW correctly idle); no A order. My RSI(2) recompute =
+  the report on all 7 tickers. Ledger = Alpaca; cash = ledger - open trades - fees (exact; $0.05 of today's fees not
+  listed yet). Nothing changed in the ledger.
+- Low: the QQQ IBS buy was borderline (0.19 at the check, 0.20 at the signal price seconds earlier, 0.24 at the close:
+  the research's close rule would not have bought). Known timing gap, rules followed.
+- Low (research): #31's IBS depth-10% guard is weaker on 10 sector ETFs it never saw (2017-26, doubled cost): median
+  PF 2.00 -> 1.39, 8 of 10 profitable (XLC, XLE lose), $ drawdown -$609 -> -$585 only, and depth 15%/20% make XLE's
+  drawdown deeper. Insurance with a bigger premium than the write-up shows; the Saturday review should weigh it.
+  The study itself reproduces exactly and follows the rules (build-only pick, costs, 22 versions reported).
+- E: no plan, no order; SPY spread mid 4.43 vs 4.87 paid (yesterday's medium item still open: +50% can't fire).
+- Jobs all ran (morning 13:20 UTC, E 4x, trader acted 20:20, D Wild 36+2, clock 107 so far); GitHub's late timer
+  started a few extra runs, harmless. No live code change; 132 tests pass.
+- Next: D's QQQ dip spread should close at the trader run Mon Jan 4 (3 trading days; Jan 1 closed); QQQ IBS shares
+  sell at IBS > 0.8 or on Wed Jan 6 (5 days). Wed: FOMC minutes; Thu Dec 31 normal close.
+
 ## 2026-12-28 (evening research, 4:45 PT)
 - Market: S&P 500 -0.16% to 7,418.97, Dow -0.11% to 50,481.92, Nasdaq -0.38% to 25,090.63, Russell 2000 -0.34%; VIX 15.43
   (+4.1%), 10-yr 5.04%, crude 80.19. Why: Trump said Sunday he will NOT sign the chip export bill ("does serious damage to

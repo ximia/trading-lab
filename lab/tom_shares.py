@@ -51,21 +51,30 @@ def vname(v):
     return f"E{v[0]} X{v[1]}"
 
 
+def _ym(days):
+    return np.array([t.year * 12 + t.month - 1 for t in days])
+
+
+def gap_months(d):
+    """Month keys (year*12 + month-1) whose trading-day count looks short: a data gap (the two Yahoo files leave
+    Dec 5-14 2016 out) would move the 'last day' or 'day X'. The first and last month of the file are partial."""
+    c = pd.Series(_ym(d.day)).value_counts().sort_index()
+    return {int(k) for k, n in c.iloc[1:-1].items() if n < 15}
+
+
 def month_gaps(d):
-    """Months whose trading-day count looks short (a data gap would move the 'last day')."""
-    ym = pd.Series([x.year * 12 + x.month for x in d.day])
-    c = ym.value_counts().sort_index()
-    return [(int(k // 12), int(k % 12) or 12) for k, n in c.iloc[1:-1].items() if n < 15]
+    return [(k // 12, k % 12 + 1) for k in sorted(gap_months(d))]
 
 
 def tom_trades(d, e, x):
     """One TOM trade per month boundary: (entry_day, exit_day, ret, days)."""
-    ym = np.array([t.year * 12 + t.month for t in d.day])
+    ym = _ym(d.day)
     adj, days = d.adj.values, d.day.values
+    gaps = gap_months(d)
     out = []
     months = np.unique(ym)
     for m0, m1 in zip(months[:-1], months[1:]):
-        if m1 != m0 + 1:
+        if m1 != m0 + 1 or m0 in gaps or m1 in gaps:        # skip a turn that touches a data gap (Nov/Dec 2016)
             continue
         a, b = np.flatnonzero(ym == m0), np.flatnonzero(ym == m1)
         if len(a) <= e or len(b) < x:
@@ -213,6 +222,30 @@ def by_year(tom, cost):
     return y
 
 
+def luck(data, per, cost, draws=2000, seed=29):
+    """ADDED AFTER THE FIRST RUN (a skeptic's check, it can only weaken the result): the backlog rule's trades vs
+    the same number of trades with the same holding days on RANDOM entry days in the same period (the market's
+    drift alone). p = share of random draws whose PF is at least the rule's PF."""
+    rng = np.random.default_rng(seed)
+    rows = []
+    for t, d in data.items():
+        tr = in_per(tom_trades(d, *LIVE), per)
+        if not len(tr):
+            continue
+        idx = np.flatnonzero((d.day >= per[1]) & (d.day < per[2]))
+        adj, hold = d.adj.values, tr.days.values
+        rule_pf = share_stats(tr.ret - cost)["pf"]
+        pfs = np.empty(draws)
+        for k in range(draws):
+            i = rng.choice(idx[: len(idx) - hold.max() - 1], size=len(hold))
+            r = adj[i + hold] / adj[i] - 1 - cost
+            w, l = r[r > 0].sum(), -r[r <= 0].sum()
+            pfs[k] = w / l if l > 0 else np.inf
+        rows.append(dict(ticker=t, period=per[0], trades=len(tr), rule_pf=rule_pf,
+                         random_median_pf=round(float(np.median(pfs)), 2), p_luck=round(float((pfs >= rule_pf).mean()), 3)))
+    return pd.DataFrame(rows)
+
+
 def december(tom, cost):
     """Context only (E holds a SPY call spread over this turn): the Dec -> Jan trades of the backlog rule."""
     t = tom[[x.month == 12 for x in tom.entry_day]]
@@ -255,6 +288,10 @@ def main():
     print("\nBacklog rule, net return by year (sum of 12 trades), doubled cost; years profitable per ticker:")
     print((y > 0).sum().to_string(), "of", y.notna().sum().to_string())
     print(y.tail(10).round(4).to_string())
+    lk = pd.concat([luck(data, per, COSTS["doubled"]) for per in BOOK_PERIODS], ignore_index=True)
+    lk.to_csv("results/2026-12-29-tom-shares-luck.csv", index=False)
+    print("\nLuck check (added after the first run): backlog rule vs random entry days, same holds, doubled cost:")
+    print(lk.to_string(index=False))
     print("\nContext: Dec -> Jan trades of the backlog rule, doubled cost:")
     print(december(tom, COSTS["doubled"]).to_string())
     return s, v, b, bv

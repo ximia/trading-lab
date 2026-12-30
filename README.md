@@ -38,6 +38,7 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 | `lab/downtrend.py` | BACKLOG #27 study (pass, shares): RSI(2) and IBS dips in shares when the index is under its 200-day, built 2006-16, checked 2017-26, doubled cost, 18 versions |
 | `lab/e_triggers.py` | BACKLOG #30 study (weak): E's watch triggers (50-day / 20-day / 200-day crosses) traded with E's live spread and exits, 2006-2026 (VIX-priced) + real 2024-26 option curves |
 | `lab/crash_guard.py` | BACKLOG #31 study (IBS guard pass, RSI guard weak): crash guards (depth under the 200-day, losing-streak pause, stop) for the downtrend share dips, 1993-2016 build / 2017-26 unseen, D's $ book ($2,500, 2 open) |
+| `lab/tom_shares.py` | BACKLOG #32 study (weak signal, fails as a D part): turn of the month in shares, 20 timings, picked on 2006-26, checked on 1993-2005, random-day luck check, D's $ book next to the IBS part |
 | `lab/weekly_dec26.py` | Weekly review Dec 26 checks: C2's rules on 6 new ETFs (SMH, XBI, KRE, XOP, IYR, XRT; real option bars `data/options/weekly_1226_put_bars.csv`), #27 downtrend dips and #30 E triggers on 1993-2005 (`data/old/*_1993_2005.csv`), #26 C/CW at 3:30 PM without their best trades + bootstrap |
 | `results/` | Study outputs and write-ups, one file per research round |
 | `ledger/trades.csv` | Every paper trade: Alpaca paper fills, Webull paper trades, rule-only forward test |

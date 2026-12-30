@@ -2,6 +2,32 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-29 (evening research, 4:45 PT)
+- Market: S&P 500 -0.34% to 7,393.40, Dow -0.05% to 50,455.94, Nasdaq -0.61% to 24,936.33, Russell 2000 -0.2% to
+  2,686.33; VIX 15.55, 10-yr 5.06% (highest since early Dec). Why: Micron -4.5% led chips lower (memory price worries,
+  China's CXMT; SMH -1.7%, NVDA -1.2%, GOOGL -1.6% after disclosing a Gemini code breach); the chip export bill becomes
+  law Friday without Trump's signature (China: "resolute countermeasures"); rising yields, ~82-85% January hike odds;
+  Yahoo notes an S&P price "death cross" (dividend-adjusted SPY: 50-day 735.34 still over the 200-day 733.66). Cuba
+  strike shrugged off. Wed Dec 30: FOMC minutes 2:00 PM ET (Fed calendar), Chicago PMI; Thu Dec 31: jobless claims,
+  full session (Alpaca calendar); Fri Jan 1 closed. No big earnings. Regime: SPY 0.4% over its 200-day, QQQ/IWM/DIA under.
+- E: no new trade for Wed Dec 30 (plans/E.json empty, no close_ids). Keep SPY Feb 5 732/739 calls (mid 4.43 vs 4.87,
+  -9%; natural 3.70): over the 50/200-day, 726.5 not hit; second close under 738.91 and a hair-lower low 734.55 = a wobble.
+  Next session: if SPY CLOSES under its 200-day (~733.7), list res-SPY-20261228-open in close_ids. No second idea: the
+  only fresh setup is a GOOGL bear (under the 50/200-day, lower highs 301.45/296.69, breach news) but RSI(2) 17 and it
+  sits mid-range over 259-262.5 support; minutes come after both executor runs; bear crosses were coin flips (#30).
+- D ($4,743.06, -5.1%): breakout passed its 15-trade check (8 wins, +$15.59, PF 1.04: stays on, about break-even);
+  IBS 4 closed / -$55.53 (0.46), QQQ 3 shares open (+$0.78); dip 0 of 3 closed / -$217, QQQ Jan 12 665/660 open
+  (-$14 at the close; exits Mon Jan 4). Nothing broken. D is long QQQ twice (dip + IBS) into Friday's chip-bill law:
+  rules followed, worth watching. No new proposal.
+- Research: BACKLOG #32 turn of the month in shares (lab/tom_shares.py, results/2026-12-29-tom-shares.md; design
+  committed first, 20 versions, seen 2006-26 / unseen 1993-2005, doubled cost). Signal passes the rule (backlog rule
+  unseen PF 1.72, 4 of 4; pick E4 X3 1.59; neighbours 5 of 5) but vs random days it is borderline (p 0.06-0.34) and
+  absent in 2006-16 (p 0.49-0.68): mostly drift. As a D part it FAILS: sharing IBS's 2 slots it blocks better IBS
+  trades (2006-16 $6,662 -> $5,368, DD -$827 -> -$1,318); own SPY slot deepens drawdowns. WEAK / FAIL, no proposal.
+  Data fix inside the study: Nov/Dec 2016 turns skipped (Yahoo files miss Dec 5-14 2016). 132 tests pass.
+- Next: E: watch SPY vs 733.7 (200-day) after the minutes; Saturday's review weighs #31 (auditor: weak on sector ETFs)
+  and now #32. Next evening idea: #33 (IBS on more tickers / bigger cap), then #34.
+
 ## 2026-12-29 (auditor, 1:51 PT)
 - Trades: D opened a QQQ dip spread (Jan 12 665/660 puts, 1.09 credit, $391 risk; RSI(2) 29.08 < 30) and bought 3
   QQQ shares on IBS 0.19 ($2,023). D breakout short 27 SPY 736.62 -> 736.11 = +$13.74 (15 trades, PF 1.04: not

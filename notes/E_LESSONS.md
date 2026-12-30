@@ -5,6 +5,17 @@ and one lesson for the next plan. Read this before writing plans/E.json.
 
 (Closed E trades: 1, total -$111. E started Monday, Dec 7, 2026.)
 
+## 2026-12-29 (process note: no trade closed; E keeps SPY; plan for Wed Dec 30: no new trade)
+- SPY 736.27 (-0.31%): still over its 50-day 735.34 (falling) and 200-day 733.66 (rising), but a second close under
+  the Dec 2 high 738.91 and a slightly lower low (734.55 vs 734.78). Against: 10-yr 5.06% (highest since early Dec),
+  82-85% January hike odds, S&P price "death cross" headlines, chip bill law Friday with China threatening
+  countermeasures. Closing quotes 732C 16.20/17.60, 739C 12.45/12.50: mid 4.43 (-9%), natural 3.70.
+- Kept: the trend pillar and the 726.5 wrong price still hold, and a close now would pay ~$70 of spread to the wide
+  732C quote. Rule for the next session (planning habit, not a code rule): if SPY CLOSES under its 200-day (~733.7),
+  both trend pillars are gone: list res-SPY-20261228-open in close_ids.
+- #32 context: the Dec -> Jan turn on SPY is only a small tailwind (PF 1.20 at doubled cost, 62% up); it is not a
+  reason to hold.
+
 ## 2026-12-28 (process note: no trade closed; E opened its SPY call debit; plan for Tue Dec 29: no new trade)
 - Opened 10:12 ET: SPY Feb 5 2027 732/739 call debit at 4.87 ($487). Pillars at entry: trend (over the 50-day and the
   rising 200-day), level (over the Dec 2 high 738.91), higher lows, truce news. Tonight: SPY 738.58 (-0.22%), over the

@@ -25,7 +25,7 @@ Plan doc: https://claude.ai/artifact/C1nMtpzv1eR3AVw29E8uha
 | `.github/workflows/` | The scheduled scripts (see "Automation" below) and the offline tests |
 | `tests/` | Offline tests with a simulated Alpaca account (`python -m pytest -q`) |
 | `runs/` | One report per trader run (`YYYY-MM-DD-trader.md`) |
-| `data/` | Price snapshots (daily 10y: SPY, QQQ, IWM, DIA, VIX; SPY and QQQ hourly 2y; SPY 15-min 60d; `data/old/`: SPY, QQQ, IWM, DIA, VIX daily 2006-2016 and 1993-2005 for out-of-period checks) |
+| `data/` | Price snapshots (daily from Dec 22 2016 (VIX Dec 5), kept by the nightly refresh since Dec 30: SPY, QQQ, IWM, DIA, VIX; note a hole Dec 5-21 2016 after the `data/old/` files (DIA Dec 9-21); SPY and QQQ hourly 2y; SPY 15-min 60d; `data/old/`: SPY, QQQ, IWM, DIA, VIX daily 2006-2016 and 1993-2005 for out-of-period checks) |
 | `lab/weekly_robust.py` | Weekly review robustness checks (doubled costs, other tickers, 2007-2016) |
 | `lab/weekly_dec12.py` | Weekly review Dec 12 checks: C2 on 5 new sector ETFs, C2/C at $0.09 a leg, CW neighbors ($7/$8/0.40 delta), #8 overnight on 10 sector ETFs |
 | `lab/weekly_dec19.py` | Weekly review Dec 19 checks: C2 priced at the last trade by 3:30 PM ET (30-min option bars), C2/C/CW overlap and combined drawdown, CW's 6 missing deep puts priced (neighbor strikes, else a Black-Scholes skew model) |

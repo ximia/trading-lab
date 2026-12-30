@@ -4,8 +4,9 @@ Same source and format as the existing files (Yahoo Finance chart data, see lab/
 GitHub's runners (HTTP 429), so the daily stock files fall back to Alpaca daily bars in the same format.
 Each file is fully re-downloaded so dividend-adjusted closes stay consistent, and only replaced
 if the new download looks complete and agrees with the old one; otherwise the old file stays
-and the problem is reported. These files are for research only: the trader pulls LIVE prices
-from Alpaca at the moment it trades.
+and the problem is reported. Daily files keep their rows older than the download window (since
+Dec 30, 2026), so their start no longer creeps forward one day a night. These files are for
+research only: the trader pulls LIVE prices from Alpaca at the moment it trades.
 
     python -m lab.refresh
 """
@@ -82,12 +83,17 @@ def fetch(symbol, interval, days, alpaca=fetch_alpaca_daily):
         return df
 
 
-def check_new(old, new, interval):
-    """Return a reason the new download should NOT replace the old file, or ''."""
+def check_new(old, new, interval, days=None):
+    """Return a reason the new download should NOT replace the old file, or ''.
+    The row count is compared with the old rows inside the same look-back window (daily files now keep
+    rows older than the window, see keep_old_start)."""
     if new.close.isna().any():
         return "missing closes"
-    if len(old) and len(new) < 0.9 * len(old):
-        return f"only {len(new)} rows vs {len(old)} before"
+    win = old
+    if days and len(old):
+        win = old[old.ts >= old.ts.iloc[-1] - pd.Timedelta(days=days)]
+    if len(win) and len(new) < 0.9 * len(win):
+        return f"only {len(new)} rows vs {len(win)} before"
     if len(old) and new.ts.iloc[-1] < old.ts.iloc[-1]:
         return f"ends {new.ts.iloc[-1]} before the old file ({old.ts.iloc[-1]})"
     both = old[["ts", "close"]].merge(new[["ts", "close"]], on="ts", suffixes=("_old", "_new")).tail(40)
@@ -96,6 +102,24 @@ def check_new(old, new, interval):
         if diff > 0.01:
             return f"closes differ from the old file by {diff:.1%} (median of the last 40 shared bars)"
     return ""
+
+
+def keep_old_start(old, new):
+    """Daily files keep their oldest rows. The download is a rolling 3,660 days, so replacing the whole file
+    dropped one day from its start every night and silently widened the hole between data/old/*_2006_2016.csv
+    (ends Dec 2 2016; DIA Dec 8) and data/*_daily.csv: Dec 5-14 2016 on Dec 22, Dec 5-21 by Dec 30 (auditor
+    Dec 30). Rows of the old file before the download's first day are put back in front, their adjclose
+    rescaled by the ratio on the download's first day so the adjusted series stays continuous."""
+    if not len(old) or not len(new):
+        return new
+    first = new.day.iloc[0]
+    head = old[old.day < first]
+    shared = old[old.day == first]
+    if head.empty or shared.empty or not float(shared.adjclose.iloc[0]):
+        return new
+    head = head.copy()
+    head["adjclose"] = head.adjclose * (float(new.adjclose.iloc[0]) / float(shared.adjclose.iloc[0]))
+    return pd.concat([head, new], ignore_index=True)
 
 
 def refresh(files=FILES, fetch=fetch, now=None):
@@ -112,11 +136,13 @@ def refresh(files=FILES, fetch=fetch, now=None):
                 new = new[new.day < now_ny.date()]
                 if len(old):
                     old = old[old.day < now_ny.date()]
-            why = check_new(old, new, iv)
+            why = check_new(old, new, iv, days)
             if why:
                 problems.append(f"{path}: kept the old file ({why})")
                 rows.append((path, "KEPT OLD", why))
                 continue
+            if iv == "1d":
+                new = keep_old_start(old, new)
             buf = io.StringIO()
             new[[c for c in header if c in new.columns]].to_csv(buf, index=False)
             with open(path, "w") as f:

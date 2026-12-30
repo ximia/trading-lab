@@ -4,7 +4,7 @@ Written by lab/checks.py after every trader run that finds a problem. The AI wat
 this file: it fixes bugs (and logs them in AUDIT_LOG.md), and asks C about anything else.
 Severity: high = money or rules at risk; medium = records wrong or a step failed; low = note.
 
-## 2026-12-30 12:30 PT | trader live | 1 problem (worst: medium) | status: open
+## 2026-12-30 12:30 PT | trader live | 1 problem (worst: medium) | status: noted (no fill at natural, rules followed; B filled the same spread at 0.73 minutes earlier; auditor Dec 30, see AUDIT_LOG)
 
 - [medium] wdip-SPY-20261230-open: no fill after all price steps; canceled (last limit -0.85)
 

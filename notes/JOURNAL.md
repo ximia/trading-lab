@@ -2,6 +2,27 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-30 (auditor, 1:51 PT)
+- Trades: B opened SPY Jan 13 720/715 (0.73 credit, $427 risk) and QQQ Jan 13 655/650 (0.96, $404) on loose
+  RSI(2) 13.1 / 11.93. D opened an IWM Jan 12 258/253 dip spread (0.78, $422; RSI(2) 5.3) and bought 9 IWM shares
+  on IBS 0.11 ($2,359). D breakout short 27 SPY 731.87 -> 729.45 = +$65.22 (16 trades, PF 1.22; D $4,808.28).
+  No classic signal (SPY now under its 200-day; C, C2, CW correctly idle); no A order. My RSI(2) recompute = the
+  report on all 7 tickers; IBS and breakout levels = SIP bars. Ledger = Alpaca; cash = ledger - open trades - fees
+  (exact; $0.15 of today's fees not listed yet). Nothing changed in the ledger.
+- Low: D's SPY dip got no fill at 1.03 / 1.01 / 0.85 and was canceled, 3 minutes after B filled the same spread at
+  0.73. DIA skipped at natural ($460 risk > $450). Rules followed; known fill-cost issue (#18 waits on C).
+- Low, fixed: the nightly data refresh dropped one day a night from the start of the daily files, so the research
+  hole after data/old (2006-2016) had grown to Dec 5-21 2016 (13 days). lab/refresh.py now keeps the older rows
+  (adjusted closes rescaled); new test, 133 pass. The existing hole stays: the weekly review decides.
+- Low (research): #32 reproduces exactly; on 10 sector ETFs 2017-26 the turn of the month is profitable (median PF
+  1.61) but no better than random days (median p 0.21): WEAK confirmed.
+- E: no plan, no order. SPY low 726.93 stayed over the 726.5 stop; mid 4.03 vs 4.87 paid. SPY CLOSED under its 200-day
+  (729.61 vs 733.99), the Dec 29 trigger: tonight's research should put res-SPY-20261228-open in close_ids.
+- Jobs all ran (morning 13:20 UTC, E 4 slots, trader acted 20:20, D Wild 39, clock 108 so far); refresh due 22:05 UTC.
+- Next: Thu Dec 31 full day. Exits (3 trading days; Jan 1 closed): D's QQQ dip spread Mon Jan 4; B's SPY and QQQ
+  spreads and D's IWM spread Tue Jan 5. IBS QQQ sells by Jan 6, IWM by Jan 7, or at IBS > 0.8. Every open trade is
+  long the market into Friday's chip-bill law: rules followed, worth watching.
+
 ## 2026-12-29 (evening research, 4:45 PT)
 - Market: S&P 500 -0.34% to 7,393.40, Dow -0.05% to 50,455.94, Nasdaq -0.61% to 24,936.33, Russell 2000 -0.2% to
   2,686.33; VIX 15.55, 10-yr 5.06% (highest since early Dec). Why: Micron -4.5% led chips lower (memory price worries,

@@ -371,6 +371,33 @@ def test_refresh_keeps_old_file_when_download_looks_wrong():
     assert list(load_csv("data/spy_daily.csv").columns[:7]) == list(full.columns[:7])
 
 
+def test_refresh_keeps_daily_rows_older_than_the_download_window():
+    # Dec 30 2026 auditor: the rolling 3,660-day download dropped a day from the file's start every night,
+    # widening the hole after data/old/*_2006_2016.csv (Dec 5-14 2016 on Dec 22, Dec 5-21 by Dec 30).
+    import shutil
+    from lab import refresh
+    os.makedirs("data", exist_ok=True)
+    shutil.copy(REPO_SPY, "data/spy_daily.csv")
+    full = load_csv(REPO_SPY)
+    new = full.iloc[3:].copy().reset_index(drop=True)          # tomorrow's download: 3 days fewer at the front
+    new["adjclose"] = new["adjclose"] * 0.99                    # a new dividend re-scales the adjusted closes
+    rows, probs = refresh.refresh([("SPY", "1d", 3660, "data/spy_daily.csv")], fetch=lambda *a: new, now=NIGHT)
+    assert rows[0][1] == "OK" and probs == []
+    got = load_csv("data/spy_daily.csv")
+    assert len(got) == len(full) and got.day.iloc[0] == full.day.iloc[0]
+    assert (got.close.values == full.close.values).all()
+    r_got = got.adjclose.iloc[1:5].values / got.adjclose.iloc[:4].values      # daily returns across the join
+    r_old = full.adjclose.iloc[1:5].values / full.adjclose.iloc[:4].values
+    assert abs(r_got - r_old).max() < 1e-6
+    # a download covering the whole old file changes nothing at the front, and the file does not grow
+    rows, probs = refresh.refresh([("SPY", "1d", 3660, "data/spy_daily.csv")], fetch=lambda *a: full, now=NIGHT)
+    assert rows[0][1] == "OK" and len(load_csv("data/spy_daily.csv")) == len(full)
+    # once the file is older than the window, a short (cut-off) download is still refused
+    short = full.tail(100).copy()
+    rows, probs = refresh.refresh([("SPY", "1d", 3660, "data/spy_daily.csv")], fetch=lambda *a: short, now=NIGHT)
+    assert rows[0][1] == "KEPT OLD"
+
+
 def test_refresh_falls_back_to_alpaca_daily_when_yahoo_refuses(monkeypatch):
     import shutil
     from lab import refresh

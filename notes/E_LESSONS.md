@@ -5,6 +5,20 @@ and one lesson for the next plan. Read this before writing plans/E.json.
 
 (Closed E trades: 1, total -$111. E started Monday, Dec 7, 2026.)
 
+## 2026-12-30 (process note: no trade closed yet; E asks to CLOSE SPY at Thursday's first check; no new trade)
+- SPY 729.61 (-0.90%, close at 27% of the range) after FOMC minutes said almost all officials see more hikes ahead
+  (S&P -0.84%, VIX 16.82 +8%). The Dec 29 rule fired: SPY CLOSED under its 200-day (733.99) and its 50-day (734.66).
+  Pillars now: trend broken (under both), level broken (9 points under 738.91), higher lows gone (low 726.93 vs the
+  Dec 23 low 726.94), news turned hawkish. Only the 726.5 hard price is left, 0.4% away with a 10.81 daily range.
+- Closing quotes 732C 13.60/13.75, 739C 9.60/9.70: mid 4.03 (-$84), natural 3.90 (-$97). plans/E.json lists
+  res-SPY-20261228-open in close_ids for Thu Dec 31 (executor: mid, halfway, natural). Write the closed-trade lesson
+  with the real fill on Monday Jan 4.
+- No new idea: SPY sits mid-range (685-740), RSI(2) is 6-14 on SPY/QQQ/IWM/META/GOOGL/NVDA. IWM is the one clean
+  bear chart (under 20/50/200-day, lower highs 285/277/269) but on 2006-26 IWM closes like that (under all three,
+  RSI(2) < 10, 220 cases) were lower 20 days later only 40% of the time, the same as any day; E needs ~57%.
+- Lesson (planning habit): writing the exit rule the night before ("close if SPY closes under the 200-day") made
+  tonight's call quick and unemotional. Keep naming one closing condition for every open E trade each night.
+
 ## 2026-12-29 (process note: no trade closed; E keeps SPY; plan for Wed Dec 30: no new trade)
 - SPY 736.27 (-0.31%): still over its 50-day 735.34 (falling) and 200-day 733.66 (rising), but a second close under
   the Dec 2 high 738.91 and a slightly lower low (734.55 vs 734.78). Against: 10-yr 5.06% (highest since early Dec),

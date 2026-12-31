@@ -2,6 +2,24 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-31 (auditor, 1:51 PT)
+- Market: SPY -0.85% to 723.41 (4th down day, under its 200-day 734.29), QQQ -1.06%, IWM -0.96%, DIA -0.91%.
+  RSI(2) at the close: SPY 6.05, QQQ 5.11, IWM 2.92, DIA 5.67, XLK 4.54, XLV 13.94, XLI 4.74.
+- Trades: none from the trader (B and D already in their Dec 29/30 rule trades; no classic signal: everything
+  but XLV under its 200-day, XLV RSI(2) 13.94). E closed its SPY Feb 5 732/739 call debit at 7:10 AM PT as
+  planned: 3.65 credit vs 4.87 paid = -$122 (E closed P/L -$233). D breakout short 26 SPY 721.10 -> 722.79 at
+  15:45 ET = -$43.83 (17 trades, PF 1.09; D $4,764.45). No A order.
+- Checks: my RSI(2) recompute = the report on all 7 tickers; IBS QQQ 0.47, IWM 0.45, DIA 0.36 = SIP bars (no buy,
+  no sell; SPY skipped while the breakout held SPY); breakout range, stop, size and target = the rules. Positions
+  = ledger; no open orders; ledger = Alpaca fills; cash = ledger - open trades - fees (within $0.05: today's fees
+  not all listed yet). Nothing changed in the ledger. All jobs ran. 133 tests pass.
+- Research: no new pass. #33 (FAIL) reproduces byte for byte; its design text did not change after the design commit.
+- Open into the long weekend (all long the market, all under water at the close): B SPY Jan 13 720/715 and QQQ
+  Jan 13 655/650 (exit Tue Jan 5), D QQQ Jan 12 665/660 (QQQ under the 665 short put; exit Mon Jan 4) and IWM
+  Jan 12 258/253 (exit Jan 5), IBS QQQ 3 (sell by Jan 6) and IWM 9 (by Jan 7). Account equity $98,890.16.
+- Next: Fri Jan 1 closed. Monday: D's QQQ dip spread closes at the trader run; E writes its closed-trade lesson
+  (real fill -$122; waiting for the morning check after the 200-day break cost ~$38 vs the Dec 30 closing mid).
+
 ## 2026-12-30 (evening research, 4:45 PT)
 - Market: S&P 500 -0.84% to 7,331.44, Dow -0.98% to 49,962.51, Nasdaq -0.83% to 24,729.82, Russell 2000 -1.53% to
   2,645.17 (3rd down day); VIX 16.82 (+8.2%), 10-yr 5.06%. Why: FOMC minutes (Dec 9 hike to 4.00-4.25%): almost all

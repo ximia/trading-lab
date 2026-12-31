@@ -1,0 +1,21 @@
+cost,universe,sizing,order,period,signals,trades,blocked,total_usd,pf,avg_usd,worst_dd_usd,score
+doubled,idx4,2x2500,ticker,"1993-2005 (old, never used for sizing)",1198,834,364,6447.14,1.42,7.73,-1598.23,4.03
+stress,idx4,2x2500,ticker,"1993-2005 (old, never used for sizing)",1198,834,364,5821.64,1.38,6.98,-1632.73,3.57
+doubled,idx4,3x1667,ticker,"1993-2005 (old, never used for sizing)",1198,1051,147,5320.94,1.41,5.06,-1235.06,4.31
+stress,idx4,3x1667,ticker,"1993-2005 (old, never used for sizing)",1198,1051,147,4795.44,1.37,4.56,-1266.56,3.79
+doubled,idx4,4x1250,ticker,"1993-2005 (old, never used for sizing)",1198,1198,0,4036.68,1.37,3.37,-1045.57,3.86
+stress,idx4,4x1250,ticker,"1993-2005 (old, never used for sizing)",1198,1198,0,3587.43,1.32,2.99,-1069.95,3.35
+doubled,idx4,3x2500,ticker,"1993-2005 (old, never used for sizing)",1198,1051,147,7981.41,1.41,7.59,-1852.58,4.31
+stress,idx4,3x2500,ticker,"1993-2005 (old, never used for sizing)",1198,1051,147,7193.16,1.37,6.84,-1899.83,3.79
+doubled,idx4,4x2500,ticker,"1993-2005 (old, never used for sizing)",1198,1198,0,8073.35,1.37,6.74,-2091.15,3.86
+stress,idx4,4x2500,ticker,"1993-2005 (old, never used for sizing)",1198,1198,0,7174.85,1.32,5.99,-2139.9,3.35
+doubled,idx4,2x2500,ticker,"2006-2016 (old, never used for sizing)",1390,829,561,6607.74,1.51,7.97,-826.89,7.99
+stress,idx4,2x2500,ticker,"2006-2016 (old, never used for sizing)",1390,829,561,5985.99,1.46,7.22,-835.89,7.16
+doubled,idx4,3x1667,ticker,"2006-2016 (old, never used for sizing)",1390,1145,245,7245.18,1.59,6.33,-878.15,8.25
+stress,idx4,3x1667,ticker,"2006-2016 (old, never used for sizing)",1390,1145,245,6672.68,1.53,5.83,-881.65,7.57
+doubled,idx4,4x1250,ticker,"2006-2016 (old, never used for sizing)",1390,1390,0,7265.92,1.68,5.23,-851.62,8.53
+stress,idx4,4x1250,ticker,"2006-2016 (old, never used for sizing)",1390,1390,0,6744.67,1.62,4.85,-855.0,7.89
+doubled,idx4,3x2500,ticker,"2006-2016 (old, never used for sizing)",1390,1145,245,10867.77,1.59,9.49,-1317.23,8.25
+stress,idx4,3x2500,ticker,"2006-2016 (old, never used for sizing)",1390,1145,245,10009.02,1.53,8.74,-1322.48,7.57
+doubled,idx4,4x2500,ticker,"2006-2016 (old, never used for sizing)",1390,1390,0,14531.83,1.68,10.45,-1703.24,8.53
+stress,idx4,4x2500,ticker,"2006-2016 (old, never used for sizing)",1390,1390,0,13489.33,1.62,9.7,-1709.99,7.89

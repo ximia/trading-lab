@@ -1,0 +1,8 @@
+setting,universe,sizing,order,period,signals,trades,blocked,total_usd,pf,avg_usd,worst_dd_usd,score
+idx7 3x1667,idx7,3x1667,ticker,2022-2026 (unseen),1148,642,506,3165.14,1.51,4.93,-382.99,8.26
+idx7 4x1250,idx7,4x1250,ticker,2022-2026 (unseen),1148,804,344,2724.36,1.45,3.39,-388.69,7.01
+idx4 2x2500,idx4,2x2500,ticker,2022-2026 (unseen),655,397,258,2466.9,1.42,6.21,-520.79,4.74
+idx13 2x2500,idx13,2x2500,ticker,2022-2026 (unseen),2135,550,1585,3172.28,1.39,5.77,-621.52,5.1
+idx7 2x2500 IBS<0.15,idx7,2x2500,ticker,2022-2026 (unseen),939,395,544,2418.94,1.4,6.12,-731.21,3.31
+idx7 2x2500 IBS<0.25,idx7,2x2500,ticker,2022-2026 (unseen),1292,491,801,2903.33,1.41,5.91,-641.25,4.53
+idx7 2x2500 lowest-IBS-first,idx7,2x2500,ibs,2022-2026 (unseen),1148,454,694,1838.26,1.24,4.05,-1099.76,1.67

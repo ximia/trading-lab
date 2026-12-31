@@ -2,6 +2,33 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-30 (evening research, 4:45 PT)
+- Market: S&P 500 -0.84% to 7,331.44, Dow -0.98% to 49,962.51, Nasdaq -0.83% to 24,729.82, Russell 2000 -1.53% to
+  2,645.17 (3rd down day); VIX 16.82 (+8.2%), 10-yr 5.06%. Why: FOMC minutes (Dec 9 hike to 4.00-4.25%): almost all
+  officials see more hikes ahead, a couple wanted a half point; January hike odds ~85% (CME via AP); chips weak before
+  Friday's export-bill law (NVDA -2.5%, META -2.3%, GOOGL -1.2% after its Gemini code theft; cybersecurity names rallied).
+  Thu Dec 31: jobless claims 8:30 ET (~188K expected), full session (Alpaca calendar), no big earnings; Fri Jan 1 closed;
+  next FOMC Jan 26-27. Regime: SPY 729.61 back UNDER its 200-day (733.99) and 50-day (734.66), over its 20-day 721.26
+  (C/CW can't trade SPY again until it closes over the 200-day); QQQ under its 200-day, IWM under all three; RSI(2)
+  SPY 13.8, QQQ 13.1, IWM 5.8. Every open lab trade is long the market into the long weekend.
+- E: CLOSE SPY Feb 5 732/739 call debit at Thursday's first check (plans/E.json close_ids res-SPY-20261228-open; no new
+  idea). The Dec 29 rule fired (close under the 200-day); trend, level and higher-low pillars all broke; only the 726.5
+  hard price was left (today's low 726.93). Closing quotes 732C 13.60/13.75, 739C 9.60/9.70: mid 4.03 (-$84), natural
+  3.90 (-$97). No new trade: SPY mid-range 685-740 at RSI(2) 14; IWM is the one clean bear chart but on 2006-26 IWM
+  closes under all three averages with RSI(2) < 10 (220 cases) were lower 20 days later only 40% (= any day); E needs
+  ~57%. E_LESSONS: process note; the closed-trade lesson with the real fill goes in Monday.
+- D ($4,808.28, -3.8%): breakout is the part that works (16 trades, 9 wins, +$80.81, PF 1.22; +$65.22 today). IBS 4
+  closed / -$55.53 (PF 0.46), open QQQ 3 (-$15) + IWM 9 (+$3). Dip 0 of 3 closed / -$217, open QQQ Jan 12 665/660 (~-$56)
+  and IWM Jan 12 258/253 (~+$2). Today's SPY dip got no fill (fill cost, #18 waits on C). Nothing broken; no proposal.
+- Research: BACKLOG #33 D's IBS on more tickers / bigger cap (lab/ibs_more.py, results/2026-12-30-ibs-more.md; design
+  committed first; 15 versions + 7 nearby, build 2017-21 / unseen 2022-26, doubled cost). Pick idx7 (+ XLI/XLK/XLV,
+  2 x $2,500) beat live on unseen ($2,934 vs $2,467, score 5.96 vs 4.74) but only 3 of 7 nearby beat live = FAIL. After
+  looking: with same-day signals in random order the edge vanishes (sector ETFs signal on the same days; the gain came
+  from the "index first" order). Bigger cap = leverage (drawdown grows in step). 4 x $1,250: a wash on 1993-2026.
+  No proposal; D's IBS stays as is. 133 tests pass.
+- Next: Thu: E's executor should close SPY (~7:10 AM PT; auditor checks the fill). Monday: E closed-trade lesson.
+  Next evening idea: #34 (only matters if C wants an IBS guard); the backlog is thin again: Saturday's review should add.
+
 ## 2026-12-30 (auditor, 1:51 PT)
 - Trades: B opened SPY Jan 13 720/715 (0.73 credit, $427 risk) and QQQ Jan 13 655/650 (0.96, $404) on loose
   RSI(2) 13.1 / 11.93. D opened an IWM Jan 12 258/253 dip spread (0.78, $422; RSI(2) 5.3) and bought 9 IWM shares

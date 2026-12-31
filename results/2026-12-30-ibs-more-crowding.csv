@@ -1,0 +1,7 @@
+universe,period,signal_days,signals,days_3plus,days_5plus,max_one_day
+idx4,2017-2021 (build),303,597,91,0,4
+idx4,2022-2026 (unseen),306,655,103,0,4
+idx7,2017-2021 (build),398,1076,169,78,7
+idx7,2022-2026 (unseen),400,1148,192,83,7
+idx13,2017-2021 (build),619,2033,268,163,13
+idx13,2022-2026 (unseen),588,2135,288,178,13

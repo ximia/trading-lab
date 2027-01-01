@@ -2,6 +2,40 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2026-12-31 (evening research, 4:45 PT)
+- Market: S&P 500 -0.9% to ~7,266 (4th straight loss; 2026 +6.1%, the weakest year since 2022, down every month
+  Sep-Dec), Dow -441 to 49,521, Nasdaq -0.96% to 24,493. Why: NYT report that Trump is weighing new strikes on Iran
+  (Brent +7.1% to $90.33, WTI +5.9% to $80.87), 10-yr 5.20% (highest year-end close since 1999) with January hike
+  bets, and a 15% refined-copper tariff from Jan 1 (copper +8%). NVDA -1.3% to 134.85 (about -28% in 2026).
+  Regime: SPY 723.41 under its 50-day 733.79 and 200-day 734.29, over its rising 20-day 720.61 (low 718.71); QQQ
+  under its 50/200-day; IWM under all three; RSI(2) SPY 6.0, QQQ 5.1, IWM 2.9 after 4 down days. Fri Jan 1 closed.
+  Mon Jan 4: S&P Global manufacturing PMI (final) 9:45 ET, construction spending 10:00 ET; no big earnings or Fed
+  speakers listed. Week: ISM manufacturing + JOLTS Tue, ADP Wed, ISM services Thu, jobs report Fri Jan 8 (forecast
+  +70K, 4.1%); CES Jan 6-9; FOMC Jan 26-27 (~83% hike odds as of Dec 22). Every open lab trade is long the market
+  into a 3-day weekend of Iran headlines (gap risk both ways).
+- E: no trade for Mon Jan 4 (plans/E.json empty, no close_ids; E holds nothing). News and trend bearish, but price
+  is mid-range (SPY 685-740) and deeply oversold; IWM closes like tonight's (under all three averages, RSI(2) < 10,
+  289 since 2001) were higher 20 days later 60% of the time = any day, so a bear spread would be right ~40% (E needs
+  ~57%). E_LESSONS: lesson for the closed SPY call debit (-$122, closed at mid 3.65 Thu 10:11 ET; the 726.5 hard
+  stop would have hit later that day at ~3.0-3.4): the nearest exit (close under the 200-day) sat ~3.5 points from
+  entry = 1/3 of an ATR; next time demand ~1 ATR of room and count an event in the first 3 sessions against the trade.
+  E closed P/L -$233 on 2 trades ($4,767). Watch for Tuesday's plan: a bounce that stalls under SPY's 50/200-day
+  (~734) and turns down (bear, wrong over 740.5), or oil/yields easing with SPY reclaiming 740.5 (bull).
+- D ($4,764.45, -4.7%): breakout is the part that works, barely (17 trades, 9 wins, +$36.98, PF 1.09). IBS 4 closed /
+  -$55.53 (learning), open QQQ 3 (-$38) + IWM 9 (-$24). Dip 0 of 3 closed / -$217 (learning), open QQQ Jan 12 665/660
+  (marked ~-$124 of $391; QQQ under the 665 short put; exits Mon Jan 4) and IWM Jan 12 258/253 (~-$47; exits Jan 5).
+  Nothing broken; no rule change proposed.
+- Research: BACKLOG #34 cheaper crash guard for D's IBS part (lab/ibs_guard.py, results/2026-12-31-ibs-guard.md;
+  design committed first a36fd4e; 14 versions, build 1993-2016 / unseen 2017-26, doubled cost, day-by-day $ book).
+  Pick streak 3/40 (pause a ticker 40 days after 3 losses in a row): build score 13.89 vs live 8.65 / depth10 11.37,
+  unseen 100% of live's $ with a smaller drawdown (-$625 vs -$731), nearby 5 of 8, but the 2007-09 drawdown is
+  unchanged (-$827) = FAIL (design needed both old crashes). depth10 still the only two-crash insurance (costs 26% of
+  2017-26 profit). No proposal; D's IBS stays as is. 133 tests pass.
+- Next: Mon Jan 4: trader closes D's QQQ dip spread; B/D's other spreads exit Jan 5; E's executor has no plan.
+  The backlog has no testable `todo` left (#18/#20 wait on C, #23/#29 proposals): Saturday's review must add ideas.
+  Monday's evening session: if nothing new is added, re-check an open question (e.g. the IBS exit-day re-entry gap,
+  or fill the Dec 5-21 2016 data hole from data/old).
+
 ## 2026-12-31 (auditor, 1:51 PT)
 - Market: SPY -0.85% to 723.41 (4th down day, under its 200-day 734.29), QQQ -1.06%, IWM -0.96%, DIA -0.91%.
   RSI(2) at the close: SPY 6.05, QQQ 5.11, IWM 2.92, DIA 5.67, XLK 4.54, XLV 13.94, XLI 4.74.

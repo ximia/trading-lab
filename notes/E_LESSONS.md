@@ -3,7 +3,30 @@
 Written by the evening research session after each E trade closes: what the thesis was, what happened,
 and one lesson for the next plan. Read this before writing plans/E.json.
 
-(Closed E trades: 1, total -$111. E started Monday, Dec 7, 2026.)
+(Closed E trades: 2, total -$233. E started Monday, Dec 7, 2026.)
+
+## 2026-12-31 (closed: SPY Feb 5 732/739 call debit, -$122; plan for Mon Jan 4: no new trade)
+- Thesis (Dec 24, opened Mon Dec 28 10:12 ET at 4.87 = $487 risk): SPY 740.23 closed over the Dec 2 high 738.91 and
+  its 50-day 736.45, above the rising 200-day 732.85; higher lows 724.55 / 726.94 / 736.27; US-China truce extended.
+  Against (written at the time): RSI(2) 93, ~85% January hike odds, FOMC minutes Wed Dec 30, chip-bill decision.
+- What happened: SPY never closed over 740.47 again. Closes 738.58, 736.27, then 729.61 on the FOMC minutes (more
+  hikes ahead) = under the 200-day, the exit named the night before. The executor closed at Thursday's 10:11 ET check
+  at mid 3.65 (SPY ~726.7): -$122 (-25%). SPY then fell to 718.71 (Iran strike reports, oil +7%, 10-yr 5.20%) and
+  closed 723.41; the 726.5 hard stop would have fired at the 3:10 PM ET check, with the spread's last trades ~3.0-3.4
+  (thin): the planned close saved roughly $30-60.
+- Both E trades so far lost about the same (-$111, -$122) in the same way: the level that proved the thesis wrong sat
+  very close to the entry. Here the real exit (a close under the 200-day, 733) was only ~3.5 points under a ~736.5
+  entry, a third of SPY's average daily range (ATR 10.8): one ordinary down day could end it, and the FOMC minutes
+  gave it that day two sessions later.
+- Lesson: before planning, measure the distance from the expected entry to the price that would close the trade
+  (hard invalidation OR the nightly close rule, whichever is nearer). If it is under ~1 ATR (the 14-day average daily
+  range), wait for a better entry or skip. And a big scheduled event inside the first 3 sessions counts against the
+  trade, not just in the "against" list.
+- Plan for Mon Jan 4: no trade. News bearish (oil +7% on Iran strike reports, 10-yr 5.20%, ~83% January hike odds,
+  copper tariff from Jan 1), trend bearish (SPY under its 50/200-day, IWM under all three), but price sits mid-range
+  after 4 down days with RSI(2) 3-7 everywhere and a 3-day weekend of Iran headlines ahead. IWM closes like tonight's
+  (under all three averages, RSI(2) < 10; 289 cases since 2001) were higher 20 days later 60% of the time = the same
+  as any day: a bear spread would be right ~40%, E needs ~57%.
 
 ## 2026-12-30 (process note: no trade closed yet; E asks to CLOSE SPY at Thursday's first check; no new trade)
 - SPY 729.61 (-0.90%, close at 27% of the range) after FOMC minutes said almost all officials see more hikes ahead

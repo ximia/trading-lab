@@ -5,6 +5,22 @@ and one lesson for the next plan. Read this before writing plans/E.json.
 
 (Closed E trades: 2, total -$233. E started Monday, Dec 7, 2026.)
 
+## 2027-01-01 (process note, market closed: no trade closed; Mon Jan 4 plan re-checked: still no trade)
+- New since Dec 31: the US and Israel resumed strikes on Iran on Fri Jan 1 (Trump confirmed; Iran fired ballistic
+  missiles at Israel; Iran's navy says two tankers hit mines east of Hormuz, unconfirmed). Futures reopen Sunday
+  evening; Monday will open on it. Last prices are still Dec 31: SPY 723.41 (20-day 720.61, low 718.71), WTI 80.87.
+- Past military-shock days (repo data, SPY, 11 cases 2020-2026, reaction day vs the prior close): median day +0.06%,
+  5 days later up 6 of 11, 20 days later up 9 of 11. The exception is the real war: the Feb 28 2026 start (Mon Mar 2)
+  had SPY -1.06% at the open, +0.06% that day, -1.12% after 5 days and -7.62% after 20 days (IWM -8.17%). This is a
+  resumption of that war, so both paths are live. Tiny sample: context, not a rule.
+- Why still no trade: E's executor buys at ~10:10 ET, after any gap, with option prices inflated by the news; SPY sits
+  on its 20-day/Dec 31 low (718.7-720.6) at RSI(2) 6 (IWM 2.9); the first 5 sessions hold ISM (Tue), ISM services
+  (Thu) and the jobs report (Fri). A bear spread bought into that would be chasing. Lesson applied: wait for price to
+  show which path (a failed bounce under ~734, or oil/yields easing and SPY back over 740.5), then plan with ~1 ATR
+  (SPY ~10.8) of room to the exit.
+- #35 (tonight's test): IBS dips bought right after oil spikes did about as well as other dips (no guard). Oil news
+  alone is not a reason to skip or fade an index dip.
+
 ## 2026-12-31 (closed: SPY Feb 5 732/739 call debit, -$122; plan for Mon Jan 4: no new trade)
 - Thesis (Dec 24, opened Mon Dec 28 10:12 ET at 4.87 = $487 risk): SPY 740.23 closed over the Dec 2 high 738.91 and
   its 50-day 736.45, above the rising 200-day 732.85; higher lows 724.55 / 726.94 / 736.27; US-China truce extended.

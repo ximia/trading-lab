@@ -1,0 +1,5 @@
+period,group,trades,avg_usd,pf
+2000-10 to 2016 (build),flag,24,13.33,2.77
+2000-10 to 2016 (build),no flag,450,10.36,1.87
+2017-2026 (unseen),flag,27,6.31,1.55
+2017-2026 (unseen),no flag,310,9.91,1.79

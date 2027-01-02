@@ -2,6 +2,41 @@
 
 Each run adds a dated entry: what it did, what it found, what it changed, what the next run should look at.
 
+## 2027-01-01 (evening research, 4:45 PT, market closed for New Year's Day)
+- Market: no session today; last close Dec 31 (S&P 500 -0.9% to ~7,266, 4th loss in a row; 2026 +6.1%; 10-yr 5.20%;
+  WTI +5.9% to 80.87). New today: the US and Israel resumed strikes on Iran (Trump confirmed on Truth Social; IDF:
+  opening strikes on commanders, missile launch sites and air defenses; explosions reported in Tehran, Isfahan,
+  Mashhad, Qom and more; Iran fired ballistic missiles at Israel; Iran's navy says two tankers hit mines east of
+  Hormuz, unconfirmed; Trump: Iran's energy sites "obliterated" if it hits regional energy). Futures reopen Sunday
+  6 PM ET: oil likely up, gap risk both ways for every open lab trade (all long index dips).
+  Mon Jan 4: S&P Global manufacturing PMI (final) 9:45 ET, construction spending 10:00 ET; no big earnings, no Fed speaker
+  listed; CES media days. Week: ISM manufacturing + JOLTS Tue 10:00; ADP Wed 8:15, Fed's Barkin 8:30 and Daly 1:00 PM
+  (both 2027 voters); ISM services + claims Thu; jobs report Fri 8:30 (consensus +60-70K, 4.1%). No mega-cap earnings.
+  January hike odds ~87% (CME, Dec 31 close). Regime unchanged: SPY 723.41 under its 50-day 733.79 and 200-day 734.29,
+  on its 20-day 720.61 (Dec 31 low 718.71); QQQ under 50/200; IWM under all three; RSI(2) 3-7 (XLV the only ETF over
+  its 200-day, RSI(2) 13.94: a down Monday could give C2 an XLV signal).
+- E: no trade for Mon Jan 4 (plans/E.json rewritten: ideas [], close_ids []; E holds nothing). News and trend say
+  bear, but E's executor would buy at ~10:10 ET after any gap with news-inflated option prices, SPY sits on its
+  20-day/Dec 31 low at RSI(2) 6, and ISM/jobs fall inside the first 5 sessions. Past military-shock days in the repo
+  data (11 cases 2020-26): SPY median reaction day +0.06%, up 20 days later 9 of 11; the exception is the real war
+  start (Mon Mar 2 2026: gap -1.06%, day +0.06%, then -7.62% in 20 days, IWM -8.17%), and today is a resumption of
+  that war. E_LESSONS: process note. Monday evening: plan with real post-strike prices (bear = a bounce that fails
+  under ~734; bull = oil/yields easing and SPY back over 740.5), with ~1 ATR (~10.8) of room to the exit.
+- D ($4,764.45, no trades today): breakout is the part that works (17 trades, PF 1.09); IBS 4 closed / -$55.53 and
+  dip 0 of 3 / -$217 still learning. Dec 31 marks (Alpaca): D QQQ Jan 12 665/660 2.33 vs 1.09 credit = -$124 (exits
+  Monday at the trader run), IWM Jan 12 258/253 1.25 vs 0.78 = -$47 (exits Jan 5), IBS QQQ 3 -$35.82, IWM 9 -$19.18.
+  B: SPY Jan 13 720/715 1.65 vs 0.73 = -$92, QQQ Jan 13 655/650 1.57 vs 0.96 = -$61 (exit Tue Jan 5). Account equity
+  $98,894. Nothing broken; no rule change proposed.
+- Research: BACKLOG #35 oil-shock guard for D's IBS part (lab/oil_guard.py, results/2027-01-01-oil-guard.md; design
+  committed first 4b2b2dd; new data/futures/cl_daily.csv = WTI CL=F Aug 2000 - Dec 2026). 10 versions (skip IBS
+  entries when WTI rose > 5/10/15% over 5/10/20 days), build Oct 2000-2016, unseen 2017-26, doubled cost. Pick oil
+  20d/5%: build score 6.97 vs live 6.61, but unseen 8.90 vs 9.11 (85% of live's $), nearby 0 of 8, and the trades it
+  blocks were not worse ($7.58 vs $7.41 a trade on build) = FAIL. Dips right after oil spikes are as good as other
+  dips; C's classic signal split by oil flips sign too. No proposal. 137 tests pass (4 new oil-guard tests).
+- Next: Monday: trader closes D's QQQ dip spread; the auditor checks fills on what may be a gap day. Monday evening:
+  E plan from real post-strike prices. Backlog still has no testable `todo` (#18/#20 wait on C): Saturday's review
+  must add ideas.
+
 ## 2026-12-31 (evening research, 4:45 PT)
 - Market: S&P 500 -0.9% to ~7,266 (4th straight loss; 2026 +6.1%, the weakest year since 2022, down every month
   Sep-Dec), Dow -441 to 49,521, Nasdaq -0.96% to 24,493. Why: NYT report that Trump is weighing new strikes on Iran
